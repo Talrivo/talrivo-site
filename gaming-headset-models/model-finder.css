@@ -14,3 +14,8 @@
   .model-finder input { flex-basis:100%; width:100%; }
   .model-finder .button { flex:1 1 0; padding-inline:12px; }
 }
+
+.model-directory-page .seo-hero { grid-template-columns: 1fr; }
+.feature-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 700px; margin: 16px 0; }
+.feature-products a { display: grid; align-content: start; gap: 6px; font-weight: 700; }
+.model-directory-page .feature-products img { width: 100%; height: clamp(90px, 13vw, 155px); object-fit: contain; background: white; }
