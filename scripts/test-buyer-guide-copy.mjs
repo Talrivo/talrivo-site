@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const base = 'insights/';
 const pages = [
   ['gaming-headset-usb-audio-or-lighting', 'Gaming Headset USB: Audio or Lighting Only? | TALRIVO'],
-  ['2-4g-vs-bluetooth-gaming-headsets-importers', '2.4G vs Bluetooth Gaming Headsets for Importers'],
+  ['2-4g-vs-bluetooth-gaming-headsets-importers', '2.4GHz vs Bluetooth Gaming Headsets: USB Receiver or Direct Pairing?'],
   ['evaluate-gaming-headset-sample-before-bulk-order', 'Gaming Headset Sample Checklist: Free Download | TALRIVO'],
   ['choose-gaming-headset-manufacturer-china', 'How to Choose a Gaming Headset Manufacturer in China | TALRIVO'],
 ];
@@ -16,7 +16,7 @@ const html = pages.map(([slug, title]) => {
     .map(([, json]) => JSON.parse(json));
   assert.equal(schemas.find(schema => schema['@type'] === 'Article').dateModified,
     slug === 'choose-gaming-headset-manufacturer-china' ? '2026-11-15'
-      : slug === '2-4g-vs-bluetooth-gaming-headsets-importers' ? '2026-11-06'
+      : slug === '2-4g-vs-bluetooth-gaming-headsets-importers' ? '2026-11-30'
       : slug === 'evaluate-gaming-headset-sample-before-bulk-order' ? '2026-11-11' : '2026-10-22');
   const claims = content.replaceAll('Do not promise zero latency.', '');
   assert.doesNotMatch(claims, /guaranteed compatibility|guaranteed to increase clicks|zero latency/i);
@@ -78,7 +78,7 @@ for (const question of ['Which has less delay?', 'What happens during voice chat
   assert.ok(connectionTable.includes(question));
 }
 assert.equal((connection.match(/<section\b/g) || []).length, 8, 'Keep the guide focused, without repeated definition and supplier sections');
-assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/insights/2-4g-vs-bluetooth-gaming-headsets-importers/</loc>\n    <lastmod>2026-11-06</lastmod>'));
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/insights/2-4g-vs-bluetooth-gaming-headsets-importers/</loc>\n    <lastmod>2026-11-30</lastmod>'));
 assert.match(sample, /href="#sample-review-tool">Fill In Sample Checklist/);
 assert.match(sample, /does not prove that every bulk unit will match/);
 assert.match(sample, /not a completed test report/);

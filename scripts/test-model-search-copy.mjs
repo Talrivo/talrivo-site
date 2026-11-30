@@ -7,7 +7,7 @@ const cases = [
   ['gaming-headsets/g935-wireless/', 'g935',
     'Wireless Gaming Headset with Detachable Mic | G935', 'Wireless gaming headset with a detachable microphone'],
   ['gaming-headsets/g946-rgb/', 'g946',
-    'Tri-Mode RGB Wireless Gaming Headset | G946 | TALRIVO', 'Tri-mode RGB gaming headset for your brand'],
+    'Wireless Gaming Headset with Optional Charging Dock | G946', 'Wireless gaming headset with an optional charging dock'],
   ['gaming-headsets/g947-foldable/', 'g947',
     'Tri-Mode Gaming Headset, Aluminum Frame | G947', 'Tri-mode gaming headset with an aluminum frame'],
   ['bluetooth-headphones/b7-bluetooth/', 'b7',
@@ -62,7 +62,7 @@ for (const [path, key, title, heading] of cases) {
   const page = schemas.find(schema => schema['@type'] === 'WebPage');
   assert.equal(page.url, url);
   assert.equal(page.description, descriptions[0]);
-  const modified = key === 'g946' ? '2026-11-13' : ['g935','g947'].includes(key) ? '2026-11-10' : '2026-10-30';
+  const modified = key === 'g946' ? '2026-11-30' : ['g935','g947'].includes(key) ? '2026-11-10' : '2026-10-30';
   assert.equal(page.dateModified, modified);
   if (!html.includes('Generated from content/model-page-reviews.json')) assert.equal(page.name, title);
   assert.ok(sitemap.includes(`<loc>${url}</loc>\n    <lastmod>${modified}</lastmod>`));

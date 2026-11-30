@@ -71,6 +71,8 @@ const listedLabels = () => [...visible('wireless-models'), ...visible('wired-mod
 for (const [query, expected] of [
   ['charging dock', ['G946 wireless']],
   ['fabric cushions', ['G936 wireless']],
+  ['gaming headset with cloth ear cups', ['G936 wireless']],
+  ['wired cloth ear cups', []],
   ['50mm', ['G941 wireless', 'G939 wireless', 'G927 wireless', 'G926 wireless', 'G946 wireless', 'G947 wireless']],
   ['53 mm', ['G938 wireless']],
   ['1000mAh', ['G941 wireless', 'G939 wireless', 'G938 wireless']],
