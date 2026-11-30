@@ -43,7 +43,7 @@
         "name": "What information should a buyer include in the first message?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Include the target market, sales channel, selected model or product category, intended use, estimated quantity range, sample timing, branding scope and documents to check."
+          "text": "Start with your question and a model code, product link or product type. Add your target devices and market if known. Quantity, timing and branding details help with a quote, but you do not need a complete buying plan to ask."
         }
       },
       {
@@ -67,7 +67,7 @@
         "name": "How can buyers confirm a TALRIVO quotation?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "TALRIVO does not publish fixed product prices on the website. A quotation should be confirmed through an RFQ because model version, quantity range, accessories, packaging, branding scope and destination-market requirements can change the commercial scope."
+          "text": "Prices are confirmed for the selected model and order details. Send the model or product type, quantity, destination market and any packaging or logo changes you know. Ask us to confirm which version and accessories the quote includes."
         }
       },
       {
@@ -75,7 +75,7 @@
         "name": "Where can a buyer submit the TALRIVO website RFQ form?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Use the direct inquiry form on the Contact TALRIVO page or the RFQ form on the home page. Both collect the buyer, market, product, quantity, timing and project requirements needed for follow-up."
+          "text": "Use the form on this page or the home page. Start with your contact details, product interest and question. Add market, quantity and timing details when you know them."
         }
       },
       {
@@ -124,7 +124,7 @@
     "name": "Contact TALRIVO | Audio Samples & Private-Label RFQs",
     "url": "https://talrivo.com/contact/",
     "description": "Request gaming headset, Bluetooth headphone or TWS earbud samples. Discuss private-label branding, packaging and model-specific documents with TALRIVO.",
-    "dateModified": "2026-11-11",
+    "dateModified": "2026-11-26",
     "mainEntity": {
       "@type": "Organization",
       "name": "TALRIVO",
@@ -154,13 +154,13 @@
       <div>
         <p class="label">Contact TALRIVO</p>
         <h1>Discuss audio samples and private-label projects</h1>
-        <p>Ask about gaming headsets, Bluetooth headphones or TWS earbuds. Share the model or catalogue code, target market and sample requirements so we can review the selected version, branding, packaging and product documents with you.</p>
+        <p>Not sure which model fits your project, or what to check before ordering samples? Tell us what you need to connect it to, where you plan to sell it and your main question. If you have a model in mind, include its code or product link.</p>
         <p>TALRIVO represents our own audio manufacturing business in China. Our team handles sample requests, OEM/ODM requirements and production follow-up. Contact us directly for the company and legal-entity details relevant to your project.</p>
         <div class="hero-actions seo-cta-actions">
-          <a class="button primary" href="#inquiry-form">Open the RFQ Form</a>
-          <a class="button secondary" href="https://wa.me/8613824276001?text=Hello%20TALRIVO%2C%20I%20would%20like%20to%20discuss%20audio%20product%20samples." target="_blank" rel="noopener">WhatsApp Quick Question</a>
+          <a class="button primary" href="#inquiry-form">Send a product question</a>
+          <a class="button secondary" href="https://wa.me/8613824276001?text=Hello%20TALRIVO%2C%20I%20would%20like%20to%20discuss%20audio%20product%20samples." target="_blank" rel="noopener">Ask on WhatsApp</a>
           <a class="email-link" href="mailto:sales@talrivo.com?subject=TALRIVO%20Audio%20Product%20Inquiry">sales@talrivo.com</a>
-          <a class="button secondary" href="../rfq-guide/">Use the RFQ Template</a>
+          <a class="button secondary" href="../rfq-guide/">Need a quote? Use the checklist</a>
         </div>
       </div>
       <img src="../assets/responsive/g938-overview-960.webp" srcset="../assets/responsive/g938-overview-480.webp 480w, ../assets/responsive/g938-overview-960.webp 960w" sizes="(max-width: 820px) calc(100vw - 32px), 560px" alt="Contact TALRIVO about gaming headset sample requests and RFQs" width="1160" height="1250" fetchpriority="high" decoding="async">
@@ -169,15 +169,15 @@
     <section class="seo-section rfq" id="direct-inquiry">
       <div class="rfq-intro">
         <p class="label">Direct website inquiry</p>
-        <h2>Send your product requirements without opening an email app</h2>
-        <p>The form sends the inquiry directly to TALRIVO. Use email or WhatsApp as a fallback if online submission is unavailable.</p>
+        <h2>Start with the question you need answered</h2>
+        <p>Ask about a model, compare sample options or discuss your own branding. Share what you know now; you can leave undecided project details for follow-up. If the form does not work, use email or WhatsApp.</p>
         <div class="rfq-checklist">
-          <strong>Include these details</strong>
+          <strong>What would help us answer?</strong>
           <ul>
-            <li>Company, destination market and sales channel</li>
-            <li>Selected model or product category, such as G938, G941, TWS044F or Earclip09S</li>
-            <li>Estimated quantity and sample timing</li>
-            <li>Logo, packaging, manual and document questions</li>
+            <li>Your main question and the model or product type</li>
+            <li>For connection questions: the device and how you want to connect it</li>
+            <li>For samples: your market and when you need them</li>
+            <li>For a quote: quantity and any logo or packaging changes, if known</li>
           </ul>
         </div>
         <div class="direct-contact">
@@ -216,7 +216,7 @@
         <input type="hidden" name="product_reference" id="contact-product-reference">
         <input type="hidden" name="form_version" value="contact-rfq-flow-20261113source">
         <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
-        <p class="form-helper">Required fields: name, business email, product interest, inquiry type, project requirements and consent. For a lighter first step, use WhatsApp or write one short model question in the message field.</p>
+        <p class="form-helper">Choose a product and inquiry type, then write your question. We also need your name, business email and permission to reply. The extra project details below are optional.</p>
         <div class="two-columns">
           <label>Full name <input name="name" autocomplete="name" required></label>
           <label>Business email <input name="email" type="email" autocomplete="email" required></label>
@@ -314,8 +314,8 @@
           </label>
         </div>
         <p class="form-helper" id="contact-reference-note" hidden></p>
-        <label>Project requirements
-          <textarea name="message" rows="5" required aria-describedby="model-reference-help" placeholder="Model or video link and timestamp, target market, intended use and your question..."></textarea>
+        <label>Your question or requirements
+          <textarea name="message" rows="5" required aria-describedby="model-reference-help" placeholder="Example: I am comparing headsets for PC gaming in Germany. Which models should I review for samples?"></textarea>
           <span class="form-helper" id="model-reference-help">Not sure of the model? Include the video link and timestamp, or describe the color and shape. To share a screenshot, use the email or WhatsApp contact above. Model features and availability will be confirmed before sample selection.</span>
         </label>
         <details class="rfq-optional-details">
@@ -419,42 +419,13 @@
     </section>
 
     <section class="seo-section">
-      <div class="section-heading"><div><p class="label">Choose a contact route</p><h2>Start from the current buying stage</h2></div><p class="intro">Each route leads to the information needed for that stage while keeping the final inquiry connected to the TALRIVO form or official email.</p></div>
+      <div class="section-heading"><div><p class="label">Choose a contact route</p><h2>Need help choosing your next step?</h2></div><p class="intro">Still comparing? Use these pages to narrow down a model or prepare a sample or quotation question.</p></div>
       <div class="seo-grid">
-        <article><h3><a class="text-action" href="../gaming-headsets/">Compare gaming headset models first</a></h3><p>Use the gaming headset category when the project needs a wired, wireless or model-level shortlist before contact.</p></article>
-        <article><h3><a class="text-action" href="../tws-earbuds/">Compare TWS earbud models first</a></h3><p>Use the TWS category when the project needs an in-ear, open-ear or earclip sample direction before contact.</p></article>
-        <article><h3><a class="text-action" href="../sample-request/">Request product samples</a></h3><p>Prepare the selected model or category, market, intended use, quantity range, required timing and later branding needs.</p></article>
+        <article><h3><a class="text-action" href="../gaming-headsets/">Compare gaming headset models first</a></h3><p>Compare wired and wireless options, then open the model pages that fit your target devices.</p></article>
+        <article><h3><a class="text-action" href="../tws-earbuds/">Compare TWS earbud models first</a></h3><p>Compare in-ear and open-ear designs before choosing models to review for samples.</p></article>
+        <article><h3><a class="text-action" href="../sample-request/">Request product samples</a></h3><p>Have a model in mind? Check what to include in a sample request and what to review before an order.</p></article>
         <article><h3><a class="text-action" href="../oem-odm/">Discuss OEM customization</a></h3><p>Confirm the base model and sample version before detailed logo, color, packaging, manual and accessory review.</p></article>
-        <article><h3><a class="text-action" href="../rfq-guide/">Prepare a quotation request</a></h3><p>Use the RFQ template to connect product scope, commercial context, sample plan, branding and document questions.</p></article>
-      </div>
-    </section>
-
-    <section class="seo-section">
-      <div class="section-heading"><div><p class="label">First message checklist</p><h2>What to include before contacting TALRIVO</h2></div><p class="intro">The website RFQ form already collects these fields, so buyers can use the same structure for email, WhatsApp, LinkedIn or WeChat follow-up.</p></div>
-      <div class="buyer-summary">
-        <div><strong>Buyer context</strong><span>Company, destination market, customer type and sales channel.</span></div>
-        <div><strong>Product context</strong><span>Model or category, intended use, connection direction, quantity range and sample timing.</span></div>
-        <div><strong>Project context</strong><span>Branding scope, packaging and manual language, accessories and documents to check.</span></div>
-      </div>
-    </section>
-
-    <section class="seo-section">
-      <div class="section-heading"><div><p class="label">Official TALRIVO routes</p><h2>Keep product requirements connected</h2></div></div>
-      <div class="link-list">
-        <a href="#inquiry-form">Website RFQ Form</a>
-        <a class="whatsapp-link" href="https://wa.me/8613824276001?text=Hello%20TALRIVO%2C%20I%20would%20like%20to%20discuss%20audio%20product%20samples." target="_blank" rel="noopener">WhatsApp QR / Chat</a>
-        <a href="mailto:sales@talrivo.com?subject=TALRIVO%20Audio%20Product%20Inquiry">sales@talrivo.com</a>
-        <a href="../rfq-guide/">Audio Product RFQ Template</a>
-        <a href="../sample-request/">Audio Product Sample Request</a>
-        <a href="../insights/gaming-headset-sample-process-checklist/">Sample Process Checklist</a>
-        <a href="../tws-earbuds/tws044f/">TWS044F In-Ear TWS Earbuds</a>
-        <a href="../tws-earbuds/earclip09s/">Earclip09S Open-Ear TWS Earbuds</a>
-        <a href="../insights/in-ear-vs-open-ear-tws-earbuds-private-label/">In-Ear vs Open-Ear TWS Guide</a>
-        <a href="../insights/private-label-gaming-headset-rfq-checklist/">Private Label RFQ Checklist</a>
-        <a href="../insights/gaming-headset-import-documents-checklist/">Import Documents Checklist</a>
-        <a href="../product-comparison/">Product Comparison</a>
-        <a href="https://www.linkedin.com/in/lilylee-oemaudio/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.youtube.com/@TALRIVO" target="_blank" rel="noopener">YouTube</a>
+        <article><h3><a class="text-action" href="../rfq-guide/">Prepare a quotation request</a></h3><p>Use the checklist to describe the model, quantity, packaging and delivery details you already know.</p></article>
       </div>
     </section>
 
@@ -462,22 +433,22 @@
       <div class="section-heading"><div><p class="label">Contact FAQ</p><h2>Questions before contacting TALRIVO</h2></div></div>
       <div class="seo-grid">
         <article><h3>What is the official TALRIVO email for product inquiries?</h3><p>Use sales@talrivo.com for gaming headset model details, TWS earbud samples, audio product RFQs, logo and packaging discussions, and product document questions.</p></article>
-        <article><h3>What information should a buyer include in the first message?</h3><p>Include the target market, sales channel, selected model or product category, intended use, estimated quantity range, sample timing, branding scope and documents to check.</p></article>
+        <article><h3>What information should a buyer include in the first message?</h3><p>Start with your question and a model code, product link or product type. Add your target devices and market if known. Quantity, timing and branding details help with a quote, but you do not need a complete buying plan to ask.</p></article>
         <article><h3>Can buyers use this page for TWS044F and Earclip09S sample questions?</h3><p>Yes. Buyers can use the contact form for TWS044F in-ear TWS, Earclip09S open-ear TWS, TWS model comparison, private-label sample requests and packaging review.</p></article>
         <article><h3>Can buyers use this page for G926, G938 and G941 sample questions?</h3><p>Yes. Buyers can use the contact form for G926, G938, G941 and other TALRIVO gaming headset sample questions, model comparison, packaging review and RFQ preparation.</p></article>
-        <article><h3>How can buyers confirm a TALRIVO quotation?</h3><p>TALRIVO does not publish fixed product prices on the website. A quotation should be confirmed through an RFQ because model version, quantity range, accessories, packaging, branding scope and destination-market requirements can change the commercial scope.</p></article>
-        <article><h3>Where can a buyer submit the TALRIVO website RFQ form?</h3><p>Use the direct inquiry form on the Contact TALRIVO page or the RFQ form on the home page. Both collect the buyer, market, product, quantity, timing and project requirements needed for follow-up.</p></article>
+        <article><h3>How can buyers confirm a TALRIVO quotation?</h3><p>Prices are confirmed for the selected model and order details. Send the model or product type, quantity, destination market and any packaging or logo changes you know. Ask us to confirm which version and accessories the quote includes.</p></article>
+        <article><h3>Where can a buyer submit the TALRIVO website RFQ form?</h3><p>Use the form on this page or the home page. Start with your contact details, product interest and question. Add market, quantity and timing details when you know them.</p></article>
         <article><h3>Can buyers contact TALRIVO through LinkedIn, WhatsApp or WeChat?</h3><p>Yes. LinkedIn, WhatsApp and WeChat can support initial communication. Model versions, samples, quotation scope, packaging and document requirements should also be recorded in the website form or email.</p></article>
         <article><h3>Should sample, customization and quotation questions be sent together?</h3><p>They can be included in one focused message when the model, market, quantity and buying stage are clear. Buyers can also use the sample request, customization and RFQ guide pages to prepare each step.</p></article>
       </div>
     </section>
 
     <section class="seo-cta">
-      <h2>Send TALRIVO a focused product inquiry</h2>
-      <p>Share the market, sales channel, selected model or category, intended use, quantity range, sample timing, branding scope and documents to check.</p>
+      <h2>What do you need to confirm before choosing samples?</h2>
+      <p>Send the model or product type and your main question. Include your target devices and market if known so we can review the right version with you.</p>
       <div class="seo-cta-actions">
-        <a class="button primary" href="#inquiry-form">Open the RFQ Form</a>
-        <a class="button secondary" href="https://wa.me/8613824276001?text=Hello%20TALRIVO%2C%20I%20would%20like%20to%20discuss%20audio%20product%20samples." target="_blank" rel="noopener">WhatsApp Quick Question</a>
+        <a class="button primary" href="#inquiry-form">Send a product question</a>
+        <a class="button secondary" href="https://wa.me/8613824276001?text=Hello%20TALRIVO%2C%20I%20would%20like%20to%20discuss%20audio%20product%20samples." target="_blank" rel="noopener">Ask on WhatsApp</a>
         <a class="email-link" href="mailto:sales@talrivo.com?subject=TALRIVO%20Audio%20Product%20Inquiry">sales@talrivo.com</a>
       </div>
     </section>

@@ -33,7 +33,7 @@
  .homepage-hero-shade { height:330px; background:linear-gradient(180deg,rgba(21,42,75,0) 55%,#152a4b 97%); }
  .homepage-hero-copy { padding:22px 24px 32px; }
  .homepage-hero-eyebrow {font-size:11px;letter-spacing:1.1px;margin-bottom:17px;}
- .homepage-hero-copy h1 {font-size:46px;letter-spacing:-1.8px;margin-bottom:18px;}
+ .homepage-hero-copy h1 {font-size:clamp(32px,10vw,46px);letter-spacing:-1.8px;margin-bottom:18px;}
  .homepage-hero-intro {font-size:18px;margin-bottom:10px;}
  .homepage-hero-detail {font-size:14px;max-width:100%;margin-bottom:23px;}
  .homepage-hero-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
