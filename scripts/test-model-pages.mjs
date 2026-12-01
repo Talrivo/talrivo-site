@@ -73,9 +73,9 @@ for (const model of review.models) {
 assert.equal(pending, 6);
 
 const reviewedTws = [
-  ['TWS042S', '6mm ANC Earbuds for Custom Branding | TWS042S', 'tws042s-selection',
+  ['TWS042S', 'Private Label Noise Cancelling Earbuds | TWS042S', 'tws042s-selection',
     { 'Driver diameter': '6mm', 'Earbud battery': '30mAh', 'Charging case battery': '600mAh' }],
-  ['TWS057', '13mm ANC Earbuds with 300mAh Case | TWS057', 'tws057-case-review',
+  ['TWS057', 'Wireless ANC Earbuds with 13mm Drivers | TWS057', 'tws057-case-review',
     { 'Driver diameter': '13mm', 'Earbud battery': '35mAh', 'Charging case battery': '300mAh' }],
   ['TWS029', '12mm True Wireless Earbuds for Private Label | TWS029', 'tws029-fit-review',
     { 'Driver diameter': '12mm', 'Earbud battery': '50mAh', 'Charging case battery': '300mAh' }],
@@ -98,12 +98,12 @@ for (const [name, title, anchor, facts] of reviewedTws) {
   assert.equal(new Set(descriptions).size, 1);
   assert.equal(descriptions[0], esc(model.description));
   assert.doesNotMatch(`${title} ${model.description}`, /\d+\s*(?:hours?|[hH]\b)|free samples?|guaranteed/i);
-  assert.equal(model.dateModified, '2026-11-02');
+  assert.equal(model.dateModified, name === 'TWS029' ? '2026-11-02' : '2026-12-02');
   const webPage = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map(([, json]) => JSON.parse(json)).find(schema => schema['@type'] === 'WebPage');
   assert.equal(webPage.description, model.description);
   assert.equal(webPage.dateModified, model.dateModified);
-  assert.ok(sitemap.includes(`<loc>https://talrivo.com/${model.page}</loc>\n    <lastmod>2026-11-02</lastmod>`));
+  assert.ok(sitemap.includes(`<loc>https://talrivo.com/${model.page}</loc>\n    <lastmod>${model.dateModified}</lastmod>`));
   assert.ok(html.includes(`href="#${anchor}"`));
   assert.equal((html.match(new RegExp(`id="${anchor}"`, 'g')) || []).length, 1);
   const specs = Object.fromEntries(model.specifications);
