@@ -179,7 +179,7 @@ assert.ok(category.indexOf('id="headset-models"') < category.indexOf('aria-label
 assert.ok(category.indexOf('id="headset-models"') < category.indexOf('Worked selection example'),
   'Show model choices before the illustrative selection process');
 const g926 = readFileSync('gaming-headsets/g926-wireless/index.html', 'utf8');
-const g926Title = 'RGB Wireless Gaming Headset for Your Brand | G926';
+const g926Title = '2.4GHz RGB Wireless Gaming Headset with Detachable Mic | G926';
 const g926Description = 'Source the G926 RGB wireless gaming headset for your brand. See 50mm drivers, a detachable mic, receiver photos and logo or packaging options.';
 for (const markup of [
   `<title>${g926Title}</title>`,
