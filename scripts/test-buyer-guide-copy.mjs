@@ -184,7 +184,7 @@ assert.ok(readFileSync('gaming-headsets/g936-lightweight/index.html', 'utf8')
 console.log('Buyer-demand guide checks passed: two distinct intents, matching FAQs, factual limits and three discovery links.');
 
 const hubUrl = 'https://talrivo.com/insights/';
-const hubTitle = 'Gaming Headset Sourcing Guides for Importers | TALRIVO';
+const hubTitle = 'Gaming Headset, Bluetooth Headphone and Earbud Guides | TALRIVO';
 assert.ok(index.includes(`<title>${hubTitle}</title>`));
 assert.ok(index.includes(`<link rel="canonical" href="${hubUrl}">`));
 for (const attribute of ['property="og:title"', 'name="twitter:title"']) {
@@ -197,7 +197,7 @@ assert.equal(new Set(hubDescriptions).size, 1);
 const hubSchemas = [...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json));
 const hubCollection = hubSchemas.find(schema => schema['@type'] === 'CollectionPage');
-assert.equal(hubCollection.dateModified, '2026-11-18');
+assert.equal(hubCollection.dateModified, '2026-12-02');
 assert.equal(hubCollection.description, hubDescriptions[0]);
 const topicIds = ['connection-guides', 'sound-comfort-guides', 'quote-guides', 'sample-guides', 'model-comparisons', 'earbud-guides'];
 const topicSections = [...index.matchAll(/<section class="seo-section guide-topic" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
@@ -220,9 +220,9 @@ for (const target of [
   'gaming-headset-ear-cushion-material-sample-checklist/#material-comparison',
   'private-label-gaming-headset-rfq-checklist/#quote-comparison',
 ]) assert.ok(index.includes(`href="${target}"`));
-assert.ok(index.includes('class="button primary" href="#connection-guides"'));
+assert.ok(index.includes('class="button primary" href="compare-wired-wireless-gaming-headsets/"'));
 assert.ok(index.includes('href="../contact/?product=audio-products&amp;inquiry=rfq#inquiry-form"'));
-assert.ok(demandSitemap.includes(`<loc>${hubUrl}</loc>\n    <lastmod>2026-11-18</lastmod>`));
+assert.ok(demandSitemap.includes(`<loc>${hubUrl}</loc>\n    <lastmod>2026-12-02</lastmod>`));
 assert.ok(demandLlms.includes(`[Insights](${hubUrl}):`));
 assert.doesNotMatch(index, /For GEO|guaranteed to increase clicks|zero latency/i);
 const videoSection = index.match(/<section[^>]*id="product-videos"[\s\S]*?<\/section>/)[0];

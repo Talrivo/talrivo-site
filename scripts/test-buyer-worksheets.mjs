@@ -33,7 +33,7 @@ for (const [file, reference] of [
 }
 assert.match(section, /No email is needed/);
 assert.ok(readFileSync('llms.txt', 'utf8').includes('#buyer-worksheets'));
-assert.ok(hub.includes('<title>Gaming Headset Sourcing Guides for Importers | TALRIVO</title>'));
+assert.ok(hub.includes('<title>Gaming Headset, Bluetooth Headphone and Earbud Guides | TALRIVO</title>'));
 console.log('Buyer worksheet checks passed: three direct downloads, source versions, real guide anchors, sharing boundaries and stable title.');
 
 // Download promises must resolve to versioned, editable resources and instructions.
