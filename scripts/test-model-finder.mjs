@@ -69,6 +69,10 @@ const visible = id => sections.get('#'+id).entries.filter(entry => !entry.hidden
 const listedLabels = () => [...visible('wireless-models'), ...visible('wired-models')]
   .map(entry => entry.link.textContent);
 for (const [query, expected] of [
+  ['wireless gaming headphones with a charging station', ['G946 wireless']],
+  ['wired gaming headphones with a charging station', []],
+  ['wireless gaming headphones with a charging dock for phone', []],
+  ['G926 wireless headphones with a removable mic', ['G926 wireless']],
   ['charging dock', ['G946 wireless']],
   ['fabric cushions', ['G936 wireless']],
   ['gaming headset with cloth ear cups', ['G936 wireless']],

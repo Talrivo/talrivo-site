@@ -1,13 +1,15 @@
 const searchWords = text => String(text).normalize('NFKC').toLowerCase()
   .replace(/\bheadphones?\b/g, 'headset')
-  .replace(/\bwith (?:a )?(?=(?:detachable )?mic(?:rophone)?\b)/g, '')
+  .replace(/\bremovable\s+(?=(?:boom\s+)?mic(?:rophone)?\b)/g, 'detachable ')
+  .replace(/\bcharging station\b/g, 'charging dock')
+  .replace(/\bwith\s+(?:a\s+)?(?=(?:(?:detachable )?(?:boom )?mic(?:rophone)?|charging dock)\b)/g, '')
   .replace(/\bg[\s-]+(\d+)\b/g, 'g$1')
   .replace(/\b2\.4\s*g(?:hz)?\b/g, '2.4ghz')
   .replace(/(\d)\s+(mm|mah|ms|ghz)\b/g, '$1$2')
   .match(/[a-z0-9]+(?:\.[a-z0-9]+)*/g) || [];
 
 export function modelMatches(label, query, details = '') {
-  const search = String(query).slice(0, 40).normalize('NFKC').trim();
+  const search = String(query).normalize('NFKC').trim();
   if (!search) return true;
   const tokens = searchWords(search);
   // Unsupported input must not silently match every product.
