@@ -32,7 +32,7 @@ assert.match(html, /product=g926&amp;inquiry=quick-question#inquiry-form/);
 const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json));
 const page = schemas.find(schema => schema['@type'] === 'WebPage');
-assert.equal(page.dateModified, '2026-10-27');
+assert.equal(page.dateModified, '2026-12-01');
 assert.equal(page.image[0], 'https://talrivo.com/assets/catalog/g926-wireless/evidence/display/g926-product-overview-receiver.jpg');
 const section = html.match(/<section class="seo-section seo-faq">([\s\S]*?)<\/section>/)[1];
 const decode = text => text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');

@@ -233,7 +233,7 @@ for (const fact of ['charging-dock option', '50mm driver', 'detachable microphon
 assert.ok(wireless.includes('href="../gaming-headsets/g947-foldable/"'), 'Keep G947 discoverable');
 assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/wireless-gaming-headsets/</loc>\n    <lastmod>2026-12-01</lastmod>'));
 assert.ok(wireless.includes('<h3><a href="../gaming-headsets/g926-wireless/">RGB wireless headset with 50mm drivers</a></h3>'));
-assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/gaming-headsets/g926-wireless/</loc>\n    <lastmod>2026-10-27</lastmod>'));
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/gaming-headsets/g926-wireless/</loc>\n    <lastmod>2026-12-01</lastmod>'));
 assert.ok(readFileSync('llms.txt', 'utf8').includes('[RGB Wireless Gaming Headset / G926]'));
 const modelSection = category.match(/<section[^>]*id="headset-models"[\s\S]*?<\/section>/)[0];
 const cards = [...modelSection.matchAll(/<article>[\s\S]*?<\/article>/g)].map(([card]) => card);
