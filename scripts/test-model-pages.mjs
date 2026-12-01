@@ -127,14 +127,14 @@ assert.match(twsHtmlByModel.get('TWS057'), /Do not open or service a case based 
 assert.match(twsHtmlByModel.get('TWS029'), /this reviewed record does not identify TWS029 as an ANC model/);
 assert.match(twsHtmlByModel.get('TWS029'), /do not establish wearing retention/);
 const twsCategory = readFileSync('tws-earbuds/index.html', 'utf8');
-assert.ok(twsCategory.includes('<title>TWS Earbuds: In-Ear and Open-Ear Models | TALRIVO</title>'));
+assert.ok(twsCategory.includes('<title>Private Label Wireless Earbuds: In-Ear, Clip-On and ANC | TALRIVO</title>'));
 const listedOptions = twsCategory.match(/<div class="seo-grid" id="listed-configurations">([\s\S]*?)<\/div>/)[1];
 const optionLinks = [...listedOptions.matchAll(/<h3><a class="text-action" href="([^"]+)">([^<]+)<\/a><\/h3>/g)]
   .map(([, path, name]) => ({ name, url: `https://talrivo.com/tws-earbuds/${path}` }));
 assert.equal(optionLinks.length, 3);
 const collection = [...twsCategory.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json)).find(schema => schema['@type'] === 'CollectionPage');
-assert.equal(collection.dateModified, '2026-12-01');
+assert.equal(collection.dateModified, '2026-12-02');
 assert.deepEqual(collection.mainEntity.itemListElement.slice(2, 5).map(({ name, url }) => ({ name, url })), optionLinks);
 console.log('Reviewed TWS checks passed: three distinct product briefs and FAQs, unchanged listed facts, illustration/runtime limits and category discovery links.');
 
