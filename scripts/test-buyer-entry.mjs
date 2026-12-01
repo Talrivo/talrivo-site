@@ -223,7 +223,7 @@ const wirelessSchema = [...wireless.matchAll(/<script type="application\/ld\+jso
 assert.deepEqual(wirelessSchema.mainEntity.itemListElement.map(item => item.url),
   wirelessCards.map(([, , card]) => new URL(card.match(/<h3><a href="([^"]+)"/)[1], 'https://talrivo.com/wireless-gaming-headsets/').href));
 assert.deepEqual(wirelessSchema.mainEntity.itemListElement.map(item => item.position), [1, 2, 3, 4, 5, 6, 7]);
-assert.equal(wirelessSchema.dateModified, '2026-11-30');
+assert.equal(wirelessSchema.dateModified, '2026-12-01');
 for (const fact of ['charging-dock option', '50mm driver', 'detachable microphone',
   'the same G946 headset in both configurations', 'Confirm remaining accessories, dock power input and any hub functions', 'not an approved packing list',
   'href="../gaming-headsets/g946-rgb/#sample-configuration"',
@@ -231,7 +231,7 @@ for (const fact of ['charging-dock option', '50mm driver', 'detachable microphon
   assert.ok(wirelessCards[0][2].includes(fact), `Keep the G946 discovery boundary: ${fact}`);
 }
 assert.ok(wireless.includes('href="../gaming-headsets/g947-foldable/"'), 'Keep G947 discoverable');
-assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/wireless-gaming-headsets/</loc>\n    <lastmod>2026-11-30</lastmod>'));
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/wireless-gaming-headsets/</loc>\n    <lastmod>2026-12-01</lastmod>'));
 assert.ok(wireless.includes('<h3><a href="../gaming-headsets/g926-wireless/">RGB wireless headset with 50mm drivers</a></h3>'));
 assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/gaming-headsets/g926-wireless/</loc>\n    <lastmod>2026-10-27</lastmod>'));
 assert.ok(readFileSync('llms.txt', 'utf8').includes('[RGB Wireless Gaming Headset / G926]'));
@@ -388,5 +388,5 @@ const categorySchemas = [...category.matchAll(/<script type="application\/ld\+js
 const categoryFaq = category.match(/<section class="seo-section seo-faq">([\s\S]*?)<\/section>/)[1];
 const visibleCategoryFaq = [...categoryFaq.matchAll(/<article><h3>([^<]+)<\/h3><p>([^<]+)<\/p><\/article>/g)].map(([, question, answer]) => ({question,answer}));
 assert.deepEqual(categorySchemas.find(s => s['@type'] === 'FAQPage').mainEntity.map(q => ({question:q.name,answer:q.acceptedAnswer.text})), visibleCategoryFaq);
-assert.equal(categorySchemas.find(s => s['@type'] === 'CollectionPage').dateModified, '2026-11-26');
+assert.equal(categorySchemas.find(s => s['@type'] === 'CollectionPage').dateModified, '2026-12-01');
 console.log('Buyer route checks passed: sample category anchors, exact TWS sample selections and synchronized gaming FAQ.');
