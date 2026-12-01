@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
 const html = readFileSync('gaming-headsets/g926-wireless/index.html', 'utf8');
-assert.ok(html.includes('<title>RGB Wireless Gaming Headset for Your Brand | G926</title>'));
+assert.ok(html.includes('<title>2.4GHz RGB Wireless Gaming Headset with Detachable Mic | G926</title>'));
 assert.ok(html.includes('<link rel="canonical" href="https://talrivo.com/gaming-headsets/g926-wireless/">'));
 assert.match(html, /max-image-preview:large/);
 assert.match(html, /href="media.css\?v=20261027a"/);
