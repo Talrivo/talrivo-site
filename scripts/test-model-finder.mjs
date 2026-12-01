@@ -77,6 +77,8 @@ for (const [query, expected] of [
   ['53 mm', ['G938 wireless']],
   ['1000mAh', ['G941 wireless', 'G939 wireless', 'G938 wireless']],
   ['Bluetooth', ['G941 wireless', 'G938 wireless', 'G946 wireless', 'G947 wireless']],
+  ['G926 wireless headphones with a mic', ['G926 wireless']],
+  ['G926 wired headphones with mic', []],
   ['G941 Bluetooth', ['G941 wireless']],
   ['Ｇ９４６', ['G946 wireless']],
   ['wired fabric', []],

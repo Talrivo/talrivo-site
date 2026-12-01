@@ -1,4 +1,6 @@
 const searchWords = text => String(text).normalize('NFKC').toLowerCase()
+  .replace(/\bheadphones?\b/g, 'headset')
+  .replace(/\bwith (?:a )?(?=(?:detachable )?mic(?:rophone)?\b)/g, '')
   .replace(/\bg[\s-]+(\d+)\b/g, 'g$1')
   .replace(/\b2\.4\s*g(?:hz)?\b/g, '2.4ghz')
   .replace(/(\d)\s+(mm|mah|ms|ghz)\b/g, '$1$2')
