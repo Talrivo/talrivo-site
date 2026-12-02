@@ -85,7 +85,7 @@ assert.ok(heroSection, 'Retain the reviewed homepage lifestyle hero');
 assert.match(heroSection, /fetchpriority="high"/);
 assert.doesNotMatch(heroSection, /loading="lazy"|<video|<iframe/);
 assert.match(heroSection, /Illustrative scene/);
-assert.match(heroSection, /href="gaming-headsets\/"/);
+assert.match(heroSection, /href="products\/#headsets"/);
 assert.match(heroSection, /href="contact\/\?product=gaming-headsets&amp;inquiry=rfq#inquiry-form"/);
 assert.match(heroSection, /href="gaming-headsets\/g946-rgb\/#sample-configuration"/);
 assert.match(heroSection, /href="#quality"/);
