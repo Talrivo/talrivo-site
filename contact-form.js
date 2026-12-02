@@ -246,7 +246,7 @@ if (contactForm) {
   // Older links may use display names instead of current product keys.
   const unconfirmedProduct = !knownProduct && productKey && /^[A-Za-z0-9][A-Za-z0-9 _()./-]{0,119}$/.test(productKey)
     && !Object.hasOwn(Object.prototype, productKey) ? productKey : null;
-  const selectedProduct = knownProduct || (unconfirmedProduct ? productSelections["custom-audio"] : null);
+  const selectedProduct = knownProduct || (unconfirmedProduct ? productSelections[/^SY-/i.test(unconfirmedProduct) ? "wired-gaming-headsets" : "custom-audio"] : null);
   const selectedInquiry = Object.hasOwn(inquirySelections, inquiryKey) ? inquirySelections[inquiryKey] : null;
   // Configuration is a current product choice; a guide/video remains source context.
   const getActiveReference = () => selectedReference?.type === "configuration"

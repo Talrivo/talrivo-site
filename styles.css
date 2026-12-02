@@ -5946,3 +5946,5 @@ h2 {
 .product-catalogue .range-menu .sub-category { padding-left: 24px; font-size: .92em; }
 .product-catalogue .range-results h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); }
 .product-catalogue #range-count { margin: 8px 0 20px; color: #555; }
+
+.range-item .range-sample { display: inline-block; margin-top: 10px; color: #12665e; text-decoration: underline; }
