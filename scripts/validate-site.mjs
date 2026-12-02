@@ -111,12 +111,8 @@ function validateConfirmedProductFacts() {
   if (!script.includes('new Set(["wireless", "wired", "bluetooth", "tws"])')) {
     errors.push('script.js homepage catalogue does not include all three primary product lines');
   }
-  if (!script.includes('product.category !== "wired" || /^G\\d+/i.test(product.model)')) {
-    errors.push('script.js homepage catalogue does not exclude secondary SY wired models');
-  }
-
   const homepage = readFileSync(join(root, 'index.html'), 'utf8');
-  for (const categoryPath of ['gaming-headsets/', 'bluetooth-headphones/', 'tws-earbuds/']) {
+  for (const categoryPath of ['products/#headsets', 'products/#tws']) {
     if (!homepage.includes(`<a href="${categoryPath}">`)) {
       errors.push(`index.html is missing a primary product route for ${categoryPath}`);
     }

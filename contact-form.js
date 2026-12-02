@@ -246,7 +246,8 @@ if (contactForm) {
   // Older links may use display names instead of current product keys.
   const unconfirmedProduct = !knownProduct && productKey && /^[A-Za-z0-9][A-Za-z0-9 _()./-]{0,119}$/.test(productKey)
     && !Object.hasOwn(Object.prototype, productKey) ? productKey : null;
-  const selectedProduct = knownProduct || (unconfirmedProduct ? productSelections[/^SY-/i.test(unconfirmedProduct) ? "wired-gaming-headsets" : "custom-audio"] : null);
+  const catalogueModel = productKey === "wired-gaming-headsets" && /^SY-[A-Za-z0-9 ()-]{1,30}$/.test(params.get("model") || "") ? params.get("model") : null;
+  const selectedProduct = knownProduct || (unconfirmedProduct ? productSelections["custom-audio"] : null);
   const selectedInquiry = Object.hasOwn(inquirySelections, inquiryKey) ? inquirySelections[inquiryKey] : null;
   // Configuration is a current product choice; a guide/video remains source context.
   const getActiveReference = () => selectedReference?.type === "configuration"
@@ -269,8 +270,10 @@ if (contactForm) {
     referenceNote.textContent = [note, shortlistNote, unconfirmedProduct
       ? `Product reference from your link: ${unconfirmedProduct}. The model and availability have not been confirmed; please describe what you need below.` : ""]
       .filter(Boolean).join(" ");
+    if (catalogueModel && productInterest.value === productSelections["wired-gaming-headsets"]) referenceNote.textContent += ` Selected catalogue product: ${catalogueModel}. Please confirm the sample version.`;
     referenceNote.hidden = !referenceNote.textContent;
     productReference.value = [
+      catalogueModel && productInterest.value === productSelections["wired-gaming-headsets"] ? `Selected catalogue product: ${catalogueModel}` : "",
       reference ? `${reference.title}: ${reference.url}` : "",
       models.length ? `Requested wireless models: ${modelCodes}.${packageNote}` : "",
       unconfirmedProduct ? `Unconfirmed product reference from link: ${unconfirmedProduct}` : ""
