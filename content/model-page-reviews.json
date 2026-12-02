@@ -4,6 +4,103 @@
   "source": "Existing catalog.js records and script.js detailLibrary; no new engineering confirmation",
   "models": [
     {
+      "model": "G927",
+      "folder": "g927-wired",
+      "category": "wired",
+      "name": "Wired Gaming Headset",
+      "page": "gaming-headsets/g927-wired/",
+      "inquiryKey": "g927-wired",
+      "inquiryLabel": "G927 Wired Gaming Headset",
+      "indexable": true,
+      "dateModified": "2026-12-02",
+      "source": "G927 wired specifications and images supplied by the user on 2026-12-02. The user specifies static RGB lighting; a separate image claiming dynamic RGB is not used.",
+      "title": "Wired Gaming Headset with Mic and RGB | G927 | TALRIVO",
+      "heading": "Wired Gaming Headset with Mic and RGB",
+      "eyebrow": "G927 / wired / product samples",
+      "description": "Explore the G927 wired gaming headset with a rotating mic, static RGB lights, 50 mm drivers and 3.5 mm plus USB connectors. Ask about a sample.",
+      "overview": "Looking for a wired gaming headset for your product range? G927 has a rotating microphone, static RGB lighting and 50 mm drivers. Review the design and connections, then ask about a sample for your target devices.",
+      "responsiveGallery": true,
+      "imageQuality": 78,
+      "galleryIntro": "Review the supplied product and connector illustrations. The gaming scene is illustrative. Confirm the final appearance, connections and included parts on the sample.",
+      "specificationHeading": "G927 wired headset specifications",
+      "specificationIntro": "Specifications supplied for this wired version. Confirm the current sample and connector functions for your project.",
+      "specifications": [
+        [
+          "Driver",
+          "50 mm"
+        ],
+        [
+          "Headphone frequency response",
+          "20 Hz - 20 kHz"
+        ],
+        [
+          "Headphone impedance",
+          "32 Ω"
+        ],
+        [
+          "Connectors",
+          "3.5 mm + USB"
+        ],
+        [
+          "Microphone",
+          "Rotating boom microphone"
+        ],
+        [
+          "Microphone frequency response",
+          "50 Hz - 16 kHz"
+        ],
+        [
+          "Microphone sensitivity",
+          "-45 dB ± 3 dB"
+        ],
+        [
+          "Microphone impedance",
+          "≤ 2.3 kΩ"
+        ],
+        [
+          "Lighting",
+          "Static RGB"
+        ],
+        [
+          "Headband",
+          "Single headband with stainless steel band"
+        ],
+        [
+          "Controls",
+          "Adjustable inline controls"
+        ]
+      ],
+      "conflicts": [],
+      "notes": [
+        "Confirm the function of each connector and the inline controls for the selected sample. USB connection alone does not establish USB audio support."
+      ],
+      "assets": [
+        "assets/catalog/g927-wired/image-01.png",
+        "assets/catalog/g927-wired/image-02.png",
+        "assets/catalog/g927-wired/image-03.png"
+      ],
+      "assetDescriptions": [
+        {
+          "alt": "G927 wired gaming headset with microphone, RGB lighting and cables",
+          "caption": "Supplied product illustration. Confirm the appearance and included parts on your sample."
+        },
+        {
+          "alt": "Illustrated gaming scene with a G927 headset",
+          "caption": "Illustrative gaming scene, not a product performance test."
+        },
+        {
+          "alt": "Illustration of G927 3.5 mm and USB connectors",
+          "caption": "Connector illustration. Confirm the function of each connector for your target devices."
+        }
+      ],
+      "relatedLinks": [
+        {
+          "href": "../../products/#wired",
+          "label": "Browse Wired Headsets"
+        }
+      ]
+    },
+    {
       "model": "G942",
       "folder": "g942-wireless",
       "category": "wireless",

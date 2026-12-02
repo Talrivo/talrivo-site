@@ -546,6 +546,24 @@ window.talrivoCatalog = [
     "public": false
   },
   {
+    "model": "G927",
+    "name": "Wired Gaming Headset",
+    "category": "wired",
+    "label": "Wired",
+    "summary": "Wired gaming headset with rotating microphone and static RGB lighting.",
+    "specs": [
+      "3.5 mm + USB connectors",
+      "50 mm drivers",
+      "Static RGB lighting"
+    ],
+    "images": [
+      "image-01.webp"
+    ],
+    "folder": "g927-wired",
+    "page": "gaming-headsets/g927-wired/",
+    "video": null
+  },
+  {
     "model": "G926",
     "name": "Wired Gaming Headset",
     "category": "wired",
