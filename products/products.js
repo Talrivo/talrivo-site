@@ -4,16 +4,14 @@ const filters = {
   wireless: { label: "Wireless Gaming Headsets", kinds: ["wireless"] },
   wired: { label: "Wired Gaming Headsets", kinds: ["wired"] },
   bluetooth: { label: "Bluetooth Headphones", kinds: ["bluetooth"] },
-  tws: { label: "TWS Earbuds", kinds: ["tws"] },
-  "tws-anc": { label: "Noise Cancelling Earbuds", kinds: ["tws"], feature: "anc" },
-  "tws-basic": { label: "Standard Wireless Earbuds", kinds: ["tws"], feature: "standard" },
-  "tws-confirm": { label: "Standard Wireless Earbuds", kinds: ["tws"], feature: "standard" },
-  bone: { label: "Standard Wireless Earbuds", kinds: ["tws"], feature: "standard" }
+  tws: { label: "TWS Earbuds", kinds: ["tws"] }
 };
 const cards = [...document.querySelectorAll(".range-item")];
 const links = [...document.querySelectorAll("[data-filter]")];
 function updateProducts() {
-  const filter = filters[location.hash.slice(1)] || filters.all;
+  const requested = location.hash.slice(1);
+  const oldTwsFilters = ["tws-anc", "tws-basic", "tws-confirm", "bone"];
+  const filter = oldTwsFilters.includes(requested) ? filters.tws : filters[requested] || filters.all;
   let count = 0;
   for (const card of cards) {
     const visible = filter.kinds.includes(card.dataset.kind) && (!filter.feature || (card.dataset.features || "").split(" ").includes(filter.feature));
@@ -22,7 +20,7 @@ function updateProducts() {
   }
   document.querySelector("#range-heading").textContent = filter.label;
   document.querySelector("#range-count").textContent = count + (count === 1 ? " product" : " products");
-  document.querySelector(".catalogue-intro").textContent = filter.feature === "anc" ? "ANC is listed for these earbuds. Confirm the version when requesting a sample." : filter.feature === "standard" ? "Wireless earbuds without active noise cancellation for everyday listening." : "Choose a product type and compare the photos. Ask us to confirm the version and sample details.";
+  document.querySelector(".catalogue-intro").textContent = "Choose a product type and compare the photos. Ask us to confirm the version and sample details.";
   for (const link of links) {
     if (filters[link.dataset.filter] === filter) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
