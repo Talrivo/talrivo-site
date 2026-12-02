@@ -5963,3 +5963,55 @@ h2 {
 @media(max-width:720px) { .product-catalogue { padding: 18px 16px 40px; } .product-catalogue .range-menu { padding: 12px; } .product-catalogue .range-cards { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; } .product-catalogue .range-item { padding: 10px; } }
 
 @media(max-width:720px) { .product-catalogue .range-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; } .product-catalogue .range-menu strong { grid-column:1 / -1; } .product-catalogue .range-menu a { font-size:.8rem; padding:7px 6px; line-height:1.3; } .product-catalogue .range-menu .sub-category { padding-left:12px; } }
+
+/* Shared product navigation */
+.range-browser .range-menu {
+  background: linear-gradient(155deg, #15233b 0%, #0b1424 100%);
+  color: #f5f9fc;
+  border: 1px solid #24364b;
+  border-radius: 12px;
+  padding: 22px 14px;
+  box-shadow: 0 12px 30px rgba(11, 20, 36, .14);
+}
+.range-browser .range-menu strong {
+  display: block;
+  color: #b6eaf0;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 0 10px 12px;
+  margin: 0 0 8px;
+  border-bottom: 1px solid rgba(196, 225, 235, .18);
+}
+.range-browser .range-menu a {
+  display: block;
+  color: #ecf3f6;
+  border: 0;
+  border-radius: 5px;
+  padding: 10px;
+  font-size: .9rem;
+  line-height: 1.35;
+  transition: background .18s ease, color .18s ease;
+}
+.range-browser .range-menu a.sub-category { padding-left: 24px; font-size: .85rem; color: #c7d4de; }
+.range-browser .range-menu a:hover,
+.range-browser .range-menu a:focus-visible { color: #fff; background: rgba(160, 224, 236, .14); }
+.range-browser .range-menu a[aria-current],
+.range-browser .range-menu a:target { color: #102b38; background: #b2eaf1; font-weight: 700; }
+.product-catalogue .range-results h1 { color: #101a29; letter-spacing: -.035em; }
+.product-catalogue .range-item { border-color: #e0e5e9; box-shadow: 0 8px 24px rgba(15, 31, 48, .07); }
+.product-catalogue .range-item:focus-within,
+.product-catalogue .range-item:hover { border-color: #9ecbd3; box-shadow: 0 12px 26px rgba(15, 31, 48, .13); }
+.product-catalogue .range-item strong { font-size: 1rem; color: #101a29; }
+@media (max-width: 720px) {
+  .range-browser .range-menu { padding: 14px; gap: 4px; box-shadow: 0 8px 20px rgba(11, 20, 36, .12); }
+  .range-browser .range-menu strong { padding-bottom: 10px; }
+  .range-browser .range-menu a { padding: 9px 8px; font-size: .83rem; }
+  .range-browser .range-menu a.sub-category { padding-left: 12px; font-size: .8rem; }
+}
+
+@media (max-width: 720px) {
+  .product-catalogue .range-menu #headsets,
+  .product-catalogue .range-menu #tws { grid-column: 1 / -1; font-weight: 700; border-top: 1px solid rgba(196, 225, 235, .18); margin-top: 4px; }
+}
