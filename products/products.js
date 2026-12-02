@@ -7,8 +7,8 @@ const filters = {
   tws: { label: "TWS Earbuds", kinds: ["tws"] },
   "tws-anc": { label: "Noise Cancelling Earbuds", kinds: ["tws"], feature: "anc" },
   "tws-basic": { label: "Standard Wireless Earbuds", kinds: ["tws"], feature: "standard" },
-  "tws-confirm": { label: "ANC to Confirm", kinds: ["tws"], feature: "confirm" },
-  bone: { label: "Bone Conduction", kinds: ["tws"], feature: "bone" }
+  "tws-confirm": { label: "Standard Wireless Earbuds", kinds: ["tws"], feature: "standard" },
+  bone: { label: "Standard Wireless Earbuds", kinds: ["tws"], feature: "standard" }
 };
 const cards = [...document.querySelectorAll(".range-item")];
 const links = [...document.querySelectorAll("[data-filter]")];
@@ -22,7 +22,7 @@ function updateProducts() {
   }
   document.querySelector("#range-heading").textContent = filter.label;
   document.querySelector("#range-count").textContent = count + (count === 1 ? " product" : " products");
-  document.querySelector(".catalogue-intro").textContent = filter.feature === "anc" ? "ANC is listed for these earbuds. Confirm the version when requesting a sample." : filter.feature === "standard" ? "Explore standard wireless earbuds for everyday listening. ANC availability varies or is unconfirmed for some models; please check the version before ordering." : filter.feature === "confirm" ? "Ask us to confirm whether these earbuds have active noise cancellation." : "Choose a product type and compare the photos. Ask us to confirm the version and sample details.";
+  document.querySelector(".catalogue-intro").textContent = filter.feature === "anc" ? "ANC is listed for these earbuds. Confirm the version when requesting a sample." : filter.feature === "standard" ? "Wireless earbuds without active noise cancellation for everyday listening." : "Choose a product type and compare the photos. Ask us to confirm the version and sample details.";
   for (const link of links) {
     if (filters[link.dataset.filter] === filter) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
