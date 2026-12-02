@@ -5923,3 +5923,20 @@ h2 {
 .home-page .service-band .label {
   color: #b9c3c5;
 }
+
+.range-browser {display:grid;grid-template-columns:minmax(155px,210px) minmax(0,1fr);gap:clamp(18px,3vw,48px);max-width:1440px;margin:auto;padding:32px clamp(16px,4vw,64px);scroll-margin-top:100px}
+.range-menu {align-self:start;display:grid;gap:4px;position:sticky;top:96px}
+.range-menu strong {font-size:1.3rem;margin-bottom:8px}
+.range-menu a {padding:8px 10px;color:inherit;text-decoration:none;border-left:2px solid #ddd}
+.range-menu a[aria-current],.range-menu a:hover {border-color:currentColor;background:#f3f3f3}
+.range-results h2 {margin:0 0 18px}
+.range-cards {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:16px}
+.range-item {min-width:0;border:1px solid #ddd;border-radius:8px;overflow:hidden;padding:12px;background:white;color:#191919}
+.range-item img {width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;display:block}
+.range-item a {color:inherit;text-decoration:none;display:block}
+.range-item a:hover strong {text-decoration:underline}
+.range-item small,.range-item strong {display:block;margin-top:6px}
+.range-item summary {cursor:pointer}
+.range-browser:has(#wired:target) [data-kind="wireless"],.range-browser:has(#wireless:target) [data-kind="wired"] {display:none}
+.range-menu a:target {background:#eee;font-weight:bold}
+@media(max-width:720px){.range-browser{display:block;padding:16px}.range-menu{position:static;display:flex;flex-wrap:wrap;margin-bottom:16px}.range-menu strong{width:100%}.range-menu a{font-size:.85rem;padding:6px}.range-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.range-item{padding:8px}}

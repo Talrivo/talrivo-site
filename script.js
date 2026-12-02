@@ -25,7 +25,6 @@ const homepageCatalogueCategories = new Set(["wireless", "wired", "bluetooth", "
 const catalogue = (window.talrivoCatalog || []).filter(
   (product) => product.public !== false
     && homepageCatalogueCategories.has(product.category)
-    && (product.category !== "wired" || /^G\d+/i.test(product.model))
 );
 const catalogueGrid = document.querySelector("#catalogue-grid");
 const catalogueCount = document.querySelector("#catalogue-count");
