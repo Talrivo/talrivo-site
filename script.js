@@ -23,7 +23,7 @@ const sourceFields = {
 const mailbox = "sales@talrivo.com";
 const homepageCatalogueCategories = new Set(["wireless", "wired", "bluetooth", "tws"]);
 const catalogue = (window.talrivoCatalog || []).filter(
-  (product) => product.public !== false
+  (product) => (product.public !== false || ["g923-wireless", "g926-wired", "g920-wired", "g909-wired"].includes(product.folder))
     && homepageCatalogueCategories.has(product.category)
     && (product.category !== "wired" || !/^SY-/i.test(product.model))
 );

@@ -189,6 +189,7 @@ window.talrivoCatalog = [
       "OEM discussion available"
     ],
     "images": [
+      "evidence/display/g926-accessory-receiver-cable-set.jpg",
       "image-01.jpg",
       "image-02.jpg",
       "image-03.jpg"
@@ -271,10 +272,10 @@ window.talrivoCatalog = [
       "About 20 ms 2.4G latency and detachable microphone"
     ],
     "images": [
+      "image-04.jpg",
       "image-01.jpg",
       "image-02.jpg",
-      "image-03.jpg",
-      "image-04.jpg"
+      "image-03.jpg"
     ],
     "folder": "g935-wireless",
     "page": "gaming-headsets/g935-wireless/",

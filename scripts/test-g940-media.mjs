@@ -56,7 +56,7 @@ assert.match(modal, /\["Battery", "500 mAh"\]/);
 assert.match(modal, /Confirm on selected 500 mAh sample/);
 assert.doesNotMatch(modal, /400\s?mAh/);
 const home = readFileSync('index.html', 'utf8');
-assert.match(home, /catalog\.js\?v=20261028g927/);
+assert.match(home, /catalog\.js\?v=20261202models/);
 assert.match(home, /script\.js\?v=20261202hide-sy/);
 assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/gaming-headsets/g940-low-latency/</loc>\n    <lastmod>2026-10-30</lastmod>'));
 assert.match(readFileSync('llms.txt', 'utf8'), /Dual-Driver Wireless Gaming Headset \/ G940[^\n]*500mAh battery/);
