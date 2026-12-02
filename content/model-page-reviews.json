@@ -706,6 +706,8 @@
       "inquiryKey": "g935-wired",
       "inquiryLabel": "G935 RGB Wired Gaming Headset",
       "indexable": true,
+      "dateModified": "2026-12-03",
+      "galleryIntro": "Compare the supplied product views and illustrations. The use scenes and packing image are illustrative. The new drawings show a detachable cable with USB-C at the headset and 3.5 mm at the device; confirm the cable and connector functions on your selected sample.",
       "title": "Wired Gaming Headset for Your Brand | G935 | TALRIVO",
       "heading": "Wired Gaming Headset for Your Brand",
       "eyebrow": "G935 / wired version / OEM samples",
@@ -737,7 +739,17 @@
       "notes": [],
       "assets": [
         "assets/catalog/g935-wired/image-01.jpg",
-        "assets/catalog/g935-wired/image-02.jpg"
+        "assets/catalog/g935-wired/image-02.jpg",
+        "assets/catalog/g935-wired/illustration-3.png",
+        "assets/catalog/g935-wired/illustration-4.png",
+        "assets/catalog/g935-wired/illustration-5.png"
+      ],
+      "assetDescriptions": [
+        { "alt": "G935 wired gaming headset in black", "caption": "Existing black product view." },
+        { "alt": "G935 wired gaming headset in white", "caption": "Existing white product view." },
+        { "alt": "G935 headset and illustrated gaming scenes with USB-C to 3.5 mm cable", "caption": "Illustrated use scenes and included-items concept. Confirm the selected cable and packing list." },
+        { "alt": "G935 illustrated ear cushion, microphone and detachable cable details", "caption": "Illustrated feature views. Confirm fit, microphone positioning and cable on the sample." },
+        { "alt": "G935 headset illustration with detachable cable, microphone and RGB lighting", "caption": "Illustrated connection and lighting details. Confirm the actual connector functions and RGB operation." }
       ]
     },
     {
