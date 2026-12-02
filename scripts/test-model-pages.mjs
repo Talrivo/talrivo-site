@@ -10,9 +10,9 @@ const review = JSON.parse(readFileSync('content/model-page-reviews.json', 'utf8'
 const sizes = JSON.parse(readFileSync('content/model-page-image-sizes.json', 'utf8'));
 const products = catalogue.filter(p => (['wireless', 'wired'].includes(p.category) && /^G\d+/.test(p.model))
   || ['bluetooth', 'tws'].includes(p.category));
-assert.equal(products.length, 57);
-assert.equal(new Set(products.map(p => p.page)).size, 57);
-assert.equal(review.models.length, 44);
+assert.equal(products.length, 58);
+assert.equal(new Set(products.map(p => p.page)).size, 58);
+assert.equal(review.models.length, 45);
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 const llms = readFileSync('llms.txt', 'utf8');
 const code = readFileSync('contact-form.js', 'utf8');

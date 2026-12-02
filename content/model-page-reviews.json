@@ -4,6 +4,112 @@
   "source": "Existing catalog.js records and script.js detailLibrary; no new engineering confirmation",
   "models": [
     {
+      "model": "G938",
+      "folder": "g938-wired",
+      "category": "wired",
+      "name": "Wired Gaming Headset",
+      "page": "gaming-headsets/g938-wired/",
+      "inquiryKey": "g938-wired",
+      "inquiryLabel": "G938 Wired Gaming Headset",
+      "indexable": true,
+      "dateModified": "2026-12-03",
+      "source": "Wired version confirmed by user; specifications and illustrations supplied 2026-12-03.",
+      "title": "Wired Gaming Headset with Detachable Mic | G938 | TALRIVO",
+      "heading": "Wired Gaming Headset with Detachable Mic",
+      "eyebrow": "G938 / wired version / product samples",
+      "description": "Explore G938 wired gaming headset with 53 mm drivers, detachable mic, dynamic RGB and 3.5 mm plus USB connectors. Ask about a sample.",
+      "overview": "Need a wired gaming headset for your product range? G938 has 53 mm drivers, a detachable microphone and dynamic RGB lighting. Review the design and connections, then tell us about your target devices.",
+      "responsiveGallery": true,
+      "imageQuality": 78,
+      "galleryIntro": "Explore the supplied product and use-scene illustrations. Confirm the included parts, connector functions and final appearance on your sample.",
+      "specificationHeading": "G938 wired headset specifications",
+      "specificationIntro": "Specifications supplied for this wired version. Confirm the current sample and connector functions for your project.",
+      "specifications": [
+        [
+          "Driver",
+          "53 mm"
+        ],
+        [
+          "Headphone frequency response",
+          "20 Hz - 20 kHz"
+        ],
+        [
+          "Headphone impedance",
+          "32 Ω"
+        ],
+        [
+          "Connectors",
+          "3.5 mm + USB"
+        ],
+        [
+          "Microphone",
+          "Detachable boom microphone"
+        ],
+        [
+          "Microphone frequency response",
+          "50 Hz - 16 kHz"
+        ],
+        [
+          "Microphone sensitivity",
+          "-45 dB ± 3 dB"
+        ],
+        [
+          "Microphone impedance",
+          "≤ 2.3 kΩ"
+        ],
+        [
+          "Lighting",
+          "Dynamic RGB"
+        ],
+        [
+          "Headband",
+          "Single steel headband"
+        ],
+        [
+          "Support arms",
+          "Aluminium alloy"
+        ],
+        [
+          "Controls",
+          "Adjustable inline controls"
+        ]
+      ],
+      "conflicts": [],
+      "notes": [
+        "Confirm the function of each connector and the inline controls on the selected sample. A USB connector alone does not establish USB audio support."
+      ],
+      "assets": [
+        "assets/catalog/g938-wired/image-01.png",
+        "assets/catalog/g938-wired/image-02.png",
+        "assets/catalog/g938-wired/image-03.png",
+        "assets/catalog/g938-wired/image-05.png"
+      ],
+      "assetDescriptions": [
+        {
+          "alt": "G938 wired gaming headset, detachable microphone and connectors",
+          "caption": "Supplied product illustration. Confirm the selected sample and included parts."
+        },
+        {
+          "alt": "G938 wired headset illustration showing ear cushions, microphone and connectors",
+          "caption": "Product features and wearing scene are illustrations; confirm fit and connector functions on the sample."
+        },
+        {
+          "alt": "G938 wired headset with illustrative gaming and communication scenes",
+          "caption": "Illustrative scenes and accessory concept. Confirm the actual packing list before ordering."
+        },
+        {
+          "alt": "G938 wired headset with illustrated gaming, streaming and everyday use",
+          "caption": "Use scenes are illustrations; test fit and performance with the selected sample."
+        }
+      ],
+      "relatedLinks": [
+        {
+          "href": "../../products/#wired",
+          "label": "Browse Wired Headsets"
+        }
+      ]
+    },
+    {
       "model": "G927",
       "folder": "g927-wired",
       "category": "wired",
@@ -12,7 +118,7 @@
       "inquiryKey": "g927-wired",
       "inquiryLabel": "G927 Wired Gaming Headset",
       "indexable": true,
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-03",
       "source": "G927 wired specifications and images supplied by the user on 2026-12-02. The user specifies static RGB lighting; a separate image claiming dynamic RGB is not used.",
       "title": "Wired Gaming Headset with Mic and RGB | G927 | TALRIVO",
       "heading": "Wired Gaming Headset with Mic and RGB",
@@ -77,7 +183,9 @@
       "assets": [
         "assets/catalog/g927-wired/image-01.png",
         "assets/catalog/g927-wired/image-02.png",
-        "assets/catalog/g927-wired/image-03.png"
+        "assets/catalog/g927-wired/image-03.png",
+        "assets/catalog/g927-wired/image-04.png",
+        "assets/catalog/g927-wired/image-05.png"
       ],
       "assetDescriptions": [
         {
@@ -91,7 +199,9 @@
         {
           "alt": "Illustration of G927 3.5 mm and USB connectors",
           "caption": "Connector illustration. Confirm the function of each connector for your target devices."
-        }
+        },
+        {"alt":"G927 headset features and illustrative gaming scene","caption":"Supplied feature illustration. Confirm microphone position, comfort and connector functions on the sample."},
+        {"alt":"G927 wired headset with illustrative use scenes and accessories","caption":"Use scenes and packaging illustration. Confirm the actual included parts before ordering."}
       ],
       "relatedLinks": [
         {

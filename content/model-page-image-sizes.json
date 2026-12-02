@@ -1262,6 +1262,34 @@
             "width": 960
           }
         ]
+      },
+      {
+        "width": 1122,
+        "height": 1402,
+        "variants": [
+          {
+            "path": "assets/responsive/model-pages/g927-wired-view-4-480.webp",
+            "width": 480
+          },
+          {
+            "path": "assets/responsive/model-pages/g927-wired-view-4-960.webp",
+            "width": 960
+          }
+        ]
+      },
+      {
+        "width": 1122,
+        "height": 1402,
+        "variants": [
+          {
+            "path": "assets/responsive/model-pages/g927-wired-view-5-480.webp",
+            "width": 480
+          },
+          {
+            "path": "assets/responsive/model-pages/g927-wired-view-5-960.webp",
+            "width": 960
+          }
+        ]
       }
     ],
     "variants": [
@@ -1271,6 +1299,76 @@
       },
       {
         "path": "assets/responsive/model-pages/g927-wired-hero-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "g938-wired": {
+    "assets": [
+      {
+        "width": 1536,
+        "height": 1024,
+        "variants": [
+          {
+            "path": "assets/responsive/model-pages/g938-wired-hero-480.webp",
+            "width": 480
+          },
+          {
+            "path": "assets/responsive/model-pages/g938-wired-hero-960.webp",
+            "width": 960
+          }
+        ]
+      },
+      {
+        "width": 1254,
+        "height": 1254,
+        "variants": [
+          {
+            "path": "assets/responsive/model-pages/g938-wired-view-2-480.webp",
+            "width": 480
+          },
+          {
+            "path": "assets/responsive/model-pages/g938-wired-view-2-960.webp",
+            "width": 960
+          }
+        ]
+      },
+      {
+        "width": 1254,
+        "height": 1254,
+        "variants": [
+          {
+            "path": "assets/responsive/model-pages/g938-wired-view-3-480.webp",
+            "width": 480
+          },
+          {
+            "path": "assets/responsive/model-pages/g938-wired-view-3-960.webp",
+            "width": 960
+          }
+        ]
+      },
+      {
+        "width": 1254,
+        "height": 1254,
+        "variants": [
+          {
+            "path": "assets/responsive/model-pages/g938-wired-view-4-480.webp",
+            "width": 480
+          },
+          {
+            "path": "assets/responsive/model-pages/g938-wired-view-4-960.webp",
+            "width": 960
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "path": "assets/responsive/model-pages/g938-wired-hero-480.webp",
+        "width": 480
+      },
+      {
+        "path": "assets/responsive/model-pages/g938-wired-hero-960.webp",
         "width": 960
       }
     ]

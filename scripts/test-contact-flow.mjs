@@ -134,6 +134,7 @@ const productRoutes = {
   "g920-wired": "G920 Wired Gaming Headset",
   "g926-wired": "G926 Wired Gaming Headset",
   "g927-wired": "G927 Wired Gaming Headset",
+  "g938-wired": "G938 Wired Gaming Headset",
   "g921-wired": "G921 Wired Gaming Headset",
   "g919-wired": "G919 Wired Gaming Headset",
   "g909-wired": "G909 Wired Gaming Headset",

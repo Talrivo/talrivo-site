@@ -546,6 +546,24 @@ window.talrivoCatalog = [
     "public": false
   },
   {
+    "model": "G938",
+    "name": "Wired Gaming Headset",
+    "category": "wired",
+    "label": "Wired",
+    "summary": "Wired gaming headset with detachable microphone and dynamic RGB.",
+    "specs": [
+      "3.5 mm + USB connectors",
+      "53 mm drivers",
+      "Detachable microphone"
+    ],
+    "images": [
+      "image-01.webp"
+    ],
+    "folder": "g938-wired",
+    "page": "gaming-headsets/g938-wired/",
+    "video": null
+  },
+  {
     "model": "G927",
     "name": "Wired Gaming Headset",
     "category": "wired",
