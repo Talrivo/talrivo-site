@@ -5,8 +5,8 @@ const filters = {
   wired: { label: "Wired Gaming Headsets", kinds: ["wired"] },
   bluetooth: { label: "Bluetooth Headphones", kinds: ["bluetooth"] },
   tws: { label: "TWS Earbuds", kinds: ["tws"] },
-  "tws-anc": { label: "ANC Earbuds", kinds: ["tws"], feature: "anc" },
-  "tws-basic": { label: "Basic Earbuds", kinds: ["tws"], feature: "basic" },
+  "tws-anc": { label: "Noise Cancelling Earbuds", kinds: ["tws"], feature: "anc" },
+  "tws-basic": { label: "Standard Wireless Earbuds", kinds: ["tws"], feature: "standard" },
   "tws-confirm": { label: "ANC to Confirm", kinds: ["tws"], feature: "confirm" },
   bone: { label: "Bone Conduction", kinds: ["tws"], feature: "bone" }
 };
@@ -22,7 +22,7 @@ function updateProducts() {
   }
   document.querySelector("#range-heading").textContent = filter.label;
   document.querySelector("#range-count").textContent = count + (count === 1 ? " product" : " products");
-  document.querySelector(".catalogue-intro").textContent = filter.feature === "anc" ? "ANC is listed for these earbuds. Confirm the version when requesting a sample." : filter.feature === "basic" ? "These earbuds have a basic version. Confirm the version when requesting a sample." : filter.feature === "confirm" ? "Ask us to confirm whether these earbuds have active noise cancellation." : "Choose a product type and compare the photos. Ask us to confirm the version and sample details.";
+  document.querySelector(".catalogue-intro").textContent = filter.feature === "anc" ? "ANC is listed for these earbuds. Confirm the version when requesting a sample." : filter.feature === "standard" ? "Explore standard wireless earbuds for everyday listening. ANC availability varies or is unconfirmed for some models; please check the version before ordering." : filter.feature === "confirm" ? "Ask us to confirm whether these earbuds have active noise cancellation." : "Choose a product type and compare the photos. Ask us to confirm the version and sample details.";
   for (const link of links) {
     if (filters[link.dataset.filter] === filter) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
