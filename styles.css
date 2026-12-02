@@ -5940,3 +5940,9 @@ h2 {
 .range-browser:has(#wired:target) [data-kind="wireless"],.range-browser:has(#wireless:target) [data-kind="wired"] {display:none}
 .range-menu a:target {background:#eee;font-weight:bold}
 @media(max-width:720px){.range-browser{display:block;padding:16px}.range-menu{position:static;display:flex;flex-wrap:wrap;margin-bottom:16px}.range-menu strong{width:100%}.range-menu a{font-size:.85rem;padding:6px}.range-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.range-item{padding:8px}}
+
+/* Product catalogue */
+.product-catalogue .range-item[hidden] { display: none; }
+.product-catalogue .range-menu .sub-category { padding-left: 24px; font-size: .92em; }
+.product-catalogue .range-results h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); }
+.product-catalogue #range-count { margin: 8px 0 20px; color: #555; }
