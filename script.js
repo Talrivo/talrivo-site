@@ -460,13 +460,13 @@ function renderCatalogue(filter = "gaming") {
   catalogueCount.textContent = `${displayed.length} models`;
   if (!catalogueGrid.childElementCount) {
     catalogueGrid.innerHTML = catalogue.map((product, index) => `
-      <${product.page ? 'a' : 'button'} class="catalogue-card" ${product.page ? `href="${product.page}"` : 'type="button"'} data-product-index="${index}" data-product-category="${product.category}" aria-label="View ${product.model} ${product.name}">
+      <${product.page ? 'a' : 'button'} class="catalogue-card" ${product.page ? `href="${product.page}"` : 'type="button"'} data-product-index="${index}" data-product-category="${product.category}" aria-label="View ${product.name}, reference ${product.model}">
         <img class="catalogue-card-image" src="${assetPath(product, product.images[0])}" alt="${product.model} ${product.name}" loading="lazy" decoding="async" fetchpriority="low">
         <span class="catalogue-card-copy">
           <span class="series">${product.label}</span>
-          <h3>${product.model} ${product.name}</h3>
+          <h3>${product.name}</h3>
           <span class="catalogue-meta"><span>${product.images.length} images</span>${product.video ? '<span class="video-ready">Video</span>' : ""}</span>
-          <span class="catalogue-action">View model</span>
+          <span class="catalogue-action">View product</span>
         </span>
       </${product.page ? 'a' : 'button'}>
     `).join("");
