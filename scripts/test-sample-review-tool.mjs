@@ -50,9 +50,9 @@ try {
   globalThis.FormData=class { get(key){return {'sample':'QA model','voice-status':'Issue to resolve','voice-note':'QA microphone issue'}[key] || '';} };
   setupReview(fakeDoc,fakeWindow);
   assert.equal(nodes.get('#sample-review-panel').open,true);
-  assert.equal(nodes.get('input[name="sample"]').value,'G936');
+  assert.equal(nodes.get('input[name="sample"]').value,'G936 wireless');
   assert.match(nodes.get('#sample-review-inquiry').href,/product=g936&/);
-  nodes.get('input[name="sample"]').value='G938 QA sample';
+  nodes.get('input[name="sample"]').value='G938 wireless QA sample';
   nodes.get('input[name="sample"]').handlers.input();
   assert.match(nodes.get('#sample-review-inquiry').href,/product=g938&/);
   assert.equal(nodes.get('#sample-review-controls').disabled,false);
@@ -74,12 +74,12 @@ try {
 console.log('Review UI checks passed: direct-link opening, populated preview, print-only content, state restoration, print fallback and prevented submission.');
 
 for (const model of ['G936','G938','G946']) {
- assert.match(reviewInquiry(model+' sample A'), new RegExp('product='+model.toLowerCase()+'&'));
+ assert.match(reviewInquiry(model+' wireless sample A'), new RegExp('product='+model.toLowerCase()+'&'));
 }
 for (const input of ['G9360','javascript:alert(1)','<script>','Unknown model','Customer email@example.com']) {
- assert.equal(reviewInquiry(input),'/contact/?product=wireless-gaming-headsets&inquiry=quick-question&reference=sample-evaluation-guide#inquiry-form');
+ assert.equal(reviewInquiry(input),'/contact/?product=gaming-headsets&inquiry=quick-question&reference=sample-evaluation-guide#inquiry-form');
 }
-assert.match(buildReview({sample:'G936 private note'}),/Product inquiry: https:\/\/talrivo.com\/contact\/\?product=g936&/);
+assert.match(buildReview({sample:'G936 wireless private note'}),/Product inquiry: https:\/\/talrivo.com\/contact\/\?product=g936&/);
 assert.doesNotMatch(reviewInquiry('G936 private note'),/private|note/);
 console.log('Model context checks passed: known model prefill, edited model destination, unknown-code fallback and no buyer notes in inquiry URLs.');
 
@@ -87,7 +87,7 @@ console.log('Model context checks passed: known model prefill, edited model dest
 for (const [folder,model] of [['g935-wireless','g935'],['g941-tri-mode-anc','g941'],['g946-rgb','g946'],['g947-foldable','g947']]) {
   const page=readFileSync(`gaming-headsets/${folder}/index.html`,'utf8');
   assert.ok(page.includes(`evaluate-gaming-headset-sample-before-bulk-order/?model=${model}#sample-review-tool`));
-  assert.match(reviewInquiry(model.toUpperCase()),new RegExp(`product=${model}&`));
+  assert.match(reviewInquiry(model.toUpperCase()+' wireless'),new RegExp(`product=${model}&`));
 }
 const g946=readFileSync('gaming-headsets/g946-rgb/index.html','utf8');
 for (const reference of ['g946-headset-only','g946-wireless-charging-dock']) {
@@ -95,3 +95,23 @@ for (const reference of ['g946-headset-only','g946-wireless-charging-dock']) {
 }
 assert.match(g946,/evaluate-gaming-headset-sample-before-bulk-order\/#review-worksheet/);
 console.log('Extended model-to-review checks passed; G946 configuration inquiry links and blank worksheet remain available.');
+
+for (const [entry, key] of [
+  ['G938 wired, sample A', 'g938-wired'], ['G-938 Wired', 'g938-wired'], ['G935-wired', 'g935-wired'], ['wired G927', 'g927-wired'],
+  ['G927 wireless', 'g927-wireless'], ['G939 wireless', 'g939-wireless'], ['G938 wireless', 'g938'],
+  ['G938', 'gaming-headsets'], ['G938 wired / wireless', 'gaming-headsets'],
+  ['G938 wired or G935 wired', 'gaming-headsets'], ['G946 wired', 'gaming-headsets']
+]) {
+  const url = reviewInquiry(entry);
+  assert.equal(url, '/contact/?product=' + key + '&inquiry=quick-question&reference=sample-evaluation-guide#inquiry-form');
+  assert.ok(buildReview({sample:entry}).endsWith('https://talrivo.com' + url));
+}
+for (const code of ['g927', 'g935', 'g938']) {
+  const key = code + '-wired';
+  assert.ok(readFileSync('gaming-headsets/' + key + '/index.html', 'utf8').includes('?model=' + key + '#sample-review-tool'));
+  nodes.get('input[name="sample"]').value = '';
+  fakeWindow.location.search = '?model=' + key;
+  setupReview(fakeDoc, fakeWindow);
+  assert.equal(nodes.get('input[name="sample"]').value, code.toUpperCase() + ' wired');
+  assert.ok(nodes.get('#sample-review-inquiry').href.includes('product=' + key + '&'));
+}

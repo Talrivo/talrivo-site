@@ -394,7 +394,8 @@ for (const [reference, title, inquiry, expected] of [
   }
 }
 
-for (const [model, expected] of [['g936','G936 Lightweight Gaming Headset'],['g938','G938 Wireless Gaming Headset']]) {
+for (const [model, expected] of [['g936','G936 Lightweight Gaming Headset'],['g938','G938 Wireless Gaming Headset'],
+  ['g938-wired','G938 Wired Gaming Headset'],['g927-wired','G927 Wired Gaming Headset'],['g935-wired','G935 RGB Wired Gaming Headset']]) {
   for (const consent of [null,'denied','granted']) {
     const review = runContact(`https://talrivo.com/contact/?product=${model}&inquiry=quick-question&reference=sample-evaluation-guide`, null, consent);
     assert.equal(review.nodes.get('select[name="product"]').value,expected);

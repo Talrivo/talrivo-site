@@ -16,8 +16,7 @@ const html = pages.map(([slug, title]) => {
     .map(([, json]) => JSON.parse(json));
   assert.equal(schemas.find(schema => schema['@type'] === 'Article').dateModified,
     slug === 'choose-gaming-headset-manufacturer-china' ? '2026-11-15'
-      : slug === '2-4g-vs-bluetooth-gaming-headsets-importers' ? '2026-11-30'
-      : slug === 'evaluate-gaming-headset-sample-before-bulk-order' ? '2026-11-11' : '2026-10-22');
+      : '2026-12-03');
   const claims = content.replaceAll('Do not promise zero latency.', '');
   assert.doesNotMatch(claims, /guaranteed compatibility|guaranteed to increase clicks|zero latency/i);
   return content;
@@ -78,7 +77,7 @@ for (const question of ['Which has less delay?', 'What happens during voice chat
   assert.ok(connectionTable.includes(question));
 }
 assert.equal((connection.match(/<section\b/g) || []).length, 8, 'Keep the guide focused, without repeated definition and supplier sections');
-assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/insights/2-4g-vs-bluetooth-gaming-headsets-importers/</loc>\n    <lastmod>2026-11-30</lastmod>'));
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/insights/2-4g-vs-bluetooth-gaming-headsets-importers/</loc>\n    <lastmod>2026-12-03</lastmod>'));
 assert.match(sample, /href="#sample-review-tool">Fill In Sample Checklist/);
 assert.match(sample, /does not prove that every bulk unit will match/);
 assert.match(sample, /not a completed test report/);
@@ -533,3 +532,15 @@ for (const target of ['../gaming-headsets/g946-rgb/#style-video',
 assert.match(g946VideoCard, /Both use the same headset/);
 assert.match(g946VideoCard, /not a charging, connection or performance test/);
 assert.doesNotMatch(g946VideoCard, /<iframe|<video|autoplay|VideoObject/);
+
+const fitGuide = readFileSync(base+'in-ear-vs-open-ear-tws-earbuds-private-label/index.html','utf8');
+for (const key of ['tws044f', 'earclip09s']) assert.ok(fitGuide.includes('product='+key+'&amp;inquiry=sample#inquiry-form'));
+for (const key of ['g935', 'g927', 'g938']) {
+  for (const page of [usb, sample]) assert.ok(page.includes('../../gaming-headsets/'+key+'-wired/'));
+}
+for (const sheet of ['wired-gaming-headset-sample-checklist', 'wireless-gaming-headset-sample-review']) {
+  assert.ok(sample.split('</section>')[0].includes('../../assets/downloads/'+sheet+'.txt'));
+}
+for (const path of ['bluetooth-headphones/#products','wireless-gaming-headsets/#models']) {
+  assert.ok(connection.split('</section>')[0].includes('href="../../'+path+'"'));
+}

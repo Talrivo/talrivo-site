@@ -4,10 +4,10 @@ const searchWords = text => String(text).normalize('NFKC').toLowerCase()
   .replace(/\bdrivers\b/g, 'driver')
   .replace(/\bremovable\s+(?=(?:boom\s+)?mic(?:rophone)?\b)/g, 'detachable ')
   .replace(/\bcharging station\b/g, 'charging dock')
-  .replace(/\bwith\s+(?:a\s+)?(?=(?:(?:(?:detachable|rotating) )?(?:boom )?mic(?:rophone)?|charging dock)\b)/g, '')
+  .replace(/\bwith\s+(?:a\s+)?(?=\w)/g, '')
   .replace(/\bg[\s-]+(\d+)\b/g, 'g$1')
   .replace(/\b2\.4\s*g(?:hz)?\b/g, '2.4ghz')
-  .replace(/(\d)\s+(mm|mah|ms|ghz)\b/g, '$1$2')
+  .replace(/(\d)\s+(mm|mah|ms|ghz|g)\b/g, '$1$2')
   .match(/[a-z0-9]+(?:\.[a-z0-9]+)*/g) || [];
 
 export function modelMatches(label, query, details = '') {

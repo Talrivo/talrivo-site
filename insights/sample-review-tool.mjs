@@ -10,10 +10,32 @@ export const statuses = ['Not tested', 'Meets agreed criteria', 'Issue to resolv
 const clean = (value, max = 300) => typeof value === 'string'
   ? value.replace(/[\x00-\x1f\x7f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
 
-const knownModels = new Set(['G926', 'G935', 'G936', 'G938', 'G940', 'G941', 'G946', 'G947']);
+// Legacy product links use short wireless IDs. Only map explicit versions to
+// the contact form's allowlisted keys. Never put free-text notes in the URL.
+const legacyWireless = new Set(['g926', 'g935', 'g936', 'g938', 'g940', 'g941', 'g946', 'g947']);
+const versionKeys = new Set([
+  'g942-wireless', 'g923-wireless', 'g920-wireless', 'g939-wireless', 'g927-wireless',
+  'g942-wired', 'g935-wired', 'g936-wired', 'g939-wired', 'g923-wired',
+  'g927-wired', 'g938-wired', 'g921-wired', 'g919-wired'
+]);
+function productKey(sample) {
+  const text = clean(sample).normalize('NFKC').toLowerCase().replace(/\bg[ -]+(?=\d{3}\b)/g, 'g');
+  const model = text.match(/^(?:(?:wired|wireless)[\s/-]+)?(g\d{3})(?=$|[\s,(/-])/)?.[1];
+  const versions = new Set(text.match(/\b(?:wired|wireless)\b/g));
+  if (!model || versions.size !== 1 || new Set(text.match(/\bg\d{3}\b/g)).size > 1) return 'gaming-headsets';
+  const [version] = versions;
+  if (version === 'wireless' && legacyWireless.has(model)) return model;
+  const key = model + '-' + version;
+  return versionKeys.has(key) ? key : 'gaming-headsets';
+}
+function sampleLabel(key) {
+  if (legacyWireless.has(key)) return key.toUpperCase() + ' wireless';
+  if (!versionKeys.has(key)) return '';
+  const [code, version] = key.split('-');
+  return code.toUpperCase() + ' ' + version;
+}
 export function reviewInquiry(sample) {
-  const model = clean(sample).match(/^(G926|G935|G936|G938|G940|G941|G946|G947)(?=$|[\s,/-])/i)?.[1].toUpperCase();
-  const product = model ? model.toLowerCase() : 'wireless-gaming-headsets';
+  const product = productKey(sample);
   return `/contact/?product=${product}&inquiry=quick-question&reference=sample-evaluation-guide#inquiry-form`;
 }
 
@@ -48,9 +70,13 @@ export function setupReview(doc = document, win = window) {
   const details = doc.querySelector('#sample-review-editor');
   const sample = doc.querySelector('input[name="sample"]');
   const inquiry = doc.querySelector('#sample-review-inquiry');
-  const model = (new URLSearchParams(win.location.search || '').get('model') || '').toUpperCase();
-  if (knownModels.has(model) && !sample.value) sample.value = model;
-  const updateInquiry = () => { inquiry.href = reviewInquiry(sample.value); };
+  const model = (new URLSearchParams(win.location.search || '').get('model') || '').toLowerCase();
+  if (!sample.value) sample.value = sampleLabel(model);
+  const updateInquiry = () => {
+    inquiry.href = reviewInquiry(sample.value);
+    const label = sampleLabel(productKey(sample.value));
+    inquiry.textContent = label ? `Ask about ${label}` : 'Ask about a gaming headset';
+  };
   sample.addEventListener('input', updateInquiry);
   updateInquiry();
   const openFromLink = () => {

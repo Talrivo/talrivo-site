@@ -50,7 +50,7 @@ const pendingSibling = readFileSync('gaming-headsets/g920-wireless/index.html', 
 assert.doesNotMatch(pendingSibling, /class="model-version-link"/, 'Do not send G920 wireless buyers to the pending wired version');
 for (const [folder, title, heading] of [
   ['g942-wireless', '2.4GHz Wireless Gaming Headset for OEM Samples | G942', '2.4GHz Wireless Gaming Headset for Your Brand'],
-  ['g935-wired', 'Wired Gaming Headset for Your Brand | G935 | TALRIVO', 'Wired Gaming Headset for Your Brand'],
+  ['g935-wired', 'Lightweight Wired Gaming Headset, Approx. 190g | G935', 'Lightweight wired gaming headset with a boom mic'],
 ]) {
   const model = review.models.find(item => item.folder === folder);
   const html = readFileSync(`${model.page}index.html`, 'utf8');
