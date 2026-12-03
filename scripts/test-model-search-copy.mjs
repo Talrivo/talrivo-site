@@ -62,7 +62,7 @@ for (const [path, key, title, heading] of cases) {
   const page = schemas.find(schema => schema['@type'] === 'WebPage');
   assert.equal(page.url, url);
   assert.equal(page.description, descriptions[0]);
-  const modified = ({ b10: '2026-12-03', g935: '2026-12-01', g946: '2026-11-30', g947: '2026-11-10' })[key] ?? '2026-10-30';
+  const modified = ({ 'g921-wired': '2026-12-03', 'g923-wired': '2026-12-03', b10: '2026-12-03', g935: '2026-12-01', g946: '2026-11-30', g947: '2026-11-10' })[key] ?? '2026-10-30';
   assert.equal(page.dateModified, modified);
   if (!html.includes('Generated from content/model-page-reviews.json')) assert.equal(page.name, title);
   assert.ok(sitemap.includes(`<loc>${url}</loc>\n    <lastmod>${modified}</lastmod>`));
