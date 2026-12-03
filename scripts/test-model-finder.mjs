@@ -37,7 +37,7 @@ const form = node(); form.hidden = true;
 const input = node(), clear = node(), status = node(), empty = node();
 form.querySelector = selector => ({input, 'button[type="button"]':clear, '[role="status"]':status, '#model-finder-empty':empty})[selector];
 const sections = new Map();
-for (const [id, count] of [['wireless-models',13],['wired-models',7],['pending-models',6]]) {
+for (const [id, count] of [['wireless-models',13],['wired-models',9],['pending-models',6]]) {
   const sectionHtml = html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?<\\/section>`))[0];
   const matches = id === 'pending-models'
     ? [...sectionHtml.matchAll(/<a href="([^\"]+)">([^<]+)<\/a>/g)]
@@ -61,7 +61,7 @@ for (const [id, count] of [['wireless-models',13],['wired-models',7],['pending-m
 const shortcut = node(), versionChecks = node();
 setupModelFinder({ querySelector: selector => selector === '#model-finder' ? form : selector === '#version-checks' ? versionChecks : sections.get(selector), querySelectorAll: () => [shortcut] });
 assert.equal(form.hidden, false);
-assert.match(status.textContent, /20 listed product versions and 6 references awaiting specifications shown/);
+assert.match(status.textContent, /22 listed product versions and 6 references awaiting specifications shown/);
 assert.equal(empty.hidden, true);
 assert.equal(clear.disabled, true);
 const search = query => { input.value = query; input.handlers.input(); };
@@ -77,8 +77,13 @@ for (const [query, expected] of [
   ['fabric cushions', ['G936 wireless']],
   ['gaming headset with cloth ear cups', ['G936 wireless']],
   ['wired cloth ear cups', []],
-  ['50mm', ['G941 wireless', 'G939 wireless', 'G927 wireless', 'G926 wireless', 'G946 wireless', 'G947 wireless']],
-  ['53 mm', ['G938 wireless']],
+  ['50mm', ['G941 wireless', 'G939 wireless', 'G927 wireless', 'G926 wireless', 'G946 wireless', 'G947 wireless', 'G927 wired']],
+  ['53 mm', ['G938 wireless', 'G938 wired']],
+  ['G938 wired', ['G938 wired']],
+  ['G927 wired', ['G927 wired']],
+  ['wired gaming headset with detachable mic', ['G938 wired']],
+  ['wired 53 mm drivers', ['G938 wired']],
+  ['wired gaming headphones with a rotating microphone', ['G927 wired']],
   ['1000mAh', ['G941 wireless', 'G939 wireless', 'G938 wireless']],
   ['Bluetooth', ['G941 wireless', 'G938 wireless', 'G946 wireless', 'G947 wireless']],
   ['G926 wireless headphones with a mic', ['G926 wireless']],
@@ -101,7 +106,7 @@ assert.deepEqual(listedLabels(), []);
 assert.equal(visible('pending-models').length, 1);
 search('wired');
 assert.equal(visible('wireless-models').length, 0, 'Tri-mode wired capability must not change the version label');
-assert.equal(visible('wired-models').length, 7);
+assert.equal(visible('wired-models').length, 9);
 assert.equal(visible('pending-models').length, 4);
 search('G936');
 assert.equal(versionChecks.hidden, true, 'Show matching tables directly below the finder');
@@ -133,6 +138,6 @@ assert.doesNotMatch(status.textContent, /private-person|example.invalid/);
 clear.handlers.click();
 assert.equal(versionChecks.hidden, false, 'Restore version explanations when clearing the search');
 assert.equal(input.focused, true);
-assert.equal(visible('wireless-models').length + visible('wired-models').length + visible('pending-models').length, 26);
+assert.equal(visible('wireless-models').length + visible('wired-models').length + visible('pending-models').length, 28);
 assert.ok([...sections.values()].every(section => section.summary.hidden));
-console.log('Model finder checks passed: all 26 static links, wired/wireless separation, six pending references, listed-feature and normalized code matching, wired/wireless boundaries, no match, clear, keyboard focus, shortcuts and no storage/network.');
+console.log('Model finder checks passed: all 28 static links, wired/wireless separation, six pending references, listed-feature and normalized code matching, wired/wireless boundaries, no match, clear, keyboard focus, shortcuts and no storage/network.');

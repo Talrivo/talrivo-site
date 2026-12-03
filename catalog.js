@@ -44,6 +44,7 @@ window.talrivoCatalog = [
       "image-07.jpg"
     ],
     "folder": "g940-wireless",
+    "cardTitle": "Dual-driver wireless gaming headset",
     "page": "gaming-headsets/g940-low-latency/",
     "video": null
   },
@@ -65,6 +66,7 @@ window.talrivoCatalog = [
       "image-04.jpg"
     ],
     "folder": "g942-wireless",
+    "thumbnail": "assets/responsive/model-pages/g942-wireless-hero-480.webp",
     "page": "gaming-headsets/g942-wireless/",
     "video": null
   },
@@ -86,6 +88,8 @@ window.talrivoCatalog = [
       "image-04.jpg"
     ],
     "folder": "g923-wireless",
+    "cardTitle": "Wireless headset with 40 mm drivers",
+    "thumbnail": "assets/responsive/model-pages/g923-wireless-hero-480.webp",
     "page": "gaming-headsets/g923-wireless/",
     "video": null,
     "public": false
@@ -107,6 +111,8 @@ window.talrivoCatalog = [
       "creative/g920-device-connections-illustration.webp"
     ],
     "folder": "g920-wireless",
+    "cardTitle": "Black and red headset with USB receiver",
+    "thumbnail": "assets/responsive/model-pages/g920-wireless-hero-480.webp",
     "page": "gaming-headsets/g920-wireless/",
     "video": null
   },
@@ -127,6 +133,7 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "g936-wireless",
+    "cardTitle": "2.4GHz headset with fabric ear cushions",
     "page": "gaming-headsets/g936-lightweight/",
     "video": null
   },
@@ -150,6 +157,8 @@ window.talrivoCatalog = [
       "creative/g939-6.webp"
     ],
     "folder": "g939-wireless",
+    "cardTitle": "Wireless headset with 50 mm drivers",
+    "thumbnail": "assets/responsive/model-pages/g939-wireless-hero-480.webp",
     "page": "gaming-headsets/g939-wireless/",
     "video": null
   },
@@ -173,6 +182,8 @@ window.talrivoCatalog = [
       "creative/g927-6.webp"
     ],
     "folder": "g927-wireless",
+    "cardTitle": "Wireless RGB headset with rotating mic",
+    "thumbnail": "assets/responsive/model-pages/g927-wireless-hero-480.webp",
     "page": "gaming-headsets/g927-wireless/",
     "video": null,
     "public": true
@@ -195,6 +206,7 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "g926-wireless",
+    "cardTitle": "2.4GHz RGB headset with 50 mm drivers",
     "page": "gaming-headsets/g926-wireless/",
     "video": null
   },
@@ -257,6 +269,7 @@ window.talrivoCatalog = [
       "image-03.png"
     ],
     "folder": "g938-wireless",
+    "cardTitle": "Bluetooth and 2.4GHz gaming headset with detachable mic",
     "page": "gaming-headsets/g938-wireless/",
     "video": null
   },
@@ -278,6 +291,7 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "g935-wireless",
+    "cardTitle": "2.4GHz gaming headset with detachable mic",
     "page": "gaming-headsets/g935-wireless/",
     "video": "https://www.youtube.com/embed/XMgEENG5Uhc"
   },
@@ -299,6 +313,7 @@ window.talrivoCatalog = [
       "image-04.jpg"
     ],
     "folder": "b7-bluetooth",
+    "cardTitle": "ANC headphones with 180° rotating earcups",
     "page": "bluetooth-headphones/b7-bluetooth/",
     "video": null
   },
@@ -319,6 +334,7 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "b9-bluetooth",
+    "cardTitle": "Bluetooth 5.3 headphones with 40 mm drivers",
     "page": "bluetooth-headphones/b9-bluetooth/",
     "video": null
   },
@@ -340,6 +356,7 @@ window.talrivoCatalog = [
       "image-04.jpg"
     ],
     "folder": "b10-bluetooth",
+    "cardTitle": "Noise cancelling headphones with USB-C charging",
     "page": "bluetooth-headphones/b10-bluetooth/",
     "video": null
   },
@@ -375,6 +392,7 @@ window.talrivoCatalog = [
       "image-18.jpg"
     ],
     "folder": "g946-rgb",
+    "cardTitle": "Tri-mode headset with optional charging dock",
     "page": "gaming-headsets/g946-rgb/",
     "video": null
   },
@@ -395,6 +413,7 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "g947-new",
+    "cardTitle": "Tri-mode headset with an aluminum frame",
     "page": "gaming-headsets/g947-foldable/",
     "video": null
   },
@@ -416,6 +435,7 @@ window.talrivoCatalog = [
       "image-04.jpg"
     ],
     "folder": "g942-wired",
+    "thumbnail": "assets/responsive/model-pages/g942-wired-hero-480.webp",
     "page": "gaming-headsets/g942-wired/",
     "video": null
   },
@@ -435,6 +455,8 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "g935-wired",
+    "cardTitle": "Wired RGB headset with flexible boom mic",
+    "thumbnail": "assets/responsive/model-pages/g935-wired-hero-480.webp",
     "page": "gaming-headsets/g935-wired/",
     "video": null
   },
@@ -454,6 +476,8 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "g936-wired",
+    "cardTitle": "Wired RGB headset, approx. 191 g",
+    "thumbnail": "assets/responsive/model-pages/g936-wired-hero-480.webp",
     "page": "gaming-headsets/g936-wired/",
     "video": null
   },
@@ -477,6 +501,8 @@ window.talrivoCatalog = [
       "image-06.jpg"
     ],
     "folder": "g939-wired",
+    "cardTitle": "Wired RGB headset with 50 mm drivers",
+    "thumbnail": "assets/responsive/model-pages/g939-wired-hero-480.webp",
     "page": "gaming-headsets/g939-wired/",
     "video": null
   },
@@ -518,6 +544,8 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "g941-wired",
+    "cardTitle": "Wired gaming headset",
+    "thumbnail": "assets/responsive/model-pages/g941-wired-hero-480.webp",
     "page": "gaming-headsets/g941-wired/",
     "pageStatus": "specification-pending",
     "video": null
@@ -540,6 +568,7 @@ window.talrivoCatalog = [
       "image-04.jpg"
     ],
     "folder": "g920-wired",
+    "thumbnail": "assets/responsive/model-pages/g920-wired-hero-480.webp",
     "page": "gaming-headsets/g920-wired/",
     "pageStatus": "specification-pending",
     "video": null,
@@ -560,6 +589,8 @@ window.talrivoCatalog = [
       "image-01.webp"
     ],
     "folder": "g938-wired",
+    "cardTitle": "Wired gaming headset with detachable mic",
+    "thumbnail": "assets/responsive/model-pages/g938-wired-hero-480.webp",
     "page": "gaming-headsets/g938-wired/",
     "video": null
   },
@@ -578,6 +609,8 @@ window.talrivoCatalog = [
       "image-01.webp"
     ],
     "folder": "g927-wired",
+    "cardTitle": "Wired RGB headset with rotating mic",
+    "thumbnail": "assets/responsive/model-pages/g927-wired-hero-480.webp",
     "page": "gaming-headsets/g927-wired/",
     "video": null
   },
@@ -599,6 +632,7 @@ window.talrivoCatalog = [
       "image-04.jpg"
     ],
     "folder": "g926-wired",
+    "thumbnail": "assets/responsive/model-pages/g926-wired-hero-480.webp",
     "page": "gaming-headsets/g926-wired/",
     "pageStatus": "specification-pending",
     "video": null,
@@ -620,6 +654,8 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "g921-wired",
+    "cardTitle": "Wired headset with 52 mm drivers",
+    "thumbnail": "assets/responsive/model-pages/g921-wired-hero-480.webp",
     "page": "gaming-headsets/g921-wired/",
     "video": null
   },
@@ -639,6 +675,8 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "g919-wired",
+    "cardTitle": "Wired headset with 50 mm drivers",
+    "thumbnail": "assets/responsive/model-pages/g919-wired-hero-480.webp",
     "page": "gaming-headsets/g919-wired/",
     "video": null
   },
@@ -657,6 +695,7 @@ window.talrivoCatalog = [
       "image-01.jpg"
     ],
     "folder": "g909-wired",
+    "thumbnail": "assets/responsive/model-pages/g909-wired-hero-480.webp",
     "page": "gaming-headsets/g909-wired/",
     "pageStatus": "specification-pending",
     "video": null,
@@ -2306,6 +2345,9 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "tws-tws042s",
+    "cardTitle": "ANC earbuds with round faceplates",
+    "cardDetail": "6 mm drivers · 600 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws042s-hero-308.webp",
     "page": "tws-earbuds/tws042s/",
     "video": null,
     "details": {
@@ -2371,6 +2413,9 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws057",
+    "cardTitle": "ANC earbuds with 13 mm drivers",
+    "cardDetail": "300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws057-hero-480.webp",
     "page": "tws-earbuds/tws057/",
     "video": null,
     "details": {
@@ -2437,6 +2482,9 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "tws-tws029",
+    "cardTitle": "Wireless earbuds with 12 mm drivers",
+    "cardDetail": "300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws029-hero-480.webp",
     "page": "tws-earbuds/tws029/",
     "video": null,
     "details": {
@@ -2494,6 +2542,7 @@ window.talrivoCatalog = [
       "image-01.jpg"
     ],
     "folder": "tws-tws044f",
+    "cardTitle": "In-ear earbuds with charging case",
     "page": "tws-earbuds/tws044f/",
     "video": null,
     "details": {
@@ -2544,6 +2593,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws035",
+    "cardDetail": "13 mm drivers · 300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws035-hero-480.webp",
     "page": "tws-earbuds/tws035/",
     "video": null,
     "details": {
@@ -2608,6 +2659,8 @@ window.talrivoCatalog = [
       "image-01.jpg"
     ],
     "folder": "tws-tws031",
+    "cardDetail": "13 mm drivers · 300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws031-hero-480.webp",
     "page": "tws-earbuds/tws031/",
     "video": null,
     "details": {
@@ -2671,6 +2724,8 @@ window.talrivoCatalog = [
       "image-01.jpg"
     ],
     "folder": "tws-tws040",
+    "cardDetail": "13 mm drivers · 300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws040-hero-466.webp",
     "page": "tws-earbuds/tws040/",
     "video": null,
     "details": {
@@ -2737,6 +2792,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws044",
+    "cardDetail": "13 mm drivers · 300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws044-hero-330.webp",
     "page": "tws-earbuds/tws044/",
     "video": null,
     "details": {
@@ -2803,6 +2860,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws008",
+    "cardDetail": "13 mm drivers · 300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws008-hero-480.webp",
     "page": "tws-earbuds/tws008/",
     "video": null,
     "details": {
@@ -2869,6 +2928,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws052",
+    "cardDetail": "13 mm drivers · 300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws052-hero-480.webp",
     "page": "tws-earbuds/tws052/",
     "video": null,
     "details": {
@@ -2931,6 +2992,8 @@ window.talrivoCatalog = [
       "image-01.jpg"
     ],
     "folder": "tws-twsz10",
+    "cardDetail": "13 mm drivers · 300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-twsz10-hero-480.webp",
     "page": "tws-earbuds/twsz10/",
     "video": null,
     "details": {
@@ -2996,6 +3059,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws056",
+    "cardDetail": "13 mm drivers · 250 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws056-hero-402.webp",
     "page": "tws-earbuds/tws056/",
     "video": null,
     "details": {
@@ -3061,6 +3126,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws058",
+    "cardDetail": "13 mm drivers · 250 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws058-hero-480.webp",
     "page": "tws-earbuds/tws058/",
     "video": null,
     "details": {
@@ -3125,6 +3192,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws059",
+    "cardDetail": "13 mm drivers · 380 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws059-hero-480.webp",
     "page": "tws-earbuds/tws059/",
     "video": null,
     "details": {
@@ -3189,6 +3258,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws007",
+    "cardDetail": "6 mm drivers · 380 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws007-hero-314.webp",
     "page": "tws-earbuds/tws007/",
     "video": null,
     "details": {
@@ -3247,6 +3318,8 @@ window.talrivoCatalog = [
       "image-01.jpg"
     ],
     "folder": "tws-tws019",
+    "cardDetail": "13 mm drivers · 200 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws019-hero-219.webp",
     "page": "tws-earbuds/tws019/",
     "video": null,
     "details": {
@@ -3306,6 +3379,8 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "tws-tws005",
+    "cardDetail": "13 mm drivers · 300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws005-hero-480.webp",
     "page": "tws-earbuds/tws005/",
     "video": null,
     "details": {
@@ -3365,6 +3440,8 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "tws-tws002",
+    "cardDetail": "13 mm drivers · 250 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws002-hero-360.webp",
     "page": "tws-earbuds/tws002/",
     "video": null,
     "details": {
@@ -3423,6 +3500,8 @@ window.talrivoCatalog = [
       "image-01.jpg"
     ],
     "folder": "tws-tws016",
+    "cardDetail": "13 mm drivers · 180 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws016-hero-224.webp",
     "page": "tws-earbuds/tws016/",
     "video": null,
     "details": {
@@ -3481,6 +3560,8 @@ window.talrivoCatalog = [
       "image-01.jpg"
     ],
     "folder": "tws-ows-103",
+    "cardDetail": "13 mm drivers · 300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-ows-103-hero-480.webp",
     "page": "tws-earbuds/ows-103/",
     "video": null,
     "details": {
@@ -3540,6 +3621,7 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "tws-earclip-09s",
+    "cardTitle": "Open-ear clip-on earbuds",
     "page": "tws-earbuds/earclip09s/",
     "video": null,
     "details": {
@@ -3600,6 +3682,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws012",
+    "cardDetail": "13 mm drivers · 300 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws012-hero-399.webp",
     "page": "tws-earbuds/tws012/",
     "video": null,
     "details": {
@@ -3662,6 +3746,8 @@ window.talrivoCatalog = [
       "image-05.jpg"
     ],
     "folder": "tws-tws013",
+    "cardDetail": "13 mm drivers · 380 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws013-hero-480.webp",
     "page": "tws-earbuds/tws013/",
     "video": null,
     "details": {
@@ -3744,6 +3830,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-tws070",
+    "cardDetail": "13 mm drivers · 230 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws070-hero-461.webp",
     "page": "tws-earbuds/tws070/",
     "video": null,
     "details": {
@@ -3806,6 +3894,8 @@ window.talrivoCatalog = [
       "image-01.jpg"
     ],
     "folder": "tws-tws017",
+    "cardDetail": "13 mm drivers · 200 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws017-hero-480.webp",
     "page": "tws-earbuds/tws017/",
     "video": null,
     "details": {
@@ -3870,6 +3960,8 @@ window.talrivoCatalog = [
       "image-03.jpg"
     ],
     "folder": "tws-ows-035",
+    "cardDetail": "13 mm drivers · 500 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-ows-035-hero-480.webp",
     "page": "tws-earbuds/ows-035/",
     "video": null,
     "details": {
@@ -3928,6 +4020,7 @@ window.talrivoCatalog = [
       "image-01.jpg"
     ],
     "folder": "tws-bch-002",
+    "thumbnail": "assets/responsive/model-pages/tws-bch-002-hero-480.webp",
     "page": "tws-earbuds/bch-002/",
     "video": null,
     "details": {

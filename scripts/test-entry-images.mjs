@@ -16,6 +16,7 @@ const pages = [
   'tws-earbuds/tws044f/index.html',
   'tws-earbuds/earclip09s/index.html',
   'index.html',
+  'products/index.html',
   'gaming-headsets/index.html',
   'gaming-headsets/g946-rgb/index.html',
   'gaming-headsets/g936-lightweight/index.html',
@@ -101,6 +102,27 @@ assert.match(styles, /\.site-header \.seo-nav\s*\{[^}]*position:\s*static\s*;/,
 const cards = [...home.matchAll(/<a class="primary-product-card"[\s\S]*?<\/a>/g)];
 assert.equal(cards.length, 3, 'Homepage must retain all three product category routes');
 for (const [card] of cards) assert.match(card, /loading="lazy"/, 'Defer below-hero category images');
+
+const catalogue = readFileSync('products/index.html', 'utf8');
+const categoryCards = cards.map(([card]) => card.match(/href="([^"]+)"/)[1]);
+assert.deepEqual(categoryCards, ['gaming-headsets/#products', 'bluetooth-headphones/#products', 'tws-earbuds/#products']);
+const galleryLinks = html => [...html.matchAll(/<article class="range-item"[^>]*><a href="([^"]+)"/g)]
+  .map(([, href]) => href).sort();
+const allLinks = galleryLinks(catalogue);
+const groupedLinks = categoryCards.flatMap(route => {
+  const html = readFileSync(route.split('#')[0] + 'index.html', 'utf8');
+  assert.ok(html.includes('id="products"'));
+  return galleryLinks(html);
+});
+assert.deepEqual(groupedLinks.sort(), allLinks, 'Every product must be accessible through its home category');
+assert.equal(new Set(allLinks).size, allLinks.length);
+for (const code of ['G927', 'G938', 'G935']) {
+  for (const version of ['wired', 'wireless']) {
+    assert.ok(allLinks.includes('../gaming-headsets/' + code.toLowerCase() + '-' + version + '/'));
+    assert.ok(home.includes(code + (code === 'G935' && version === 'wired' ? ' RGB' : '') +
+      (version === 'wired' ? ' Wired' : ' Wireless') + ' Gaming Headset</option>'));
+  }
+}
 
 const homepageFile = pathToFileURL(resolve(root, 'index.html'));
 const homeResources = [...home.matchAll(/<(?:img|script|link)\b[^>]*>/g)].flatMap(([tag]) => {

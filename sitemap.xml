@@ -1,21 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://talrivo.com/products/</loc></url>
+  <url>
+    <loc>https://talrivo.com/products/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
   <url>
     <loc>https://talrivo.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://talrivo.com/gaming-headsets/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://talrivo.com/gaming-headset-models/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -27,25 +30,25 @@
   </url>
   <url>
     <loc>https://talrivo.com/wireless-gaming-headsets/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://talrivo.com/wired-gaming-headsets/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://talrivo.com/bluetooth-headphones/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://talrivo.com/tws-earbuds/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -105,7 +108,7 @@
   </url>
   <url>
     <loc>https://talrivo.com/gaming-headsets/g938-wireless/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -129,7 +132,7 @@
   </url>
   <url>
     <loc>https://talrivo.com/bluetooth-headphones/b10-bluetooth/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -297,7 +300,7 @@
   </url>
   <url>
     <loc>https://talrivo.com/insights/compare-tws-earbuds-private-label-sampling/</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -345,7 +348,7 @@
   </url>
   <url>
     <loc>https://talrivo.com/product-comparison/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

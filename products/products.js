@@ -1,10 +1,10 @@
 const filters = {
   all: { label: "All Products", kinds: ["wireless", "wired", "bluetooth", "tws"] },
   headsets: { label: "Headsets", kinds: ["wireless", "wired", "bluetooth"] },
-  wireless: { label: "Wireless Gaming Headsets", kinds: ["wireless"] },
-  wired: { label: "Wired Gaming Headsets", kinds: ["wired"] },
-  bluetooth: { label: "Bluetooth Headphones", kinds: ["bluetooth"] },
-  tws: { label: "TWS Earbuds", kinds: ["tws"] }
+  wireless: { intro: "Compare USB receivers, Bluetooth options, microphones and charging docks.", label: "Wireless Gaming Headsets", kinds: ["wireless"] },
+  wired: { intro: "Compare rotating and detachable microphones. Check which plug carries audio before ordering.", label: "Wired Gaming Headsets", kinds: ["wired"] },
+  bluetooth: { intro: "Compare rotating earcups, active noise cancellation and Bluetooth versions.", label: "Bluetooth Headphones", kinds: ["bluetooth"] },
+  tws: { intro: "Compare in-ear and open-ear designs. Battery figures marked “case” refer to the charging case.", label: "TWS Earbuds", kinds: ["tws"] }
 };
 const cards = [...document.querySelectorAll(".range-item")];
 const links = [...document.querySelectorAll("[data-filter]")];
@@ -20,7 +20,7 @@ function updateProducts() {
   }
   document.querySelector("#range-heading").textContent = filter.label;
   document.querySelector("#range-count").textContent = count + (count === 1 ? " product" : " products");
-  document.querySelector(".catalogue-intro").textContent = "Choose a product type and compare the photos. Ask us to confirm the version and sample details.";
+  document.querySelector(".catalogue-intro").textContent = filter.intro || "Choose a product type to compare features and request a sample.";
   for (const link of links) {
     if (filters[link.dataset.filter] === filter) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");

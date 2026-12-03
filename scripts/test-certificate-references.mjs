@@ -91,8 +91,8 @@ for (const anchor of ['process-references', 'published-certificates']) {
   assert.ok(home.includes(`href="gaming-headset-quality-review/#${anchor}"`));
 }
 const homeGraph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-assert.equal(homeGraph.find(schema => schema['@type'] === 'WebPage').dateModified, '2026-11-26');
-assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/</loc>\n    <lastmod>2026-11-26</lastmod>'));
+assert.equal(homeGraph.find(schema => schema['@type'] === 'WebPage').dateModified, '2026-12-03');
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/</loc>\n    <lastmod>2026-12-03</lastmod>'));
 assert.doesNotMatch(homeFactory, /all products (?:are )?certified|ISO.?9001|BSCI|FCC certified/i);
 console.log('Homepage evidence checks passed: early photo gallery, hero/navigation/footer paths, direct original PDFs, responsive lazy previews and explicit certificate scope.');
 
