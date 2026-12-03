@@ -25,9 +25,9 @@ const cases = [
   ['gaming-headsets/g939-wired/', 'g939-wired',
     '50mm Wired Gaming Headset | G939 | TALRIVO', 'Wired gaming headset with a 50mm driver'],
   ['gaming-headsets/g923-wired/', 'g923-wired',
-    '52mm RGB Wired Gaming Headset | G923 | TALRIVO', 'RGB wired gaming headset with a 52mm driver'],
+    '50mm RGB Wired Gaming Headset | G923 | TALRIVO', 'RGB wired gaming headset with a 50mm driver'],
   ['gaming-headsets/g921-wired/', 'g921-wired',
-    '52mm Wired Gaming Headset for Your Brand | G921', '52mm wired gaming headset for your brand'],
+    '50mm Wired Gaming Headset for Your Brand | G921', '50mm wired gaming headset for your brand'],
   ['gaming-headsets/g919-wired/', 'g919-wired',
     '50mm Wired Gaming Headset for Custom Branding | G919', '50mm wired gaming headset for custom branding'],
 ];

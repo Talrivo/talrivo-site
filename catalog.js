@@ -654,7 +654,7 @@ window.talrivoCatalog = [
       "image-02.jpg"
     ],
     "folder": "g921-wired",
-    "cardTitle": "Wired headset with 52 mm drivers",
+    "cardTitle": "Wired headset with 50 mm drivers",
     "thumbnail": "assets/responsive/model-pages/g921-wired-hero-480.webp",
     "page": "gaming-headsets/g921-wired/",
     "video": null

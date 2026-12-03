@@ -212,7 +212,7 @@ const detailLibrary = {
   },
   "G923-wired": {
     highlights: ["RGB dynamic running light", "Plug-in microphone", "Metal mesh earcup styling", "Single-headband structure with adjustable control"],
-    technical: [["Interface", "3.5 mm + USB"], ["Microphone response", "50 - 16000 Hz"], ["Microphone sensitivity", "-45 dB ± 3 dB"], ["Microphone impedance", "≤2.4 KΩ"], ["Speaker setup", "52 mm high-fidelity speaker"]],
+    technical: [["Interface", "3.5 mm + USB"], ["Microphone response", "50 - 16000 Hz"], ["Microphone sensitivity", "-45 dB ± 3 dB"], ["Microphone impedance", "≤2.4 KΩ"], ["Speaker setup", "50 mm high-fidelity speaker"]],
     fit: "Good for value gaming programmes needing RGB appearance and durable wired communication.",
     oem: "Recommended for retail bundles, packaging customization, and market-specific color planning."
   },
@@ -224,7 +224,7 @@ const detailLibrary = {
   },
   "G921-wired": {
     highlights: ["RGB dynamic running light", "Plug-in microphone", "Metal mesh earcups", "Single-headband design with adjustable control"],
-    technical: [["Interface", "3.5 mm + USB"], ["Microphone response", "50 - 16000 Hz"], ["Microphone sensitivity", "-45 dB ± 3 dB"], ["Microphone impedance", "≤2.3 KΩ"], ["Speaker setup", "52 mm high-fidelity speaker"]],
+    technical: [["Interface", "3.5 mm + USB"], ["Microphone response", "50 - 16000 Hz"], ["Microphone sensitivity", "-45 dB ± 3 dB"], ["Microphone impedance", "≤2.3 KΩ"], ["Speaker setup", "50 mm high-fidelity speaker"]],
     fit: "Suitable for wired gaming assortment expansion with RGB and metal-mesh visual cues.",
     oem: "Good for branded entry wired gaming selections and packaging projects."
   },
