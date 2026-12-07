@@ -320,9 +320,8 @@
           <textarea name="message" rows="5" required aria-describedby="model-reference-help" placeholder="Example: I am comparing headsets for PC gaming in Germany. Which models should I review for samples?"></textarea>
           <span class="form-helper" id="model-reference-help">Not sure of the model? Include the video link and timestamp, or describe the color and shape. To share a screenshot, use the email or WhatsApp contact above. Model features and availability will be confirmed before sample selection.</span>
         </label>
-        <details class="rfq-optional-details">
-          <summary>Add optional buyer and project details</summary>
-          <div class="two-columns">
+        <p class="form-helper">For importers, distributors, retailers and brands: share your company, market and estimated quantity if known. These details help us respond to your project.</p>
+        <div class="two-columns">
             <label>Company <span class="optional-note">Optional</span><input name="company" autocomplete="organization"></label>
             <label>Market / country <span class="optional-note">Optional</span>
               <select name="market" autocomplete="country-name">
@@ -356,6 +355,25 @@
                 <option>Other</option>
               </select>
             </label>
+            <label>Estimated order quantity or stage <span class="optional-note">Optional</span>
+            <select name="quantity">
+              <option value="">Select if known</option>
+              <option>Under 100 units</option>
+              <option>100–499 units</option>
+              <option>500–999 units</option>
+              <option>1,000–4,999 units</option>
+              <option>5,000+ units</option>
+              <option>Need sample evaluation first</option>
+              <option>Quantity to discuss after model review</option>
+              <option>First order planning</option>
+              <option>Regular distributor order planning</option>
+              <option>Private-label program discussion</option>
+            </select>
+            </label>
+        </div>
+        <details class="rfq-optional-details">
+          <summary>Add more optional project details</summary>
+          <div class="two-columns">
             <label>Sales channel <span class="optional-note">Optional</span>
               <select name="channel">
                 <option value="">Select sales channel</option>
@@ -367,16 +385,6 @@
                 <option>Corporate or institutional procurement</option>
                 <option>Other sales channel - specify in requirements</option>
               </select>
-            </label>
-            <label>Project quantity stage <span class="optional-note">Optional</span>
-            <select name="quantity">
-              <option value="">Select project stage</option>
-              <option>Need sample evaluation first</option>
-              <option>Quantity to discuss after model review</option>
-              <option>First order planning</option>
-              <option>Regular distributor order planning</option>
-              <option>Private-label program discussion</option>
-            </select>
             </label>
             <label>How did you find TALRIVO? <span class="optional-note">Optional</span>
               <select name="discovery_source" aria-describedby="discovery-source-help">

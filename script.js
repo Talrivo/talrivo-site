@@ -663,7 +663,7 @@ form.addEventListener("submit", async (event) => {
     `Buyer type: ${valueOrFallback("buyer_type")}`,
     `Sales channel: ${valueOrFallback("channel")}`,
     `Product interest: ${valueOrFallback("product")}`,
-    `Project quantity stage: ${valueOrFallback("quantity")}`,
+    `Estimated order quantity or stage: ${valueOrFallback("quantity")}`,
     `Project timeline: ${fields.get("timeline") || "Not specified"}`,
     `Branding needs: ${fields.get("branding") || "Not specified"}`,
     "",

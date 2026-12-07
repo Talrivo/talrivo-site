@@ -732,9 +732,8 @@
         <label>Project requirements
           <textarea name="message" rows="5" required placeholder="How will your customers use the product? Include any must-have features, sample timing, logo or packaging needs, manual language and documents to check..."></textarea>
         </label>
-        <details class="rfq-optional-details">
-          <summary>Add optional buyer and project details</summary>
-          <div class="two-columns">
+        <p class="form-helper">For importers, distributors, retailers and brands: share your company, market and estimated quantity if known. These details help us respond to your project.</p>
+        <div class="two-columns">
             <label>Company <span class="optional-note">Optional</span><input name="company" autocomplete="organization"></label>
             <label>Market / country <span class="optional-note">Optional</span>
               <select name="market" autocomplete="country-name">
@@ -768,6 +767,25 @@
                 <option>Other</option>
               </select>
             </label>
+            <label>Estimated order quantity or stage <span class="optional-note">Optional</span>
+              <select name="quantity">
+                <option value="">Select if known</option>
+                <option>Under 100 units</option>
+                <option>100–499 units</option>
+                <option>500–999 units</option>
+                <option>1,000–4,999 units</option>
+                <option>5,000+ units</option>
+                <option>Need sample evaluation first</option>
+                <option>Quantity to discuss after model review</option>
+                <option>First order planning</option>
+                <option>Regular distributor order planning</option>
+                <option>Private-label program discussion</option>
+              </select>
+            </label>
+        </div>
+        <details class="rfq-optional-details">
+          <summary>Add more optional project details</summary>
+          <div class="two-columns">
             <label>Sales channel <span class="optional-note">Optional</span>
               <select name="channel">
                 <option value="">Select sales channel</option>
@@ -778,16 +796,6 @@
                 <option>Gaming or electronics brand</option>
                 <option>Corporate or institutional procurement</option>
                 <option>Other sales channel - specify in requirements</option>
-              </select>
-            </label>
-            <label>Project quantity stage <span class="optional-note">Optional</span>
-              <select name="quantity">
-                <option value="">Select project stage</option>
-                <option>Need sample evaluation first</option>
-                <option>Quantity to discuss after model review</option>
-                <option>First order planning</option>
-                <option>Regular distributor order planning</option>
-                <option>Private-label program discussion</option>
               </select>
             </label>
             <label>Project timeline <span class="optional-note">Optional</span>

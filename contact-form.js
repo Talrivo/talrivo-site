@@ -382,7 +382,7 @@ if (contactForm) {
       `Product interest: ${valueOrFallback("product")}`,
       `Inquiry type: ${valueOrFallback("inquiry_type")}`,
       `Product / video reference: ${valueOrFallback("product_reference")}`,
-      `Project quantity stage: ${valueOrFallback("quantity")}`,
+      `Estimated order quantity or stage: ${valueOrFallback("quantity")}`,
       `Project timing: ${valueOrFallback("timeline")}`,
       "",
       "Project requirements:",
