@@ -27,6 +27,11 @@
   // A source hint is evidence of a link/referrer, not proof of AI influence.
   const getSourceTouch = (params) => {
     const sourceHosts = {
+      "google.com": "google", "www.google.com": "google", "www.google.co.uk": "google",
+      "www.google.de": "google", "www.google.fr": "google", "www.google.com.br": "google",
+      "www.google.com.mx": "google", "www.google.co.jp": "google", "www.google.co.kr": "google",
+      "www.google.co.id": "google", "www.google.co.th": "google", "www.google.com.vn": "google",
+      "bing.com": "bing", "www.bing.com": "bing",
       "chatgpt.com": "chatgpt", "chat.openai.com": "chatgpt",
       "perplexity.ai": "perplexity", "www.perplexity.ai": "perplexity",
       "gemini.google.com": "gemini", "copilot.microsoft.com": "copilot",
@@ -37,6 +42,7 @@
       "reddit.com": "reddit", "www.reddit.com": "reddit", "old.reddit.com": "reddit", "new.reddit.com": "reddit", "out.reddit.com": "reddit"
     };
     const sourceTags = {
+      google: "google", "google.com": "google", bing: "bing", "bing.com": "bing",
       chatgpt: "chatgpt", "chatgpt.com": "chatgpt",
       perplexity: "perplexity", "perplexity.ai": "perplexity",
       gemini: "gemini", "gemini.google.com": "gemini",

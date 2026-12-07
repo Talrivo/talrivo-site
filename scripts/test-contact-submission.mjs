@@ -179,7 +179,7 @@ assert.ok(homeHtml.includes('name="discovery_source"'));
 assert.ok(homeHtml.indexOf('name="discovery_source"')>homeHtml.indexOf('<details class="rfq-optional-details">'));
 console.log('Homepage RFQ source checks passed: actual source functions and isolated submit handler, consent denied/granted/blocked, separate voluntary answer and preserved buyer message.');
 
-for (const channel of ['linkedin','facebook','youtube','reddit']) {
+for (const channel of ['google','bing','linkedin','facebook','youtube','reddit']) {
   const touch = {...sourceHint.latestSourceTouch, channel};
   const {body} = await checkHomeSource('granted', touch, false,
     {storedCampaign:{utmSource:channel,utmMedium:'organic_social',utmCampaign:'mic_noise_202611'},expectedChannel:channel});

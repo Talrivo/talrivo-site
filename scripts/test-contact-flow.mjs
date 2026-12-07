@@ -483,6 +483,27 @@ for (const query of [
 }
 console.log('Sample shortlist passed: native six-choice form, valid model context, package boundary, no injection/duplicates, stale-selection clearing and no lead or storage.');
 
+// Search referrers are source hints only: they do not establish organic traffic.
+for (const [host, expected] of [
+  ['www.google.com', 'google'], ['www.google.co.uk', 'google'],
+  ['www.google.com.br', 'google'], ['www.bing.com', 'bing'],
+  ['www.google.com.evil.example', 'other'], ['bing.com.evil.example', 'other']
+]) {
+  const source = runAnalytics('https://talrivo.com/tws-earbuds/', 'granted', null, `https://${host}/search?q=private`);
+  assert.equal(source.latestSourceTouch.channel, expected);
+  assert.equal(source.latestSourceTouch.evidence, 'external_referrer');
+  assert.doesNotMatch(JSON.stringify(source.latestSourceTouch), /private|search\?q/);
+  const form = runContact('https://talrivo.com/contact/', source);
+  assert.equal(form.nodes.get('#contact-observed-source').value, expected);
+}
+for (const channel of ['google', 'bing']) {
+  const source = runAnalytics(`https://talrivo.com/?utm_source=${channel}&utm_medium=cpc`);
+  assert.equal(source.latestSourceTouch.channel, channel);
+  assert.equal(source.latestSourceTouch.evidence, 'tagged_link');
+  assert.equal(source.utmMedium, 'cpc');
+}
+assert.equal(runAnalytics('https://talrivo.com/', 'denied', null, 'https://www.google.com/search'), null);
+
 // Last observed acquisition hints survive internal navigation, without inventing
 // an AI source for direct traffic or borrowing a stale marketing campaign.
 const linkedinTouch = runAnalytics('https://talrivo.com/?utm_source=linkedin&utm_medium=social&utm_campaign=old');
