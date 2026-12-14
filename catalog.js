@@ -5245,3 +5245,10 @@ window.talrivoCatalog = [
     }
   }
 ];
+
+// Keep one visibility rule for local previews and the published home page.
+window.talrivoHomeCatalog = window.talrivoCatalog.filter(
+  (product) => (product.public !== false || ["g923-wireless", "g926-wired", "g920-wired", "g909-wired"].includes(product.folder))
+    && ["wireless", "wired", "bluetooth", "tws"].includes(product.category)
+    && (product.category !== "wired" || !/^SY-/i.test(product.model))
+);

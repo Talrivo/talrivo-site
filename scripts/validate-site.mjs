@@ -108,9 +108,6 @@ function validateConfirmedProductFacts() {
   for (const [label, pattern] of expected) {
     if (!pattern.test(script)) errors.push(`script.js is missing confirmed ${label}`);
   }
-  if (!script.includes('new Set(["wireless", "wired", "bluetooth", "tws"])')) {
-    errors.push('script.js homepage catalogue does not include all three primary product lines');
-  }
   const homepage = readFileSync(join(root, 'index.html'), 'utf8');
   for (const categoryPath of ['products/#headsets', 'products/#tws']) {
     if (!homepage.includes(`<a href="${categoryPath}">`)) {
@@ -156,6 +153,13 @@ function validateContactTracking() {
 function validateCatalogueRoutes() {
   const context = { window: {} };
   runInNewContext(readFileSync(join(root, 'catalog.js'), 'utf8'), context);
+  const home = context.window.talrivoHomeCatalog || [];
+  for (const category of ['wireless', 'wired', 'bluetooth', 'tws']) {
+    if (!home.some(item => item.category === category)) errors.push(`Homepage is missing ${category} cards`);
+  }
+  if (home.some(item => item.category === 'wired' && /^SY-/i.test(item.model))) {
+    errors.push('Hidden wired SY models must stay out of the homepage gallery');
+  }
   const review = JSON.parse(readFileSync(join(root, 'content/model-page-reviews.json'), 'utf8'));
   const pending = new Set(review.models.filter(model => !model.indexable).map(model => model.folder));
   const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
