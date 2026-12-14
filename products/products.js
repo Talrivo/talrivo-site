@@ -11,7 +11,7 @@ const links = [...document.querySelectorAll("[data-filter]")];
 function updateProducts() {
   const requested = location.hash.slice(1);
   const oldTwsFilters = ["tws-anc", "tws-basic", "tws-confirm", "bone"];
-  const filter = oldTwsFilters.includes(requested) ? filters.tws : filters[requested] || filters.all;
+  const filter = oldTwsFilters.includes(requested) ? filters.tws : (Object.hasOwn(filters, requested) ? filters[requested] : filters.all);
   let count = 0;
   for (const card of cards) {
     const visible = filter.kinds.includes(card.dataset.kind) && (!filter.feature || (card.dataset.features || "").split(" ").includes(filter.feature));

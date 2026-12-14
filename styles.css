@@ -6043,3 +6043,21 @@ h2 {
   .range-browser .range-results > p { margin-block: 8px; font-size: .94rem; line-height: 1.45; }
   .range-browser .range-results > h1 { margin-bottom: 10px; }
 }
+
+/* Keep the last links reachable before a visitor makes an analytics choice. */
+html:has(body > .analytics-consent) {
+  --consent-space: 10rem;
+  scroll-padding-bottom: var(--consent-space);
+}
+
+body:has(> .analytics-consent)::after {
+  content: "";
+  display: block;
+  height: var(--consent-space);
+}
+
+@media (max-width: 620px) {
+  html:has(body > .analytics-consent) {
+    --consent-space: calc(min(50dvh, 15rem) + max(8px, env(safe-area-inset-bottom)));
+  }
+}
