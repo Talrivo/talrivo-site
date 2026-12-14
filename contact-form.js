@@ -240,10 +240,10 @@ if (contactForm) {
   const knownProduct = Object.hasOwn(productSelections, productKey) ? productSelections[productKey] : null;
   // Read only approved public model codes; ignore arbitrary query values and duplicates.
   const shortlistChoices = ["g946", "g926", "g938", "g941", "g935", "g936"];
-  const shortlistModels = referenceKey === "model-shortlist" && productKey === "gaming-headsets" && inquiryKey === "compare"
+  const shortlistModels = referenceKey === "model-shortlist" && productKey === "gaming-headsets" && ["compare", "rfq"].includes(inquiryKey)
     ? [...new Set(params.getAll("models").filter(key => shortlistChoices.includes(key)))] : [];
   const getActiveShortlist = () => productInterest.value === productSelections["gaming-headsets"]
-    && inquiryType.value === inquirySelections.compare ? shortlistModels : [];
+    && [inquirySelections.compare, inquirySelections.rfq].includes(inquiryType.value) ? shortlistModels : [];
 
   // Older links may use display names instead of current product keys.
   const unconfirmedProduct = !knownProduct && productKey && /^[A-Za-z0-9][A-Za-z0-9 _()./-]{0,119}$/.test(productKey)
@@ -254,7 +254,24 @@ if (contactForm) {
   // Configuration is a current product choice; a guide/video remains source context.
   const getActiveReference = () => selectedReference?.type === "configuration"
     && productInterest.value !== productSelections.g946 ? null : selectedReference;
+  const requirements = contactForm.querySelector('textarea[name="message"]');
+  const help = document.querySelector("#model-reference-help");
+  const defaultHelp = help.textContent;
+  const defaultPrompt = requirements.placeholder;
+  const updateBuyerPrompt = () => {
+    const product = productInterest.value;
+    const quote = [inquirySelections.rfq, inquirySelections.oem].includes(inquiryType.value);
+    const example = /Earbuds/.test(product) ? "We need earbuds with our logo on the case and a custom box."
+      : /Gaming Headset/.test(product) ? "We need gaming headsets for PC voice chat with our logo on the box."
+      : /Bluetooth Over-Ear|Bluetooth Headphones/.test(product) ? "We need over-ear headphones for travel with our own packaging."
+      : "We need a quote for our retail range.";
+    requirements.placeholder = quote ? example + " What are the minimum order quantity and lead time?" : defaultPrompt;
+    help.textContent = quote
+      ? "No model number needed. Describe the features you need and where you want your logo. Include a delivery date if you have one."
+      : defaultHelp;
+  };
   const refreshReference = () => {
+    updateBuyerPrompt();
     const reference = getActiveReference();
     const models = getActiveShortlist();
     const modelCodes = models.map(key => key.toUpperCase()).join(", ");
@@ -262,7 +279,7 @@ if (contactForm) {
       ? " G946 package to confirm: Headset Only or the same headset with a wireless charging dock." : "";
     const shortlistNote = models.length
       ? `Requested wireless models: ${modelCodes}.${packageNote} Confirm the exact sample versions and included accessories.` : "";
-    const note = reference
+    const note = reference && referenceKey !== "model-shortlist"
       ? reference.type === "configuration"
         ? `Configuration: ${reference.title}. ${reference.prompt}`
         : reference.type === "guide"

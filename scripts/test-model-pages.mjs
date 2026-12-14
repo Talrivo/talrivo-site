@@ -127,7 +127,7 @@ assert.match(twsHtmlByModel.get('TWS057'), /Do not open or service a case based 
 assert.match(twsHtmlByModel.get('TWS029'), /this reviewed record does not identify TWS029 as an ANC model/);
 assert.match(twsHtmlByModel.get('TWS029'), /do not establish wearing retention/);
 const twsCategory = readFileSync('tws-earbuds/index.html', 'utf8');
-assert.ok(twsCategory.includes('<title>Private Label Wireless Earbuds: In-Ear, Clip-On and ANC | TALRIVO</title>'));
+assert.ok(twsCategory.includes('<title>TWS Earbuds Manufacturer for Private Labels | TALRIVO</title>'));
 const listedOptions = twsCategory.match(/<div class="seo-grid" id="listed-configurations">([\s\S]*?)<\/div>/)[1];
 const optionLinks = [...listedOptions.matchAll(/<h3><a class="text-action" href="([^"]+)">([^<]+)<\/a><\/h3>/g)]
   .map(([, path, name]) => ({ name, url: `https://talrivo.com/tws-earbuds/${path}` }));

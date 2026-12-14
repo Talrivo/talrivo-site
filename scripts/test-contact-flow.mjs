@@ -475,7 +475,7 @@ for (const suffix of ['', '&models=g936-wired&models=G938&models=unknown', '&mod
 }
 for (const query of [
   '?product=g938&inquiry=compare&reference=model-shortlist&models=g946',
-  '?product=gaming-headsets&inquiry=rfq&reference=model-shortlist&models=g946',
+  '?product=gaming-headsets&inquiry=documents&reference=model-shortlist&models=g946',
   '?product=gaming-headsets&inquiry=compare&reference=rfq-template&models=g946',
 ]) {
   const contact = runContact('https://talrivo.com/contact/' + query);
@@ -619,3 +619,18 @@ for (const touch of [
   assert.equal(current.nodes.get('#contact-utm-campaign').value, '');
 }
 console.log('Social handoff passed: exact host categories, tagged-link distinction, internal retention, consent, spoofed domains, expired/invalid legacy campaigns and current-link precedence.');
+
+assert.match(shortlistForm, /name="inquiry" value="rfq"/);
+assert.match(shortlistForm, /name="inquiry" value="compare"/);
+const quoteNodes = runContact(shortlistUrl.replace('inquiry=compare', 'inquiry=rfq') + '&models=g935&models=g941').nodes;
+assert.equal(quoteNodes.get('#contact-inquiry-type').value, 'Quotation request');
+assert.match(quoteNodes.get('#contact-product-reference').value, /Requested wireless models: G935, G941/);
+const twsNodes = runContact('https://talrivo.com/contact/?product=tws-tws042s&inquiry=rfq').nodes;
+const question = twsNodes.get('textarea[name="message"]');
+assert.match(question.placeholder, /earbuds.*case.*minimum order quantity/);
+question.value = 'Keep my brief';
+const changeProduct = twsNodes.get('select[name="product"]');
+changeProduct.value = 'Gaming Headset Collection';
+changeProduct.handlers.change();
+assert.match(question.placeholder, /gaming headsets/);
+assert.equal(question.value, 'Keep my brief');
