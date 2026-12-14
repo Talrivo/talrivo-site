@@ -393,5 +393,7 @@ const categorySchemas = [...category.matchAll(/<script type="application\/ld\+js
 const categoryFaq = category.match(/<section class="seo-section seo-faq">([\s\S]*?)<\/section>/)[1];
 const visibleCategoryFaq = [...categoryFaq.matchAll(/<article><h3>([^<]+)<\/h3><p>([^<]+)<\/p><\/article>/g)].map(([, question, answer]) => ({question,answer}));
 assert.deepEqual(categorySchemas.find(s => s['@type'] === 'FAQPage').mainEntity.map(q => ({question:q.name,answer:q.acceptedAnswer.text})), visibleCategoryFaq);
-assert.equal(categorySchemas.find(s => s['@type'] === 'CollectionPage').dateModified, '2026-12-03');
+const categoryRevision = categorySchemas.find(s => s['@type'] === 'CollectionPage').dateModified;
+assert.ok(categoryRevision >= '2026-12-07');
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes(`<loc>https://talrivo.com/gaming-headsets/</loc>\n    <lastmod>${categoryRevision}</lastmod>`));
 console.log('Buyer route checks passed: sample category anchors, exact TWS sample selections and synchronized gaming FAQ.');

@@ -56,8 +56,16 @@ assert.match(modal, /\["Battery", "500 mAh"\]/);
 assert.match(modal, /Confirm on selected 500 mAh sample/);
 assert.doesNotMatch(modal, /400\s?mAh/);
 const home = readFileSync('index.html', 'utf8');
-assert.match(home, /catalog\.js\?v=20261203drivers/);
-assert.match(home, /script\.js\?v=20261203drivers/);
+// Both assets must include the driver correction. Later cache keys can change independently.
+for (const file of ['catalog.js', 'script.js']) {
+  const sources = [...home.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)]
+    .map(match => match[1]).filter(src => src.split('?')[0] === file);
+  assert.equal(sources.length, 1, `Expected one homepage script for ${file}`);
+  const key = sources[0].split('?')[1] || '';
+  assert.match(key, /^v=\d{8}[a-zA-Z0-9_-]+$/, `Missing dated cache key for ${file}`);
+  assert.ok(key === 'v=20261203drivers' || key.slice(2, 10) > '20261203',
+    `${file} must use the corrected driver release or a newer cache key`);
+}
 assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/gaming-headsets/g940-low-latency/</loc>\n    <lastmod>2026-10-30</lastmod>'));
 assert.match(readFileSync('llms.txt', 'utf8'), /Dual-Driver Wireless Gaming Headset \/ G940[^\n]*500mAh battery/);
 assert.ok(readFileSync('.github/workflows/deploy-pages.yml', 'utf8').includes('node scripts/test-g940-media.mjs'));

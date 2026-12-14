@@ -150,7 +150,11 @@ assert.equal(category, inlineCategoryStyles(category, root),
   'Category inline styles must stay synchronized: node scripts/sync-category-styles.mjs --write');
 assert.equal([...category.matchAll(/<link rel="stylesheet"/g)].length, 1,
   'Keep the shared cacheable stylesheet; avoid three extra category render-blocking requests');
-assert.ok(category.includes('href="../styles.css?v=20261202catalogue-visual"'));
+const categoryStyle = category.match(/href="\.\.\/styles\.css\?v=(\d{8}[\w-]+)"/)?.[1];
+assert.ok(categoryStyle && categoryStyle.slice(0, 8) >= '20261213', 'Use the mobile catalogue stylesheet or newer');
+for (const entry of [catalogue, readFileSync('tws-earbuds/index.html', 'utf8'), readFileSync('bluetooth-headphones/index.html', 'utf8')]) {
+  assert.ok(entry.includes(`href="../styles.css?v=${categoryStyle}"`), 'Catalogue entries must share the same mobile layout');
+}
 assert.deepEqual([...category.matchAll(/<style data-category-source="([^"]+)"/g)].map(([, source]) => source), CATEGORY_STYLE_SOURCES,
   'Preserve the external stylesheets original cascade order');
 assert.doesNotMatch(category, /src="\/dock-preview\.js|data-show-expires/,

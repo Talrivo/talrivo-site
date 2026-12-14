@@ -161,7 +161,7 @@
     panel.innerHTML = `
       <div>
         <strong id="analytics-consent-title">Analytics preferences</strong>
-        <p>We use Google Analytics to understand visits and successful inquiry submissions. Analytics storage stays off unless you accept.</p>
+        <p>Google Analytics measures visits and sent inquiries. Storage stays off unless you accept.</p>
       </div>
       <div class="analytics-consent-actions">
         <button type="button" data-analytics-consent="denied">Reject</button>
