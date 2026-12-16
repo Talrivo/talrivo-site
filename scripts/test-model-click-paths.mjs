@@ -60,3 +60,21 @@ for (const [folder, title, heading] of [
 const css = readFileSync('gaming-headsets/model-pages.css', 'utf8');
 assert.match(css, /\.model-page \.seo-section\s*\{[^}]*padding-top: 3rem;[^}]*padding-bottom: 3rem;/);
 console.log('Model click-path checks passed: 43 model-specific sample links, 25 TWS resource paths, eligible version links and two product-led search entries.');
+
+// A buyer who has picked a product should not need to select it again.
+const quotePages = review.models.filter(model => model.indexable)
+  .map(model => [model.page, model.inquiryKey]);
+quotePages.push(
+  ['gaming-headsets/g936-lightweight/', 'g936'],
+  ['gaming-headsets/g926-wireless/', 'g926'],
+  ['tws-earbuds/tws044f/', 'tws044f'],
+  ['tws-earbuds/earclip09s/', 'earclip09s']
+);
+for (const [page, key] of quotePages) {
+  const html = readFileSync(page + 'index.html', 'utf8');
+  const hero = html.match(/<div class="hero-actions[^"]*">([\s\S]*?)<\/div>/)?.[1];
+  for (const intent of ['rfq', 'sample']) {
+    assert.ok(hero?.includes(`contact/?product=${key}&amp;inquiry=${intent}#inquiry-form`),
+      `${page}: keep a product-specific ${intent} link in the hero`);
+  }
+}
