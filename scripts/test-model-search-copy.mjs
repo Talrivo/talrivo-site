@@ -17,7 +17,7 @@ const cases = [
   ['bluetooth-headphones/b10-bluetooth/', 'b10',
     'ANC Bluetooth Over-Ear Headphones, USB-C | B10', 'ANC Bluetooth over-ear headphones with USB-C charging'],
   ['gaming-headsets/g923-wireless/', 'g923-wireless',
-    'Wireless Gaming Headset, 40mm Driver | G923 | TALRIVO', 'Wireless gaming headset with a 40mm driver'],
+    'Wireless Gaming Headset, 50mm Driver | G923 | TALRIVO', 'Wireless gaming headset with a 50mm driver'],
   ['gaming-headsets/g942-wired/', 'g942-wired',
     'RGB Wired Gaming Headset for Custom Branding | G942', 'RGB wired gaming headset for your brand'],
   ['gaming-headsets/g936-wired/', 'g936-wired',
@@ -62,7 +62,7 @@ for (const [path, key, title, heading] of cases) {
   const page = schemas.find(schema => schema['@type'] === 'WebPage');
   assert.equal(page.url, url);
   assert.equal(page.description, descriptions[0]);
-  const modified = ({ 'g921-wired': '2026-12-03', 'g923-wired': '2026-12-03', b10: '2026-12-03', g935: '2026-12-01', g946: '2026-11-30', g947: '2026-11-10' })[key] ?? '2026-10-30';
+  const modified = ({ 'g923-wireless': '2026-12-19', 'g921-wired': '2026-12-03', 'g923-wired': '2026-12-03', b10: '2026-12-03', g935: '2026-12-01', g946: '2026-11-30', g947: '2026-11-10' })[key] ?? '2026-10-30';
   assert.equal(page.dateModified, modified);
   if (!html.includes('Generated from content/model-page-reviews.json')) assert.equal(page.name, title);
   assert.ok(sitemap.includes(`<loc>${url}</loc>\n    <lastmod>${modified}</lastmod>`));

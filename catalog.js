@@ -78,7 +78,7 @@ window.talrivoCatalog = [
     "summary": "Gaming headset option for buyers comparing value-focused wireless assortments.",
     "specs": [
       "2.4 GHz configuration",
-      "40 mm driver option",
+      "50 mm driver option",
       "Video candidate available"
     ],
     "images": [
@@ -88,7 +88,7 @@ window.talrivoCatalog = [
       "image-04.jpg"
     ],
     "folder": "g923-wireless",
-    "cardTitle": "Wireless headset with 40 mm drivers",
+    "cardTitle": "Wireless headset with 50 mm drivers",
     "thumbnail": "assets/responsive/model-pages/g923-wireless-hero-480.webp",
     "page": "gaming-headsets/g923-wireless/",
     "video": null,

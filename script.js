@@ -95,7 +95,7 @@ const detailLibrary = {
   },
   "G923-wireless": {
     highlights: ["RGB dynamic running light for gaming shelf impact", "Aluminum fork arm with full-coverage earcups", "Plug-in microphone and single-headband structure", "High-fidelity speaker setup for immersive gameplay"],
-    technical: [["Driver", "40 mm"], ["Frequency response", "20 Hz - 20 kHz"], ["Latency", "20 ms listed"], ["Battery", "1000 mAh"], ["Playback time", "Approx. 50 hours without lights"], ["Charging time", "3 - 4 hours"], ["Transmission distance", "10 meters"]],
+    technical: [["Driver", "50 mm"], ["Frequency response", "20 Hz - 20 kHz"], ["Latency", "20 ms listed"], ["Battery", "1000 mAh"], ["Playback time", "Approx. 50 hours without lights"], ["Charging time", "3 - 4 hours"], ["Transmission distance", "10 meters"]],
     fit: "Good for distributors comparing wireless gaming headsets with RGB styling and strong visual appeal.",
     oem: "Recommended for private-label packaging, retail kit planning, and model comparison during sample selection."
   },
