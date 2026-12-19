@@ -65,9 +65,11 @@ for (const [, url] of readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)
   assert.equal(structured.length, 1, `${file}: one FAQPage per page`);
   const sections = [...html.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)]
     .filter(([section]) => /<section\b[^>]*(?:class="[^"]*\bfaq\b|id="faq")/.test(section));
-  const visible = sections.flatMap(([section]) => [...section.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)]
+  const visible = sections.flatMap(([section]) => [...section.matchAll(/<(article|details)\b[^>]*>[\s\S]*?<\/\1>/g)]
     .flatMap(([article]) => {
-      const pair = article.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>/);
+      const pair = article.startsWith('<details')
+        ? article.match(/<summary>([\s\S]*?)<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>/)
+        : article.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>/);
       return pair ? [{ question: normalizeFaqText(pair[1]), answer: normalizeFaqText(pair[2]) }] : [];
     }));
   assert.ok(visible.length, `${file}: FAQPage needs visible questions and answers`);
