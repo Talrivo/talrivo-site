@@ -98,7 +98,7 @@ for (const [file, schemaType, title, heading] of copyPages) {
   assert.ok(main, `${file}: preserve ${schemaType} markup`);
   assert.equal(main.description, descriptions[0], `${file}: structured description matches search`);
   const expectedRevision = {
-    'gaming-headsets/g936-lightweight/index.html': '2026-12-01',
+    'gaming-headsets/g936-lightweight/index.html': '2026-12-20',
     'gaming-headsets/g938-wireless/index.html': '2026-12-03',
     'gaming-headsets/g941-tri-mode-anc/index.html': '2026-11-10',
     'wired-gaming-headsets/index.html': '2026-12-03',
@@ -240,7 +240,7 @@ const dockOptions = wireless.match(/<section[^>]*id="dock-quotes"[\s\S]*?<\/sect
 for (const option of ['g946-headset-only','g946-wireless-charging-dock']) {
   assert.ok(dockOptions.includes(`product=g946&amp;inquiry=rfq&amp;reference=${option}#inquiry-form`));
 }
-assert.equal(wirelessSchema.dateModified, '2026-12-19');
+assert.equal(wirelessSchema.dateModified, '2026-12-20');
 for (const fact of ['charging-dock option', '50mm driver', 'detachable microphone',
   'the same G946 headset in both configurations', 'Confirm remaining accessories, dock power input and any hub functions', 'not an approved packing list',
   'href="../gaming-headsets/g946-rgb/#sample-configuration"',
@@ -248,9 +248,9 @@ for (const fact of ['charging-dock option', '50mm driver', 'detachable microphon
   assert.ok((wirelessCards[0][2] + dockOptions).includes(fact), `Keep the G946 discovery boundary: ${fact}`);
 }
 assert.ok(wireless.includes('href="../gaming-headsets/g947-foldable/"'), 'Keep G947 discoverable');
-assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/wireless-gaming-headsets/</loc>\n    <lastmod>2026-12-19</lastmod>'));
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/wireless-gaming-headsets/</loc>\n    <lastmod>2026-12-20</lastmod>'));
 assert.ok(wireless.includes('<h3><a href="../gaming-headsets/g926-wireless/">RGB wireless headset with 50mm drivers</a></h3>'));
-assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/gaming-headsets/g926-wireless/</loc>\n    <lastmod>2026-12-01</lastmod>'));
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/gaming-headsets/g926-wireless/</loc>\n    <lastmod>2026-12-20</lastmod>'));
 assert.ok(readFileSync('llms.txt', 'utf8').includes('[RGB Wireless Gaming Headset / G926]'));
 const modelSection = category.match(/<section[^>]*id="headset-models"[\s\S]*?<\/section>/)[0];
 const cards = [...modelSection.matchAll(/<article>[\s\S]*?<\/article>/g)].map(([card]) => card);
