@@ -67,7 +67,7 @@ const copyPages = [
     'Tri-Mode Wireless Gaming Headset, 53mm | G938',
     'Tri-mode wireless gaming headset with 53mm drivers'],
   ['gaming-headsets/g941-tri-mode-anc/index.html', 'WebPage',
-    'G941 ANC Gaming Headset | Tri-Mode 50h Battery | TALRIVO',
+    'Tri-Mode Wireless Gaming Headset with 50mm Drivers | G941',
     'Tri-mode wireless gaming headset'],
   ['wired-gaming-headsets/index.html', 'CollectionPage',
     'Wired Gaming Headset Manufacturer | RGB Models | TALRIVO',
@@ -189,7 +189,7 @@ assert.ok(category.indexOf('id="headset-models"') < category.indexOf('Worked sel
   'Show model choices before the illustrative selection process');
 const g926 = readFileSync('gaming-headsets/g926-wireless/index.html', 'utf8');
 const g926Title = '2.4GHz RGB Wireless Gaming Headset with Detachable Mic | G926';
-const g926Description = 'Source the G926 RGB wireless gaming headset for your brand. See 50mm drivers, a detachable mic, receiver photos and logo or packaging options.';
+const g926Description = 'G926 RGB wireless gaming headset with 50mm drivers, a detachable microphone and a 1000mAh battery. Get an OEM sample or a bulk quote for your brand.';
 for (const markup of [
   `<title>${g926Title}</title>`,
   `<meta property="og:title" content="${g926Title}">`,
