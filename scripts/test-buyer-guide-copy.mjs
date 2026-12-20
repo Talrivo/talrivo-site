@@ -16,7 +16,7 @@ const html = pages.map(([slug, title]) => {
     .map(([, json]) => JSON.parse(json));
   assert.equal(schemas.find(schema => schema['@type'] === 'Article').dateModified,
     slug === 'choose-gaming-headset-manufacturer-china' ? '2026-11-15'
-      : slug === '2-4g-vs-bluetooth-gaming-headsets-importers' ? '2026-12-10' : '2026-12-03');
+      : slug === '2-4g-vs-bluetooth-gaming-headsets-importers' ? '2026-12-20' : '2026-12-03');
   const claims = content.replaceAll('Do not promise zero latency.', '');
   assert.doesNotMatch(claims, /guaranteed compatibility|guaranteed to increase clicks|zero latency/i);
   return content;
@@ -77,7 +77,7 @@ for (const question of ['Which has less delay?', 'What happens during voice chat
   assert.ok(connectionTable.includes(question));
 }
 assert.equal((connection.match(/<section\b/g) || []).length, 8, 'Keep the guide focused, without repeated definition and supplier sections');
-assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/insights/2-4g-vs-bluetooth-gaming-headsets-importers/</loc>\n    <lastmod>2026-12-10</lastmod>'));
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/insights/2-4g-vs-bluetooth-gaming-headsets-importers/</loc>\n    <lastmod>2026-12-20</lastmod>'));
 assert.match(sample, /href="#sample-review-tool">Fill In Sample Checklist/);
 assert.match(sample, /does not prove that every bulk unit will match/);
 assert.match(sample, /not a completed test report/);
