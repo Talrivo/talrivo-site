@@ -10,9 +10,13 @@ assert.match(privateLabel, /href="#headset-start">Compare Headset Options/);
 assert.match(privateLabel, /id="headset-start" aria-labelledby="headset-start-title"/);
 assert.match(privateLabel, /class="seo-page private-label-page"/);
 assert.match(privateLabel, /href="entry.css\?v=20261026a"/);
-assert.match(privateLabel, /TALRIVO represents our own audio manufacturing business in China/);
+assert.match(privateLabel, /We make gaming headsets in Huizhou, China/);
 assert.match(privateLabel, /Changes to audio behavior, firmware, structure or electronics need a separate feasibility review/);
-assert.match(privateLabel, /There is no single MOQ or lead time for every project/);
+assert.match(privateLabel, /Custom packaging starts at 3,000 units/);
+assert.match(privateLabel, /1,000-unit trial with your logo/);
+for (const path of ['wired-gaming-headsets', 'private-label-audio-products']) {
+  assert.ok(readFileSync('index.html', 'utf8').includes('href="' + path + '/"'));
+}
 assert.doesNotMatch(privateLabel, /guaranteed to increase clicks|guaranteed compatibility|MOQ[: ]+\d|lead time[: ]+\d/i);
 const privateDescriptions = [...privateLabel.matchAll(/<meta (?:name="description"|property="og:description"|name="twitter:description") content="([^"]+)"/g)]
   .map(([, text]) => text);
@@ -101,7 +105,7 @@ for (const [file, schemaType, title, heading] of copyPages) {
     'gaming-headsets/g936-lightweight/index.html': '2026-12-20',
     'gaming-headsets/g938-wireless/index.html': '2026-12-03',
     'gaming-headsets/g941-tri-mode-anc/index.html': '2026-11-10',
-    'wired-gaming-headsets/index.html': '2026-12-03',
+    'wired-gaming-headsets/index.html': '2026-12-20',
     'oem-odm/index.html': '2026-11-04',
   }[file] ?? '2026-10-29';
   if (schemaType !== 'Service') {
