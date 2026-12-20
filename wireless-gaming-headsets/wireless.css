@@ -88,8 +88,8 @@
   .wireless-page .wireless-products p { font-size: .85rem; margin-bottom: .45rem; }
 }
 
-/* Keep the four detailed buyer comparisons readable on small screens. */
 @media (max-width: 720px) {
-  .wireless-page .wireless-products article:is([data-model="G946"],[data-model="G936"],[data-model="G938"],[data-model="G941"]) {grid-column:1/-1;padding:1rem}
-  .wireless-page .wireless-products article:nth-child(-n+4) p {font-size:1rem;line-height:1.5}
+  .wireless-page .wireless-products {grid-template-columns:minmax(0,1fr)}
+  .wireless-page .wireless-products article {padding:1rem}
+  .wireless-page .wireless-products article p {font-size:1rem;line-height:1.5}
 }
