@@ -49,7 +49,7 @@ for (const [file, product, inquiry, reference] of [
 const g938 = readFileSync('gaming-headsets/g938-wireless/index.html', 'utf8');
 assert.ok(g938.includes('<title>Tri-Mode Wireless Gaming Headset, 53mm | G938</title>'),
   'Lead the authorized October 29 G938 copy revision with the product and driver size');
-const g938Description = 'Tri-mode wireless gaming headset with 2.4GHz, Bluetooth and wired connections. Explore G938 with 53mm drivers, a detachable mic and OEM sample options.';
+const g938Description = 'Tri-mode wireless gaming headset with 53mm drivers and a detachable mic. Try an OEM sample with 2.4GHz, Bluetooth and wired modes.';
 for (const attribute of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
   assert.ok(g938.includes(`<meta ${attribute} content="${g938Description}">`));
 }
@@ -189,12 +189,12 @@ assert.ok(category.indexOf('id="headset-models"') < category.indexOf('Worked sel
   'Show model choices before the illustrative selection process');
 const g926 = readFileSync('gaming-headsets/g926-wireless/index.html', 'utf8');
 const g926Title = '2.4GHz RGB Wireless Gaming Headset with Detachable Mic | G926';
-const g926Description = 'G926 RGB wireless gaming headset with 50mm drivers, a detachable microphone and a 1000mAh battery. Get an OEM sample or a bulk quote for your brand.';
+const g926Description = 'RGB wireless gaming headset with 50mm drivers, a detachable microphone and a 1000mAh battery. Request an OEM sample or bulk pricing for your brand.';
 for (const markup of [
   `<title>${g926Title}</title>`,
   `<meta property="og:title" content="${g926Title}">`,
   `<meta name="twitter:title" content="${g926Title}">`,
-  '<h1>G926 RGB wireless gaming headset for your brand</h1>',
+  '<h1>RGB wireless gaming headset with a detachable microphone</h1>',
   'class="seo-page g926-page buyer-product-page"',
   'href="../buyer-product.css?v=20261019a"',
 ]) assert.ok(g926.includes(markup), `G926 buyer entry is missing ${markup}`);
