@@ -236,9 +236,17 @@ const wirelessCatalogue = [...readFileSync('products/index.html', 'utf8').matchA
 assert.deepEqual(wirelessCards.map(([, , card]) => card.match(/<h3><a href="([^"]+)"/)[1]).sort(), wirelessCatalogue.sort());
 for (const [, model, card] of wirelessCards) {
   const product = ['G927', 'G939', 'G920', 'G923', 'G942'].includes(model) ? model.toLowerCase() + '-wireless' : model.toLowerCase();
-  assert.ok(card.includes(`href="../contact/?product=${product}&amp;inquiry=rfq#inquiry-form"`));
+  const options = model === 'G946' ? ['g946-wireless-charging-dock', 'g946-headset-only'] : [''];
+  for (const option of options) {
+    const reference = option ? '&amp;reference=' + option : '';
+    assert.ok(card.includes(`href="../contact/?product=${product}&amp;inquiry=rfq${reference}#inquiry-form"`));
+  }
   assert.ok(card.includes('<img ') && card.includes('alt="' + model));
-  assert.ok(card.includes(`>Get a ${model} quote</a>`));
+  if (model === 'G946') {
+    assert.match(card, /g946-wireless-charging-dock#inquiry-form">Quote dock bundle<\/a>/);
+    assert.match(card, /g946-headset-only#inquiry-form">Quote headset only<\/a>/);
+    assert.ok(category.includes('product=g946&amp;inquiry=rfq&amp;reference=g946-wireless-charging-dock#inquiry-form">Dock bundle quote</a>'));
+  } else assert.ok(card.includes(`>Get a ${model} quote</a>`));
 }
 const dockOptions = wireless.match(/<section[^>]*id="dock-quotes"[\s\S]*?<\/section>/)[0];
 for (const option of ['g946-headset-only','g946-wireless-charging-dock']) {
