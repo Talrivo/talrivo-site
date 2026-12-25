@@ -147,7 +147,7 @@ for (const [slug, title, anchor, faqCount] of buyerDemandCases) {
   const article = schemas.find(schema => schema['@type'] === 'Article');
   assert.equal(article.headline, title);
   assert.equal(article.description, descriptions[0]);
-  const revision = slug === 'private-label-gaming-headset-rfq-checklist' ? '2026-11-18' : '2026-11-01';
+  const revision = slug === 'private-label-gaming-headset-rfq-checklist' ? '2026-12-26' : '2026-11-01';
   assert.equal(article.dateModified, revision);
   assert.equal(article.mainEntityOfPage, url);
   assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
@@ -561,3 +561,6 @@ for (const path of ['bluetooth-headphones/#products','wireless-gaming-headsets/#
 assert.ok(sample.includes('id="batch-check"'));
 assert.ok(supplierGuide.includes('id="switch-supplier"'));
 for (const route of ['first-models', 'first-colors']) assert.ok(distributor.includes('reference=' + route + '#inquiry-form'));
+
+assert.ok(distributor.includes('id="stock-plan"'));
+assert.ok(distributor.includes('href="../insights/private-label-gaming-headset-rfq-checklist/#first-pack"'));

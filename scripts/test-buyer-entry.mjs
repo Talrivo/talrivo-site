@@ -106,7 +106,7 @@ for (const [file, schemaType, title, heading] of copyPages) {
     'gaming-headsets/g938-wireless/index.html': '2026-12-03',
     'gaming-headsets/g941-tri-mode-anc/index.html': '2026-11-10',
     'wired-gaming-headsets/index.html': '2026-12-20',
-    'oem-odm/index.html': '2026-11-04',
+    'oem-odm/index.html': '2026-12-26',
   }[file] ?? '2026-10-29';
   if (schemaType !== 'Service') {
     assert.equal(main.name, title);
@@ -144,7 +144,7 @@ assert.match(oem, /Finished artwork is not needed for a first question/);
 const oemSchemas = [...oem.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json));
 assert.deepEqual(oemSchemas.map(schema => schema['@type']), ['FAQPage', 'BreadcrumbList', 'Service']);
-assert.equal(oemSchemas.find(schema => schema['@type'] === 'Service').dateModified, '2026-11-04');
+assert.equal(oemSchemas.find(schema => schema['@type'] === 'Service').dateModified, '2026-12-26');
 const oemVisibleFaq = [...oem.match(/<section class="seo-section seo-faq">([\s\S]*?)<\/section>/)[1]
   .matchAll(/<article><h3>([^<]+)<\/h3><p>([^<]+)<\/p><\/article>/g)]
   .map(([, question, answer]) => ({question, answer}));

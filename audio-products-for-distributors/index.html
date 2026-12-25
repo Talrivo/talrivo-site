@@ -26,6 +26,22 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can different wholesale headset models share one MOQ or unit price?","acceptedAnswer":{"@type":"Answer","text":"For a first order of 3,000 units, choose three models in the same color at 1,000 units each, or one model in three colors at 1,000 units per color. Ask for a price for each version. Confirm packaging and repeat orders separately."}},{"@type":"Question","name":"How should a distributor compare G935 and G938?","acceptedAnswer":{"@type":"Answer","text":"Use G935 as a receiver-based 2.4GHz reference and G938 as a tri-mode reference. Compare the target devices, microphone use, controls and accessory set on the selected samples. Their different connection roles do not by themselves establish price tiers or a quality ranking."}},{"@type":"Question","name":"What should be checked before a repeat headset order?","acceptedAnswer":{"@type":"Answer","text":"Refer to the approved sample and version, then reconfirm the specification, receiver or cable, microphone, colors, artwork, packing list and any changes. Ask for current availability, quotation and timing; the previous model code alone does not confirm an unchanged configuration."}},{"@type":"Question","name":"What should I send for a distributor headset quotation?","acceptedAnswer":{"@type":"Answer","text":"Send the destination market, sales channel, intended role of each model, target devices and quantity per SKU. Include sample references, branding, packing, document questions and required timing so that each model can be quoted against a clear scope."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://talrivo.com/"},{"@type":"ListItem","position":2,"name":"Audio Products for Distributors","item":"https://talrivo.com/audio-products-for-distributors/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Wholesale Gaming Headsets for Distributors | TALRIVO","url":"https://talrivo.com/audio-products-for-distributors/","description":"Split a first wholesale order of 3,000 gaming headsets across three models in one color or one model in three colors. Request pricing for each version.","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","name":"TALRIVO","url":"https://talrivo.com/"}}</script>
+  <script defer src="stock-plan.js?v=20261226"></script>
+  <style>
+    #stock-plan {scroll-margin-top:100px}
+    #stock-plan .stock-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px}
+    #stock-plan label {display:grid;gap:6px;padding:14px;border:1px solid #d4e0e3;border-radius:12px;font-weight:600}
+    #stock-plan input {width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #869ba0;border-radius:6px;font:inherit;font-size:18px}
+    #stock-plan output {color:#085860;font-size:16px}
+    #stock-plan .stock-total {padding:14px;background:#e7f7f7;color:#103c45;border-radius:10px;font-weight:600}
+    @media(max-width:720px) {
+      #stock-plan .stock-grid {grid-template-columns:1fr;gap:6px}
+      #stock-plan label {grid-template-columns:1fr 1fr 1fr;align-items:center;padding:6px;font-size:14px}
+      #stock-plan input {padding:8px 4px;font-size:16px}
+      #stock-plan output {font-size:14px;text-align:right}
+    }
+    #stock-plan button {background:white;color:#095b68;border:1px solid currentColor;border-radius:24px;padding:10px 16px;font:inherit;cursor:pointer}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -60,7 +76,7 @@
         <div><strong>Test three models</strong><span>1,000 of each model. All three must be the same color.</span><a class="text-action" href="../contact/?product=gaming-headsets&amp;inquiry=rfq&amp;reference=first-models#inquiry-form">Quote three models in one color</a></div>
         <div><strong>Test three colors</strong><span>1,000 of each color. Use the same model for all three.</span><a class="text-action" href="../contact/?product=gaming-headsets&amp;inquiry=rfq&amp;reference=first-colors#inquiry-form">Quote one model in three colors</a></div>
       </div>
-      <p>Ask us to confirm the exact colors, box artwork and price for each version before you approve the order.</p>
+      <p>Choose three models to test features or three colors if you already know which model sells. Both options commit you to 3,000 units. <a class="text-action" href="#stock-plan">Check your inventory risk</a>.</p>
       <div class="section-heading">
         <div><p class="label">Range planning</p><h2 id="assortment-checks-title">Standard minimums by model</h2></div>
         <p class="intro">These are the regular quantities outside the first-order split. Custom packaging starts at 3,000 units per model.</p>
@@ -73,6 +89,24 @@
       </div>
       <p><strong>Comparing two wireless models?</strong> Ask for the same box design and delivery terms. Check the included receiver, cables and cost per complete set.</p>
       <a class="button primary" href="../contact/?product=gaming-headsets&amp;inquiry=rfq&amp;reference=model-shortlist&amp;models=g926&amp;models=g938#inquiry-form">Get separate G926 and G938 quotes</a>
+    </section>
+
+    <section class="seo-section" id="stock-plan" aria-labelledby="stock-title">
+      <h2 id="stock-title">What if one version sells faster?</h2>
+      <p>Even with demand for 3,000 units, you could have 400 of C left and be 400 short of A. Each version starts with 1,000 units.</p>
+      <div id="stock-tool" hidden>
+        <p><strong>Enter expected demand over 90 days</strong> · Use three models in one color or three colors of one model. The starting numbers are examples.</p>
+        <div class="stock-grid">
+          <label>Version A<input type="number" min="0" max="999999" step="1" required value="1400"><output></output></label>
+          <label>Version B<input type="number" min="0" max="999999" step="1" required value="1000"><output></output></label>
+          <label>Version C<input type="number" min="0" max="999999" step="1" required value="600"><output></output></label>
+        </div>
+        <p class="stock-total" role="status"></p>
+        <button type="button">Reset example</button>
+        <p>Assumes no restocking, returns or switching between versions. Your entries stay in this browser.</p>
+      </div>
+      <p><strong>Before placing the order</strong> · Use retailer commitments or preorders for each version. If one looks slow, show that sample to buyers again before committing to 1,000. Check the reorder time for the fastest seller.</p>
+      <p><a class="text-action" href="../insights/private-label-gaming-headset-rfq-checklist/#first-pack">Check unused box costs</a> · <a class="text-action" href="#assortment-checks">Choose a split and get prices</a></p>
     </section>
 
     <section class="seo-section">
