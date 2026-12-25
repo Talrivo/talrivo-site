@@ -196,7 +196,7 @@ assert.equal(new Set(hubDescriptions).size, 1);
 const hubSchemas = [...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json));
 const hubCollection = hubSchemas.find(schema => schema['@type'] === 'CollectionPage');
-assert.equal(hubCollection.dateModified, '2026-12-02');
+assert.equal(hubCollection.dateModified, '2026-12-25');
 assert.equal(hubCollection.description, hubDescriptions[0]);
 const topicIds = ['connection-guides', 'sound-comfort-guides', 'quote-guides', 'sample-guides', 'model-comparisons', 'earbud-guides'];
 const topicSections = [...index.matchAll(/<section class="seo-section guide-topic" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
@@ -209,8 +209,14 @@ const topicCards = topicSections.flatMap(([, , section]) => [...section.matchAll
 assert.equal(topicCards.length, 22);
 assert.equal(new Set(topicCards.map(card => new URL(card.url).pathname)).size, 22, 'List each guide once in the topic groups');
 const hubItems = hubCollection.mainEntity.itemListElement;
-assert.equal(hubItems.length, 31);
-assert.deepEqual(hubItems.map(item => item.position), Array.from({ length: 31 }, (_, i) => i + 1));
+assert.equal(hubItems.length, 35);
+const answerPaths = [...index.matchAll(/href="([^."][^"]+)\/">\s*<small>/g)].map(m => m[1]);
+assert.equal(answerPaths.length, 4);
+assert.deepEqual(hubItems.slice(31).map(item => item.url), answerPaths.map(path => hubUrl + path + '/'));
+const answerLinks = [...index.matchAll(/href="\.\.\/([^"]+)#buyer-check"/g)];
+assert.equal(new Set(answerLinks.map(m => m[1])).size, 10);
+for (const [, path] of answerLinks) assert.ok(readFileSync(path + 'index.html', 'utf8').includes('id="buyer-check"'));
+assert.deepEqual(hubItems.map(item => item.position), Array.from({ length: 35 }, (_, i) => i + 1));
 assert.deepEqual(hubItems.slice(0, 22).map(({ name, url }) => ({ name, url })), topicCards);
 assert.equal(new Set(hubItems.map(item => item.url)).size, hubItems.length);
 for (const target of [
@@ -221,7 +227,7 @@ for (const target of [
 ]) assert.ok(index.includes(`href="${target}"`));
 assert.ok(index.includes('class="button primary" href="compare-wired-wireless-gaming-headsets/"'));
 assert.ok(index.includes('href="../contact/?product=audio-products&amp;inquiry=rfq#inquiry-form"'));
-assert.ok(demandSitemap.includes(`<loc>${hubUrl}</loc>\n    <lastmod>2026-12-02</lastmod>`));
+assert.ok(demandSitemap.includes(`<loc>${hubUrl}</loc>\n    <lastmod>2026-12-25</lastmod>`));
 assert.ok(demandLlms.includes(`[Insights](${hubUrl}):`));
 assert.doesNotMatch(index, /For GEO|guaranteed to increase clicks|zero latency/i);
 const videoSection = index.match(/<section[^>]*id="product-videos"[\s\S]*?<\/section>/)[0];

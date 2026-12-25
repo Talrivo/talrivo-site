@@ -190,7 +190,7 @@
   </url>
   <url>
     <loc>https://talrivo.com/insights/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -603,5 +603,21 @@
     <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://talrivo.com/insights/gaming-headset-returns/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://talrivo.com/insights/gaming-headset-driver-size/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://talrivo.com/insights/gaming-headset-hinge-durability/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://talrivo.com/insights/gaming-headset-battery-life-test/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

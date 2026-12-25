@@ -53,6 +53,30 @@ if (contactForm) {
       title: "G935 assembly and finishing process",
       url: "https://youtu.be/1KQfLCmMhE4"
     },
+    "gaming-headset-battery-life-test": {
+      title: "How to Test Wireless Gaming Headset Battery Life",
+      url: "https://talrivo.com/insights/gaming-headset-battery-life-test/",
+      type: "guide",
+      prompt: "Tell us the model, connection, lighting and microphone settings you want to compare."
+    },
+    "gaming-headset-driver-size": {
+      title: "40mm vs 50mm vs 53mm Gaming Headset Drivers",
+      url: "https://talrivo.com/insights/gaming-headset-driver-size/",
+      type: "guide",
+      prompt: "Tell us the two models, the platform and the sounds your customers need to hear clearly."
+    },
+    "gaming-headset-hinge-durability": {
+      title: "Gaming Headset Hinge Cracks: What to Check",
+      url: "https://talrivo.com/insights/gaming-headset-hinge-durability/",
+      type: "guide",
+      prompt: "Tell us the model, the part that moves and what happens during normal use."
+    },
+    "gaming-headset-returns": {
+      title: "Gaming Headset Returns: How to Check a Reported Fault",
+      url: "https://talrivo.com/insights/gaming-headset-returns/",
+      type: "guide",
+      prompt: "Tell us the model, device and steps that triggered the issue. Leave out customer names and contact details."
+    },
     "usb-connection-guide": {
       title: "Gaming headset USB audio or lighting guide",
       url: "https://talrivo.com/insights/gaming-headset-usb-audio-or-lighting/",
