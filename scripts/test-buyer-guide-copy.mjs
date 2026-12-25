@@ -261,7 +261,8 @@ for (const [slug, title, anchor] of channelCases) {
   assert.equal(page.name, title);
   assert.equal(page.url, url);
   assert.equal(page.description, descriptions[0]);
-  assert.equal(page.dateModified, '2026-11-02');
+  const channelDate = slug === 'audio-products-for-distributors' ? '2026-12-26' : '2026-11-02';
+  assert.equal(page.dateModified, channelDate);
   const faqSection = html.match(/<section class="seo-section seo-faq">([\s\S]*?)<\/section>/)[1];
   const visible = [...faqSection.matchAll(/<article><h3>([^<]+)<\/h3><p>([^<]+)<\/p><\/article>/g)]
     .map(([, question, answer]) => ({ question, answer }));
@@ -275,11 +276,15 @@ for (const [slug, title, anchor] of channelCases) {
   assert.ok(html.indexOf(`href="#${anchor}"`) < html.indexOf('<img src='));
   assert.ok(html.includes('href="../contact/?product=custom-audio&amp;inquiry=rfq#inquiry-form"'));
   assert.ok(html.includes('href="../audio-products-for-importers/"'));
-  assert.ok(demandSitemap.includes(`<loc>${url}</loc>\n    <lastmod>2026-11-02</lastmod>`));
+  assert.ok(demandSitemap.includes(`<loc>${url}</loc>\n    <lastmod>${channelDate}</lastmod>`));
   assert.ok(demandLlms.includes(`](${url}):`));
 }
 const distributor = channelHtml.get('audio-products-for-distributors');
 assert.ok(distributor.includes('id="reorder-checks"'));
+for (const product of ['gaming-headsets','g946','g936','g926','g938']) {
+  assert.ok(distributor.includes('product=' + product + '&amp;inquiry=rfq#inquiry-form'));
+}
+assert.ok(distributor.includes('reference=model-shortlist&amp;models=g926&amp;models=g938'));
 assert.match(distributor, /does not promise stock, fixed MOQ, repeat-order pricing or a production lead time/);
 assert.ok(distributor.includes('href="../gaming-headsets/g935-wireless/"'));
 assert.ok(distributor.includes('href="../gaming-headsets/g938-wireless/"'));
