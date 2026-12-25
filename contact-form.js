@@ -24,6 +24,8 @@ if (contactForm) {
   const productReference = document.querySelector("#contact-product-reference");
   const referenceNote = document.querySelector("#contact-reference-note");
   const inquiryReferences = {
+    "first-models": {title: "First order: 3 models in one shared color, 1,000 units each", type: "guide", url: "https://talrivo.com/audio-products-for-distributors/#assortment-checks", prompt: "List three models, one shared color and your destination."},
+    "first-colors": {title: "First order: 1 model in three colors, 1,000 units per color", type: "guide", url: "https://talrivo.com/audio-products-for-distributors/#assortment-checks", prompt: "List one model, three colors and your destination."},
     "model-shortlist": {
       title: "Wireless gaming headset sample shortlist",
       url: "https://talrivo.com/product-comparison/#quick-shortlist",
@@ -282,7 +284,10 @@ if (contactForm) {
   const selectedProduct = knownProduct || (unconfirmedProduct ? productSelections["custom-audio"] : null);
   const selectedInquiry = Object.hasOwn(inquirySelections, inquiryKey) ? inquirySelections[inquiryKey] : null;
   // Configuration is a current product choice; a guide/video remains source context.
-  const getActiveReference = () => selectedReference?.type === "configuration"
+  const isSplitOrder = ["first-models", "first-colors"].includes(referenceKey);
+  const getActiveReference = () => isSplitOrder
+    ? (productInterest.value === productSelections["gaming-headsets"] && inquiryType.value === inquirySelections.rfq ? selectedReference : null)
+    : selectedReference?.type === "configuration"
     && (productInterest.value !== productSelections.g946
       || (referenceKey === "g946-compare-packages" && inquiryType.value !== inquirySelections.rfq))
     ? null : selectedReference;
@@ -305,6 +310,12 @@ if (contactForm) {
   const refreshReference = () => {
     updateBuyerPrompt();
     const reference = getActiveReference();
+    if (isSplitOrder && reference) {
+      help.textContent = reference.prompt;
+      requirements.placeholder = referenceKey === "first-models"
+        ? "Models or features: … / … / … . Shared color: … . Destination: … . Please quote 1,000 units per model."
+        : "Model or features: … . Colors: … / … / … . Destination: … . Please quote 1,000 units per color.";
+    }
     const models = getActiveShortlist();
     const modelCodes = models.map(key => key.toUpperCase()).join(", ");
     const packageNote = models.includes("g946")

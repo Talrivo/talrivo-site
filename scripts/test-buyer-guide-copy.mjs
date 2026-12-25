@@ -16,7 +16,7 @@ const html = pages.map(([slug, title]) => {
     .map(([, json]) => JSON.parse(json));
   assert.equal(schemas.find(schema => schema['@type'] === 'Article').dateModified,
     slug === 'choose-gaming-headset-manufacturer-china' ? '2026-11-15'
-      : slug === '2-4g-vs-bluetooth-gaming-headsets-importers' ? '2026-12-20' : '2026-12-03');
+      : slug === '2-4g-vs-bluetooth-gaming-headsets-importers' ? '2026-12-20' : slug === 'evaluate-gaming-headset-sample-before-bulk-order' ? '2026-12-26' : '2026-12-03');
   const claims = content.replaceAll('Do not promise zero latency.', '');
   assert.doesNotMatch(claims, /guaranteed compatibility|guaranteed to increase clicks|zero latency/i);
   return content;
@@ -442,7 +442,7 @@ assert.equal(supplierArticle.headline, 'OEM Gaming Headset Supplier Checklist');
 assert.equal(supplierArticle.description, supplierDescriptions[0]);
 assert.equal(supplierArticle.mainEntityOfPage, supplierUrl);
 assert.equal(supplierArticle.datePublished, '2026-07-31');
-assert.equal(supplierArticle.dateModified, '2026-12-25');
+assert.equal(supplierArticle.dateModified, '2026-12-26');
 assert.ok(supplierGuide.includes('Updated December 25, 2026'));
 assert.ok(supplierGuide.indexOf('href="#supplier-evidence"') < supplierGuide.indexOf('<img src='));
 assert.equal((supplierGuide.match(/id="supplier-evidence"/g) || []).length, 1);
@@ -478,7 +478,7 @@ for (const boundary of [
 for (const type of ['quick-question', 'rfq']) {
   assert.ok(supplierGuide.includes(`href="../../contact/?product=gaming-headsets&amp;inquiry=${type}&amp;reference=oem-supplier-checklist#inquiry-form"`));
 }
-assert.ok(demandSitemap.includes(`<loc>${supplierUrl}</loc>\n    <lastmod>2026-12-25</lastmod>`));
+assert.ok(demandSitemap.includes(`<loc>${supplierUrl}</loc>\n    <lastmod>2026-12-26</lastmod>`));
 assert.ok(demandLlms.includes(`](${supplierUrl}): Eight supplier evidence checks`));
 assert.doesNotMatch(supplierGuide, /machine summaries|summaries grounded|lighter wireless|guaranteed to increase clicks|free samples?|MOQ[: ]+\d/i);
 console.log('Supplier checklist checks passed: eight evidence decisions, stable title and URL, five matching FAQs, reference-aware inquiry links and explicit evidence limits.');
@@ -557,3 +557,7 @@ for (const sheet of ['wired-gaming-headset-sample-checklist', 'wireless-gaming-h
 for (const path of ['bluetooth-headphones/#products','wireless-gaming-headsets/#models']) {
   assert.ok(connection.split('</section>')[0].includes('href="../../'+path+'"'));
 }
+
+assert.ok(sample.includes('id="batch-check"'));
+assert.ok(supplierGuide.includes('id="switch-supplier"'));
+for (const route of ['first-models', 'first-colors']) assert.ok(distributor.includes('reference=' + route + '#inquiry-form'));
