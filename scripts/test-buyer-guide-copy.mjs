@@ -437,10 +437,12 @@ assert.equal(supplierArticle.headline, 'OEM Gaming Headset Supplier Checklist');
 assert.equal(supplierArticle.description, supplierDescriptions[0]);
 assert.equal(supplierArticle.mainEntityOfPage, supplierUrl);
 assert.equal(supplierArticle.datePublished, '2026-07-31');
-assert.equal(supplierArticle.dateModified, '2026-11-15');
-assert.ok(supplierGuide.includes('Updated November 15, 2026'));
+assert.equal(supplierArticle.dateModified, '2026-12-25');
+assert.ok(supplierGuide.includes('Updated December 25, 2026'));
 assert.ok(supplierGuide.indexOf('href="#supplier-evidence"') < supplierGuide.indexOf('<img src='));
 assert.equal((supplierGuide.match(/id="supplier-evidence"/g) || []).length, 1);
+assert.ok(supplierGuide.includes('href="#quote-gap"'));
+assert.ok(supplierGuide.includes('product=g946&amp;inquiry=rfq&amp;reference=g946-compare-packages#inquiry-form'));
 const supplierEvidence = supplierGuide.match(/<section[^>]*id="supplier-evidence"[\s\S]*?<\/section>/)[0];
 assert.equal((supplierEvidence.match(/<tr role="row"><th scope="row"/g) || []).length, 8);
 assert.equal((supplierEvidence.match(/class="supplier-cell-label"/g) || []).length, 16);
@@ -471,7 +473,7 @@ for (const boundary of [
 for (const type of ['quick-question', 'rfq']) {
   assert.ok(supplierGuide.includes(`href="../../contact/?product=gaming-headsets&amp;inquiry=${type}&amp;reference=oem-supplier-checklist#inquiry-form"`));
 }
-assert.ok(demandSitemap.includes(`<loc>${supplierUrl}</loc>\n    <lastmod>2026-11-15</lastmod>`));
+assert.ok(demandSitemap.includes(`<loc>${supplierUrl}</loc>\n    <lastmod>2026-12-25</lastmod>`));
 assert.ok(demandLlms.includes(`](${supplierUrl}): Eight supplier evidence checks`));
 assert.doesNotMatch(supplierGuide, /machine summaries|summaries grounded|lighter wireless|guaranteed to increase clicks|free samples?|MOQ[: ]+\d/i);
 console.log('Supplier checklist checks passed: eight evidence decisions, stable title and URL, five matching FAQs, reference-aware inquiry links and explicit evidence limits.');
