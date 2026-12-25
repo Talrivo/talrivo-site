@@ -33,6 +33,12 @@ if (contactForm) {
     "sample-evaluation-guide": {"title": "Gaming headset sample evaluation checklist", "url": "https://talrivo.com/insights/evaluate-gaming-headset-sample-before-bulk-order/", "type": "guide", "prompt": "Tell us the sample model, target device and which check or packing-list item needs clarification."},
     "receiver-setup-guide": {"title": "USB-A and USB-C gaming headset receiver guide", "url": "https://talrivo.com/insights/choose-2-4g-wireless-gaming-headset/", "type": "guide", "prompt": "Tell us the headset and receiver model, host device, port or adapter and whether the question concerns playback or microphone input."},
     "connection-comparison-guide": {"title": "2.4GHz versus Bluetooth gaming headset comparison", "url": "https://talrivo.com/insights/2-4g-vs-bluetooth-gaming-headsets-importers/", "type": "guide", "prompt": "Tell us the target devices, required connection modes and whether game audio and voice chat need to work together."},
+    "g946-compare-packages": {
+      title: "G946 price comparison with and without the dock",
+      url: "https://talrivo.com/gaming-headsets/g946-rgb/#sample-configuration",
+      type: "configuration",
+      prompt: "We’ll quote both options separately at the same quantity. Enter one order quantity, your destination and packaging needs."
+    },
     "g946-headset-only": {
       title: "G946 Headset Only",
       url: "https://talrivo.com/gaming-headsets/g946-rgb/#sample-configuration",
@@ -277,7 +283,9 @@ if (contactForm) {
   const selectedInquiry = Object.hasOwn(inquirySelections, inquiryKey) ? inquirySelections[inquiryKey] : null;
   // Configuration is a current product choice; a guide/video remains source context.
   const getActiveReference = () => selectedReference?.type === "configuration"
-    && productInterest.value !== productSelections.g946 ? null : selectedReference;
+    && (productInterest.value !== productSelections.g946
+      || (referenceKey === "g946-compare-packages" && inquiryType.value !== inquirySelections.rfq))
+    ? null : selectedReference;
   const requirements = contactForm.querySelector('textarea[name="message"]');
   const help = document.querySelector("#model-reference-help");
   const defaultHelp = help.textContent;

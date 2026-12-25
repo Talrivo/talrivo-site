@@ -634,3 +634,24 @@ changeProduct.value = 'Gaming Headset Collection';
 changeProduct.handlers.change();
 assert.match(question.placeholder, /gaming headsets/);
 assert.equal(question.value, 'Keep my brief');
+
+// A G946 price comparison is a single RFQ, not a request for two samples.
+for (const consent of [null, 'denied', 'granted']) {
+  const run = runContact('https://talrivo.com/contact/?product=g946&inquiry=rfq&reference=g946-compare-packages', null, consent);
+  const ref = run.nodes.get('#contact-product-reference');
+  const type = run.nodes.get('#contact-inquiry-type');
+  const product = run.nodes.get('select[name="product"]');
+  assert.equal(type.value, 'Quotation request');
+  assert.match(ref.value, /G946 price comparison with and without the dock/);
+  assert.match(run.nodes.get('#contact-reference-note').textContent, /same quantity/);
+  type.value = 'Sample request';
+  type.handlers.change();
+  assert.equal(ref.value, '');
+  type.value = 'Quotation request';
+  type.handlers.change();
+  assert.match(ref.value, /G946 price comparison/);
+  product.value = 'G938 Wireless Gaming Headset';
+  product.handlers.change();
+  assert.equal(ref.value, '');
+  assert.equal(run.events.length, 0);
+}
