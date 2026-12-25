@@ -1,4 +1,4 @@
-.answer-hub {scroll-margin-top:120px}
+.answer-hub, #quick-answers {scroll-margin-top:120px}
 .answer-hub h2 {font-size:clamp(24px,3vw,34px);margin:20px 0}
 .answer-cards,.answer-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
 .answer-cards a,.answer-links a {padding:16px;color:#112b3c;font-size:17px;line-height:1.45;font-weight:600;text-decoration:none}
@@ -13,4 +13,4 @@
 .rate-tool {background:#edf6f7;padding:20px;border-radius:12px;display:grid;gap:12px;color:#102939}
 .rate-tool input {display:block;max-width:100%;width:100%;background:white;color:#102939;padding:10px;font:inherit;border:1px solid #637c85;border-radius:5px}
 .rate-tool output {font-size:20px;font-weight:700;color:#00596a}
-@media(max-width:700px){.answer-cards,.answer-links{grid-template-columns:1fr}.answer-links a{padding:12px 4px}.answer-hub{scroll-margin-top:150px}}
+@media(max-width:700px){.answer-cards,.answer-links{grid-template-columns:1fr}.answer-links a{padding:12px 4px}.answer-hub, #quick-answers{scroll-margin-top:150px}}

@@ -82,6 +82,7 @@ const micPage = '/insights/gaming-headset-microphone-performance/';
 const packingPage = '/insights/gaming-headset-packaging-accessories-checklist/';
 const documentsPage = '/insights/gaming-headset-import-documents-checklist/';
 const resourceCases = [
+  ['/', 'insights/#headset-answers', 'headset_answers'],
   ['/rfq-guide/', '../assets/downloads/gaming-headset-rfq-template.txt?note=private-message#private-hash', 'rfq_template_file'],
   ['/rfq-guide/', '#rfq-download', 'rfq_template_section'],
   ['/rfq-guide/', '../insights/private-label-gaming-headset-rfq-checklist/#quote-comparison', 'quote_scope_guide'],

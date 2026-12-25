@@ -137,3 +137,20 @@
     width: 150px;
   }
 }
+
+.home-page .product-route-bar .answer-shortcut {
+  background: #d9f5f5;
+  color: #075761;
+  gap: .45em;
+  padding-inline: .25rem;
+  text-transform: none;
+  font-size: clamp(.75rem, 1.1vw, .95rem);
+}
+.home-page .answer-shortcut span {font-size: 1.25em}
+.home-page .product-route-bar .answer-shortcut:is(:hover, :focus-visible) {
+  background: #075761;
+  color: white;
+}
+@media (max-width: 360px) {
+  .home-page .answer-shortcut span {display:none}
+}

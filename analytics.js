@@ -250,6 +250,15 @@
       return;
     }
 
+    if (window.location.pathname === "/" && href === "insights/#headset-answers") {
+      window.gtag("event", "buyer_resource_click", {
+        resource_type: "headset_answers",
+        destination_path: "/insights/",
+        page_path: "/"
+      });
+      return;
+    }
+
     const guidePages = [
       "/insights/evaluate-gaming-headset-sample-before-bulk-order/",
       "/insights/choose-2-4g-wireless-gaming-headset/",
