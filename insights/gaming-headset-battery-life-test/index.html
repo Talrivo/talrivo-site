@@ -33,8 +33,8 @@
   <main class="seo-page usb-guide field-guide">
     <header class="usb-intro">
       <a class="text-action" href="../#headset-answers">← Gaming headset questions</a>
-      <h1>Why does my gaming headset battery run out sooner than advertised?</h1>
-      <p>Start by matching the conditions behind the advertised hours. Playing over a USB receiver with RGB lighting and voice chat on is a different test from listening over Bluetooth with the lights off.</p>
+      <h1>Why does my headset run out of power early?</h1>
+      <p>Check how the advertised hours were measured. A Bluetooth music test with lights off is different from a gaming session with a USB receiver, RGB and voice chat.</p><div class="bars"><span>RGB off</span><b>40 h</b><span>RGB on</span><b>32 h</b></div><small>Example only · Same volume, connection and playlist</small><a class="jump-guide" href="#runtime">Compare your battery tests ↓</a>
     </header>
     <section>
       <h2>Could the headset be charging between sessions?</h2>
@@ -42,15 +42,15 @@
     </section>
     <section>
       <h2>Run two tests with one difference</h2>
-      <p><strong>First run.</strong> Use a fixed playlist on repeat at a comfortable volume. Record the volume setting, device, connection, microphone state and firmware. Turn RGB off. Keep the headset off your ears during extended playback.</p>
-      <p><strong>Second run.</strong> Recharge fully. Repeat with RGB on and keep everything else unchanged. Use the same stopping point for both runs, such as automatic shutdown. Note the low-battery warning separately.</p>
-      <p><strong>If playback stops early.</strong> Check whether the source paused, the computer slept or the wireless link dropped. If the headset still plays after reconnecting, record an interruption and repeat the run before calling the battery faulty.</p>
-      <p><strong>Only have an evening?</strong> Start at full charge and play normally for one session. Note the elapsed time and the battery reading at the end. That tells you whether the headset lasted through your session. A 10% drop in one hour does not establish a ten-hour runtime.</p>
+      <div class="guide-row"><strong>First run.</strong><p>Use a fixed playlist on repeat at a comfortable volume. Record the volume setting, device, connection, microphone state and firmware. Turn RGB off. Keep the headset off your ears during extended playback.</p></div>
+      <div class="guide-row"><strong>Second run.</strong><p>Recharge fully. Repeat with RGB on and keep everything else unchanged. Use the same stopping point for both runs, such as automatic shutdown. Note the low-battery warning separately.</p></div>
+      <div class="guide-row"><strong>If playback stops early.</strong><p>Check whether the source paused, the computer slept or the wireless link dropped. If the headset still plays after reconnecting, record an interruption and repeat the run before calling the battery faulty.</p></div>
+      <div class="guide-row"><strong>Only have an evening?</strong><p>Start at full charge and play normally for one session. Note the elapsed time and the battery reading at the end. That tells you whether the headset lasted through your session. A 10% drop in one hour does not establish a ten-hour runtime.</p></div>
     </section>
-    <section>
+    <section id="runtime">
       <h2>How much runtime did the lights cost?</h2>
       <div class="rate-tool" data-mode="battery">
-        <strong>Try your numbers</strong>
+        <strong>Enter your numbers · Example shown</strong>
         <label>Hours with lights off<input type="number" inputmode="decimal" min="0" step="any" value="40"></label>
         <label>Hours with lights on<input type="number" inputmode="decimal" min="0" step="any" value="32"></label>
         <output aria-live="polite"></output>
@@ -58,11 +58,10 @@
       <script src="../buyer-rates.js" defer></script>
       <p>For example, 40 hours with lights off and 32 hours with lights on means a loss of 8 hours, or 20% of the lights-off result. These are example numbers. Use your own measurements above or compare a different pair of settings one at a time.</p>
     </section>
-    <section>
-      <h2>What can you print on the box?</h2>
+    <details class="guide-more"><summary>What can you print on the box?</summary>
       <p>Report the conditions beside the hours. A useful line reads “Up to ___ hours over 2.4 GHz at ___ volume, RGB off, microphone muted.” Use measured values for the exact version you plan to sell. Repeat across samples and investigate outliers before choosing a claim.</p>
       <p>For a <a href="../../gaming-headsets/g946-rgb/#buyer-check">headset with a charging dock</a>, test charging separately from runtime. See how <a href="https://www.rtings.com/headphones/tests/active-features/battery-life">RTINGS tests headphone batteries</a> before comparing its results with your own.</p>
-    </section>
+    </details>
     <p>Related guide · <a class="text-action" href="../gaming-headset-driver-size/">40 vs 50 vs 53 mm: which sounds better?</a></p>
     <section class="seo-cta">
       <h2>Which battery test do you need?</h2><p>Tell us the model, connection, lighting and microphone settings you want to compare.</p>
