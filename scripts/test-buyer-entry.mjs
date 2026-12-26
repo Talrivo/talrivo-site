@@ -47,9 +47,9 @@ for (const [file, product, inquiry, reference] of [
     && (!reference || url.searchParams.get('reference') === reference)), `${file}: preserve buyer intent in the contact route`);
 }
 const g938 = readFileSync('gaming-headsets/g938-wireless/index.html', 'utf8');
-assert.ok(g938.includes('<title>Tri-Mode Wireless Gaming Headset, 53mm | G938</title>'),
-  'Lead the authorized October 29 G938 copy revision with the product and driver size');
-const g938Description = 'Tri-mode wireless gaming headset with 53mm drivers and a detachable mic. Try an OEM sample with 2.4GHz, Bluetooth and wired modes.';
+assert.ok(g938.includes('<title>Tri-Mode Wireless Gaming Headset for PC and Phone | G938</title>'),
+  'Identify the tri-mode headset and its PC and phone use cases');
+const g938Description = 'See how this gaming headset connects via 2.4GHz, Bluetooth or a 3.5 mm cable. Watch the USB-C phone demo and request an OEM sample with 53mm drivers.';
 for (const attribute of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
   assert.ok(g938.includes(`<meta ${attribute} content="${g938Description}">`));
 }
@@ -61,10 +61,10 @@ for (const evidence of ['53mm drivers', 'id="receiver-accessories"', 'id="hands-
 }
 const copyPages = [
   ['gaming-headsets/g936-lightweight/index.html', 'WebPage',
-    'Wireless Gaming Headset with Fabric Ear Cushions | G936',
+    'Wireless Gaming Headset with Fabric Ear Cups | G936',
     'Wireless gaming headset with fabric ear cushions'],
   ['gaming-headsets/g938-wireless/index.html', 'WebPage',
-    'Tri-Mode Wireless Gaming Headset, 53mm | G938',
+    'Tri-Mode Wireless Gaming Headset for PC and Phone | G938',
     'Tri-mode wireless gaming headset with 53mm drivers'],
   ['gaming-headsets/g941-tri-mode-anc/index.html', 'WebPage',
     'Tri-Mode Wireless Gaming Headset with 50mm Drivers | G941',
@@ -189,7 +189,7 @@ assert.ok(category.indexOf('id="headset-models"') < category.indexOf('Worked sel
   'Show model choices before the illustrative selection process');
 const g926 = readFileSync('gaming-headsets/g926-wireless/index.html', 'utf8');
 const g926Title = '2.4GHz RGB Wireless Gaming Headset with Detachable Mic | G926';
-const g926Description = 'RGB wireless gaming headset with 50mm drivers, a detachable microphone and a 1000mAh battery. Request an OEM sample or bulk pricing for your brand.';
+const g926Description = 'Use the 2.4GHz USB receiver for PC chat and remove the boom mic for listening. Check the 50mm drivers and 1000mAh battery specs before requesting an OEM sample.';
 for (const markup of [
   `<title>${g926Title}</title>`,
   `<meta property="og:title" content="${g926Title}">`,
