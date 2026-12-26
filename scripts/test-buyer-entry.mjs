@@ -102,8 +102,8 @@ for (const [file, schemaType, title, heading] of copyPages) {
   assert.ok(main, `${file}: preserve ${schemaType} markup`);
   assert.equal(main.description, descriptions[0], `${file}: structured description matches search`);
   const expectedRevision = {
-    'gaming-headsets/g936-lightweight/index.html': '2026-12-20',
-    'gaming-headsets/g938-wireless/index.html': '2026-12-03',
+    'gaming-headsets/g936-lightweight/index.html': '2026-12-26',
+    'gaming-headsets/g938-wireless/index.html': '2026-12-26',
     'gaming-headsets/g941-tri-mode-anc/index.html': '2026-11-10',
     'wired-gaming-headsets/index.html': '2026-12-20',
     'oem-odm/index.html': '2026-12-26',
@@ -425,3 +425,13 @@ console.log('Buyer route checks passed: sample category anchors, exact TWS sampl
 assert.ok(wireless.includes('reference=g946-compare-packages#inquiry-form'));
 assert.ok(wireless.includes('../audio-products-for-distributors/#assortment-checks'));
 assert.ok(category.includes('../insights/gaming-headset-import-documents-checklist/#certificate-match'));
+
+for (const file of ['index.html', 'private-label-audio-products/index.html']) {
+  const source = readFileSync(file, 'utf8');
+  const policy = 'The standard MOQ is 2,000 units for G946 and 3,000 units per model for all other products. Custom packaging starts at 3,000 units per model, including G946. Ask about a 1,000-unit trial with your logo.';
+  const faq = [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(([, raw]) => { const data = JSON.parse(raw); return data['@graph'] ?? [data]; })
+    .find(item => item['@type'] === 'FAQPage');
+  assert.ok(faq.mainEntity.some(q => q.acceptedAnswer.text.startsWith(policy)), file);
+  assert.ok(source.split('<body').pop().includes(policy), file);
+}

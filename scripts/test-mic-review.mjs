@@ -56,7 +56,7 @@ const noiseSchemas = [...noiseGuide.matchAll(/<script type="application\/ld\+jso
 const noiseArticle = noiseSchemas.find(schema => schema['@type'] === 'Article');
 assert.equal(noiseArticle.headline, noiseTitle);
 assert.equal(noiseArticle.description, noiseDescriptions[0]);
-assert.equal(noiseArticle.dateModified, '2026-11-01');
+assert.equal(noiseArticle.dateModified, '2026-12-26');
 assert.equal(noiseArticle.mainEntityOfPage, noiseUrl);
 assert.ok(noiseGuide.includes(`<link rel="canonical" href="${noiseUrl}">`));
 assert.match(noiseGuide, /href="#anc-enc">Compare ANC and ENC/);
@@ -74,7 +74,7 @@ for (const boundary of ['ANC: noise reaching your ears', 'ENC: noise in the outg
   assert.ok(noiseGuide.includes(boundary), `Keep the noise-comparison boundary: ${boundary}`);
 }
 assert.doesNotMatch(noiseGuide, /35dB|zero latency|guaranteed compatibility|guaranteed to increase clicks/i);
-assert.ok(readFileSync('sitemap.xml', 'utf8').includes(`<loc>${noiseUrl}</loc>\n    <lastmod>2026-11-01</lastmod>`));
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes(`<loc>${noiseUrl}</loc>\n    <lastmod>2026-12-26</lastmod>`));
 assert.ok(readFileSync('llms.txt', 'utf8').includes(`](${noiseUrl}):`));
 assert.ok(html.includes(`href="../${noiseSlug}/#anc-enc"`));
 assert.ok(readFileSync('gaming-headsets/g941-tri-mode-anc/index.html', 'utf8')
@@ -93,6 +93,6 @@ assert.match(direction, /href="#quick-mic-test"/);
 assert.match(direction, /href="\.\.\/wireless-gaming-headset-microphone-noise-test-checklist\/#anc-enc"/);
 assert.match(direction, /not measured results or confirmation that a TALRIVO model includes ANC/);
 assert.match(direction, /software must stay running/);
-assert.equal(schemas.find(s => s['@type'] === 'Article').dateModified, '2026-11-21');
-assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/insights/gaming-headset-microphone-performance/</loc>\n    <lastmod>2026-11-21</lastmod>'));
+assert.equal(schemas.find(s => s['@type'] === 'Article').dateModified, '2026-12-26');
+assert.ok(readFileSync('sitemap.xml', 'utf8').includes('<loc>https://talrivo.com/insights/gaming-headset-microphone-performance/</loc>\n    <lastmod>2026-12-26</lastmod>'));
 console.log('Social landing checks passed: two distinct noise paths, no assumed model features, preserved mic script and synchronized revision date.');
