@@ -260,6 +260,8 @@
     }
 
     const guidePages = [
+      "/insights/gaming-headset-ear-cushion-material-sample-checklist/",
+      "/insights/wireless-gaming-headset-microphone-noise-test-checklist/",
       "/insights/evaluate-gaming-headset-sample-before-bulk-order/",
       "/insights/choose-2-4g-wireless-gaming-headset/",
       "/insights/2-4g-vs-bluetooth-gaming-headsets-importers/",

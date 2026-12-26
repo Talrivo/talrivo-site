@@ -110,3 +110,11 @@ for (const [page, slug] of [
   ['wireless-gaming-headsets','g946-configuration-packing-review']
 ]) assert.ok(readFileSync(page + '/index.html','utf8').includes('../insights/#' + slug + '"'));
 assert.ok(section.includes('reference=rfq-template#inquiry-form'));
+
+// Every existing plain-text link with a matching buyer PDF should offer both formats.
+for (const route of ['rfq-guide', 'sample-request', 'gaming-headsets/g946-rgb', 'gaming-headsets/g936-lightweight', 'gaming-headsets/g938-wireless', 'insights/gaming-headset-packaging-accessories-checklist', 'insights/gaming-headset-microphone-performance', 'insights/private-label-gaming-headset-rfq-checklist', 'insights/evaluate-gaming-headset-sample-before-bulk-order', 'insights/choose-2-4g-wireless-gaming-headset', 'insights/2-4g-vs-bluetooth-gaming-headsets-importers', 'insights/gaming-headset-ear-cushion-material-sample-checklist', 'insights/wireless-gaming-headset-microphone-noise-test-checklist']) {
+  const html = readFileSync(route + '/index.html', 'utf8');
+  const matches = forms.filter(([,pdf]) => html.includes(pdf.replace(/\.pdf$/, '.txt')));
+  assert.ok(matches.length, route);
+  for (const [,pdf] of matches) assert.ok(html.includes(pdf + '" download'), route + ' missing ' + pdf);
+}
