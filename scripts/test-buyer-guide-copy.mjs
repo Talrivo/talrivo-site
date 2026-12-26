@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const base = 'insights/';
 const pages = [
-  ['gaming-headset-usb-audio-or-lighting', 'Gaming Headset USB: Audio or Lighting Only? | TALRIVO'],
+  ['gaming-headset-usb-audio-or-lighting', 'USB Gaming Headset Lights Up but No Sound? Check the Plug'],
   ['2-4g-vs-bluetooth-gaming-headsets-importers', '2.4GHz vs Bluetooth Gaming Headsets: Which Should You Choose?'],
   ['evaluate-gaming-headset-sample-before-bulk-order', 'Gaming Headset Sample Checklist: Free Download | TALRIVO'],
   ['choose-gaming-headset-manufacturer-china', 'How to Choose a Gaming Headset Manufacturer in China | TALRIVO'],
@@ -16,7 +16,7 @@ const html = pages.map(([slug, title]) => {
     .map(([, json]) => JSON.parse(json));
   assert.equal(schemas.find(schema => schema['@type'] === 'Article').dateModified,
     slug === 'choose-gaming-headset-manufacturer-china' ? '2026-11-15'
-      : slug === '2-4g-vs-bluetooth-gaming-headsets-importers' ? '2026-12-20' : slug === 'evaluate-gaming-headset-sample-before-bulk-order' ? '2026-12-26' : '2026-12-03');
+      : slug === '2-4g-vs-bluetooth-gaming-headsets-importers' ? '2026-12-20' : '2026-12-26');
   const claims = content.replaceAll('Do not promise zero latency.', '');
   assert.doesNotMatch(claims, /guaranteed compatibility|guaranteed to increase clicks|zero latency/i);
   return content;
