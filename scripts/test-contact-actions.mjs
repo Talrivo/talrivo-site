@@ -129,12 +129,21 @@ const resourceCases = [
   [packingPage, '/sample-request/', 'sample_guide'],
   [micPage, '/contact/?product=gaming-headsets&reference=mic-comparison-guide&message=private-text#inquiry-form', 'inquiry_form']
 ];
+const pdfEvents = new Map([
+  ['g946_packing_sheet_pdf', 'pdf_g946_packing_click'],
+  ['rfq_template_file_pdf', 'pdf_rfq_template_click'],
+  ['quote_scope_file_pdf', 'pdf_quote_scope_click'],
+  ['mic_recording_sheet_pdf', 'pdf_mic_recording_click'],
+  ['packing_review_sheet_pdf', 'pdf_packing_review_click'],
+  ['sample_review_sheet_pdf', 'pdf_sample_review_click']
+]);
+assert.equal(new Set(pdfEvents.values()).size, 6);
 for (const [path, href, type] of resourceCases) {
   const run = scenario('granted', false, `https://talrivo.com${path}?utm_content=private-text`);
   run.click(href, '', false, true);
   assert.equal(run.events().length, 1, `${path}: ${href}`);
   const event = run.events()[0];
-  assert.equal(event[1], 'buyer_resource_click');
+  assert.equal(event[1], pdfEvents.get(type) ?? 'buyer_resource_click');
   assert.equal(event[2].resource_type, type);
   assert.equal(event[2].page_path, path);
   assert.equal(event[2].destination_path, new URL(href, `https://talrivo.com${path}`).pathname);

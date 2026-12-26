@@ -65,7 +65,7 @@ console.log('RFQ resources passed: two ungated versioned downloads, canonical in
 for (const page of ['rfq-guide/index.html', 'insights/private-label-gaming-headset-rfq-checklist/index.html']) {
   const html = readFileSync(page, 'utf8');
   assert.match(html, /<main class="seo-page rfq-buyer-page">/);
-  assert.match(html, /analytics\.js\?v=20261113source/);
+  assert.match(html, /analytics\.js\?v=20261226pdf/);
 }
 assert.match(readFileSync('styles.css', 'utf8'), /\.rfq-buyer-page \.seo-hero > img\s*\{\s*order: 0;/);
 

@@ -373,7 +373,16 @@
     }
     if (!resource) return;
     // Record fixed resource names and paths, never link text, queries or buyer messages.
-    window.gtag("event", "buyer_resource_click", {
+    // One event per click. Fixed names keep worksheets distinct in GA4 without custom dimensions.
+    const worksheetEvents = {
+      g946_packing_sheet_pdf: "pdf_g946_packing_click",
+      rfq_template_file_pdf: "pdf_rfq_template_click",
+      quote_scope_file_pdf: "pdf_quote_scope_click",
+      mic_recording_sheet_pdf: "pdf_mic_recording_click",
+      packing_review_sheet_pdf: "pdf_packing_review_click",
+      sample_review_sheet_pdf: "pdf_sample_review_click"
+    };
+    window.gtag("event", worksheetEvents[resource] || "buyer_resource_click", {
       resource_type: resource,
       destination_path: destination.pathname,
       page_path: window.location.pathname

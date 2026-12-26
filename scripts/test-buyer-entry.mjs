@@ -254,7 +254,7 @@ for (const option of ['g946-headset-only','g946-wireless-charging-dock']) {
 }
 assert.equal(wirelessSchema.dateModified, '2026-12-26');
 for (const fact of ['charging-dock option', '50mm driver', 'detachable microphone',
-  'the same G946 headset in both configurations', 'Confirm remaining accessories, dock power input and any hub functions', 'not an approved packing list',
+  'the same G946 headset in both configurations', 'The optional RGB charging dock includes a USB 2.0 hub. Confirm the dock power input and included accessories', 'not an approved packing list',
   'href="../gaming-headsets/g946-rgb/#sample-configuration"',
   'href="../contact/?product=g946&amp;inquiry=quick-question#inquiry-form"']) {
   assert.ok((wirelessCards[0][2] + dockOptions).includes(fact), `Keep the G946 discovery boundary: ${fact}`);
