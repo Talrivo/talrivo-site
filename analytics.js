@@ -327,14 +327,20 @@
     if (destination.origin !== window.location.origin) return;
     const resources = {
       "/assets/downloads/g946-configuration-packing-review.txt": "g946_packing_sheet",
+      "/assets/downloads/g946-configuration-packing-review.pdf": "g946_packing_sheet_pdf",
       "/assets/downloads/gaming-headset-rfq-template.txt": "rfq_template_file",
+      "/assets/downloads/gaming-headset-rfq-template.pdf": "rfq_template_file_pdf",
       "/assets/downloads/gaming-headset-quote-scope-review.txt": "quote_scope_file",
+      "/assets/downloads/gaming-headset-quote-scope-review.pdf": "quote_scope_file_pdf",
       "/rfq-guide/": "rfq_template_guide",
       "/insights/private-label-gaming-headset-rfq-checklist/": "quote_scope_guide",
       "/gaming-headset-models/": "model_directory",
       "/assets/downloads/gaming-headset-mic-recording-sheet.txt": "mic_recording_sheet",
+      "/assets/downloads/gaming-headset-mic-recording-sheet.pdf": "mic_recording_sheet_pdf",
       "/assets/downloads/gaming-headset-packing-review-sheet.txt": "packing_review_sheet",
+      "/assets/downloads/gaming-headset-packing-review-sheet.pdf": "packing_review_sheet_pdf",
       "/assets/downloads/wireless-gaming-headset-sample-review.txt": "sample_review_sheet",
+      "/assets/downloads/wireless-gaming-headset-sample-review.pdf": "sample_review_sheet_pdf",
       "/assets/certificates/sit240719190301-red.pdf": "red_document",
       "/assets/certificates/sit240719190302r-rohs.pdf": "rohs_document",
       "/product-comparison/": "model_comparison",
@@ -354,6 +360,14 @@
         : destination.hash === "#connection-comparison" ? "connection_comparison" : null;
     } else if (/^\/gaming-headsets\/[^/]+\/$/.test(destination.pathname) || audioModelPages.includes(destination.pathname)) {
       resource = "model_details";
+    }
+    if (destination.pathname === "/insights/") {
+      const worksheets = {
+        "#gaming-headset-quote-scope-review": "quote_scope_section",
+        "#gaming-headset-rfq-template": "rfq_template_section",
+        "#g946-configuration-packing-review": "g946_packing_section"
+      };
+      if (Object.hasOwn(worksheets, destination.hash)) resource = worksheets[destination.hash];
     }
     if (!resource) return;
     // Record fixed resource names and paths, never link text, queries or buyer messages.

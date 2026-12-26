@@ -84,3 +84,29 @@ for (const page of [section, packingGuide]) {
   assert.match(page, /href="(?:\.\.\/)+gaming-headsets\/g946-rgb\/#sample-configuration"/);
 }
 assert.match(packingGuide, /Other accessories remain unconfirmed/);
+
+const forms = [...section.matchAll(/href="\.\.\/(assets\/downloads\/[^"]+\.pdf)" download/g)];
+assert.equal(new Set(forms.map(match => match[1])).size, 6);
+for (const [, file] of forms) {
+  assert.match(readFileSync(file, 'latin1'), /\/AcroForm/);
+  assert.ok(section.includes('mailto:sales@talrivo.com?subject=' + file.split('/').pop().slice(0,-4)));
+}
+const quantities = ['index.html','contact/index.html'].map(file =>
+  readFileSync(file,'utf8').match(/<select name="quantity">([\s\S]*?)<\/select>/)[1].replace(/\s+/g, ' '));
+assert.equal(quantities[0], quantities[1]);
+assert.match(quantities[0], /Under 1,000.*1,000–1,999.*2,000–2,999.*3,000–4,999/);
+
+const instructions = [...section.matchAll(/<details class="sheet-steps">([\s\S]*?)<\/details>/g)];
+assert.equal(instructions.length, 6);
+for (const [, instruction] of instructions) assert.equal(instruction.match(/<li>/g).length, 3);
+
+for (const [, file] of forms) {
+  const slug = file.split('/').pop().slice(0,-4);
+  assert.ok(section.includes('id="' + slug + '"'));
+}
+for (const [page, slug] of [
+  ['gaming-headsets','gaming-headset-quote-scope-review'],
+  ['wireless-gaming-headsets','gaming-headset-rfq-template'],
+  ['wireless-gaming-headsets','g946-configuration-packing-review']
+]) assert.ok(readFileSync(page + '/index.html','utf8').includes('../insights/#' + slug + '"'));
+assert.ok(section.includes('reference=rfq-template#inquiry-form'));

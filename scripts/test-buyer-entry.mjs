@@ -166,8 +166,8 @@ assert.match(wired, /a USB-audio headset/);
 assert.match(wired, /separately purchased adapters/);
 console.log('Product search-copy checks passed: five aligned entries, preserved facts, canonical URLs and contextual sample links.');
 for (const [file, title] of [
-  ['gaming-headsets/index.html', 'Gaming Headset Manufacturer | OEM &amp; Private Label | TALRIVO'],
-  ['wireless-gaming-headsets/index.html', 'Wireless Gaming Headsets for OEM & Private Label | TALRIVO'],
+  ['gaming-headsets/index.html', 'Gaming Headset Supplier &amp; OEM Manufacturer | TALRIVO'],
+  ['wireless-gaming-headsets/index.html', 'Wireless Gaming Headsets | Request an OEM Quote | TALRIVO'],
 ]) {
   const html = readFileSync(file, 'utf8');
   assert.ok(html.includes(`<title>${title}</title>`), `${file}: preserve the procurement title`);

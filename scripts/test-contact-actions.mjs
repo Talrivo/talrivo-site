@@ -82,6 +82,15 @@ const micPage = '/insights/gaming-headset-microphone-performance/';
 const packingPage = '/insights/gaming-headset-packaging-accessories-checklist/';
 const documentsPage = '/insights/gaming-headset-import-documents-checklist/';
 const resourceCases = [
+  ['/insights/', '../assets/downloads/g946-configuration-packing-review.pdf?note=private-message#private-hash', 'g946_packing_sheet_pdf'],
+  ['/insights/', '../assets/downloads/gaming-headset-rfq-template.pdf?note=private-message#private-hash', 'rfq_template_file_pdf'],
+  ['/insights/', '../assets/downloads/gaming-headset-quote-scope-review.pdf?note=private-message#private-hash', 'quote_scope_file_pdf'],
+  ['/insights/', '../assets/downloads/gaming-headset-mic-recording-sheet.pdf?note=private-message#private-hash', 'mic_recording_sheet_pdf'],
+  ['/insights/', '../assets/downloads/gaming-headset-packing-review-sheet.pdf?note=private-message#private-hash', 'packing_review_sheet_pdf'],
+  ['/insights/', '../assets/downloads/wireless-gaming-headset-sample-review.pdf?note=private-message#private-hash', 'sample_review_sheet_pdf'],
+  ['/gaming-headsets/', '../insights/#gaming-headset-quote-scope-review', 'quote_scope_section'],
+  ['/wireless-gaming-headsets/', '../insights/#gaming-headset-rfq-template', 'rfq_template_section'],
+  ['/wireless-gaming-headsets/', '../insights/#g946-configuration-packing-review', 'g946_packing_section'],
   ['/', 'insights/#headset-answers', 'headset_answers'],
   ['/rfq-guide/', '../assets/downloads/gaming-headset-rfq-template.txt?note=private-message#private-hash', 'rfq_template_file'],
   ['/rfq-guide/', '#rfq-download', 'rfq_template_section'],
