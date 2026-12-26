@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const base = 'insights/';
 const pages = [
   ['gaming-headset-usb-audio-or-lighting', 'Gaming Headset USB: Audio or Lighting Only? | TALRIVO'],
-  ['2-4g-vs-bluetooth-gaming-headsets-importers', '2.4GHz vs Bluetooth Gaming Headsets: USB Receiver or Direct Pairing?'],
+  ['2-4g-vs-bluetooth-gaming-headsets-importers', '2.4GHz vs Bluetooth Gaming Headsets: Which Should You Choose?'],
   ['evaluate-gaming-headset-sample-before-bulk-order', 'Gaming Headset Sample Checklist: Free Download | TALRIVO'],
   ['choose-gaming-headset-manufacturer-china', 'How to Choose a Gaming Headset Manufacturer in China | TALRIVO'],
 ];
@@ -51,6 +51,11 @@ assert.match(connection, /not a TALRIVO test result/);
 assert.match(connection, /Do not promise zero latency\./);
 const connectionSchemas = [...connection.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json));
+const connectionTitle = connection.match(/<title>([^<]+)<\/title>/)[1];
+assert.equal(connectionSchemas.find(schema => schema['@type'] === 'Article').headline, connectionTitle);
+for (const type of ['property="og:title"', 'name="twitter:title"']) {
+  assert.ok(connection.includes(`<meta ${type} content="${connectionTitle}">`));
+}
 const connectionDescription = connection.match(/<meta name="description" content="([^"]+)"/)[1];
 assert.equal(connectionSchemas.find(schema => schema['@type'] === 'Article').description, connectionDescription);
 for (const type of ['property="og:description"', 'name="twitter:description"']) {
