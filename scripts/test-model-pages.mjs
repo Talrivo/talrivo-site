@@ -98,7 +98,14 @@ for (const [name, title, anchor, facts] of reviewedTws) {
   assert.equal(new Set(descriptions).size, 1);
   assert.equal(descriptions[0], esc(model.description));
   assert.doesNotMatch(`${title} ${model.description}`, /\d+\s*(?:hours?|[hH]\b)|free samples?|guaranteed/i);
-  assert.equal(model.dateModified, name === 'TWS029' ? '2026-11-02' : '2026-12-02');
+  assert.equal(model.dateModified, name === 'TWS029' ? '2026-11-02' : name === 'TWS057' ? '2026-12-27' : '2026-12-02');
+  if (name === 'TWS057') {
+    assert.equal(model.caseScenes.length, 4);
+    for (const { path, alt } of model.caseScenes) {
+      for (const width of [600, 1200]) assert.ok(existsSync(path + '-' + width + '.webp'));
+      assert.ok(html.includes('alt="' + esc(alt) + '"'));
+    }
+  }
   const webPage = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map(([, json]) => JSON.parse(json)).find(schema => schema['@type'] === 'WebPage');
   assert.equal(webPage.description, model.description);
@@ -122,7 +129,15 @@ for (const [name, title, anchor, facts] of reviewedTws) {
   }
 }
 assert.match(twsHtmlByModel.get('TWS042S'), /placeholder brand artwork/);
-assert.match(twsHtmlByModel.get('TWS057'), /does not establish a user-replaceable battery/);
+const caseHtml = twsHtmlByModel.get('TWS057');
+assert.match(caseHtml, /You can replace the 300mAh battery in the TWS057 charging case yourself/);
+assert.match(caseHtml, /This feature applies to the case only/);
+assert.doesNotMatch(caseHtml, /does not establish a user-replaceable battery|do not establish user-replacement support/);
+assert.ok(caseHtml.includes('id="case-battery"') && caseHtml.indexOf('id="case-battery"') < caseHtml.indexOf('id="case-scenes"'));
+for (const width of [768, 1536]) {
+  const file = 'assets/catalog/tws-tws057/tws057-replaceable-case-battery-' + width + '.webp';
+  assert.ok(existsSync(file) && caseHtml.includes(file));
+}
 assert.match(twsHtmlByModel.get('TWS057'), /Do not open or service a case based on this illustration/);
 assert.match(twsHtmlByModel.get('TWS029'), /this reviewed record does not identify TWS029 as an ANC model/);
 assert.match(twsHtmlByModel.get('TWS029'), /do not establish wearing retention/);

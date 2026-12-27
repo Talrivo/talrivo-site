@@ -298,6 +298,11 @@ if (contactForm) {
   const updateBuyerPrompt = () => {
     const product = productInterest.value;
     const quote = [inquirySelections.rfq, inquirySelections.oem].includes(inquiryType.value);
+    if (quote && product === "Wireless Gaming Headset Series") {
+      help.textContent = "No model number needed. Include your quantity, destination and target devices. Tell us if you need a logo or custom packaging.";
+      requirements.placeholder = "Example: 3,000 sets for Germany, PC and PS5, with our logo. Please list unit price, receiver, packaging cost and lead time.";
+      return;
+    }
     const example = /Earbuds/.test(product) ? "We need earbuds with our logo on the case and a custom box."
       : /Gaming Headset/.test(product) ? "We need gaming headsets for PC voice chat with our logo on the box."
       : /Bluetooth Over-Ear|Bluetooth Headphones/.test(product) ? "We need over-ear headphones for travel with our own packaging."

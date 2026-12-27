@@ -1201,19 +1201,26 @@
       "inquiryKey": "tws-tws057",
       "inquiryLabel": "TWS057 ANC True Wireless Earbuds",
       "indexable": true,
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-27",
       "title": "Wireless ANC Earbuds with 13mm Drivers | TWS057",
-      "heading": "Wireless ANC earbuds with 13mm drivers",
-      "eyebrow": "13mm driver / 35mAh earbuds / case design references",
-      "description": "TWS057 lists a 13mm driver, 35mAh earbuds and a 300mAh case. Explore the case drawings, then confirm earbud views, ANC and charging on your sample.",
-      "overview": "Looking at the charging case as well as the earbuds? TWS057 lists an ANC earbud configuration with a 13mm driver, 35mAh earbud battery and 300mAh case. The supplied drawings focus on the case exterior, display and internal compartment, not on earbud fit. Request matching earbud views and a complete sample before approving the design or feature claims. The internal drawing does not establish a user-replaceable battery.",
-      "galleryIntro": "These supplied case drawings include internal views and an exterior display reference. They are not disassembly instructions, confirmation of a user-replaceable battery or evidence of ANC performance. Pictured parts are not automatically included.",
-      "specificationHeading": "TWS057 listed ANC and charging configuration",
-      "specificationIntro": "Use the 13mm driver, 35mAh earbud and 300mAh case figures to identify the requested version. The case drawings do not verify the electrical specification or runtime.",
+      "caseBatteryImage": "assets/catalog/tws-tws057/tws057-replaceable-case-battery",
+      "caseScenes": [
+        {"path":"assets/catalog/tws-tws057/tws057-commute","alt":"Black TWS057 case held by a train window with its front display visible"},
+        {"path":"assets/catalog/tws-tws057/tws057-home","alt":"Light TWS057 charging case beside a phone and a reading lamp"},
+        {"path":"assets/catalog/tws-tws057/tws057-travel","alt":"Black TWS057 case with a wrist strap on a travel pouch"},
+        {"path":"assets/catalog/tws-tws057/tws057-desk","alt":"Black TWS057 case beside a laptop in a home office"}
+      ],
+      "heading": "Wireless ANC earbuds with a replaceable case battery",
+      "eyebrow": "TWS057 / User-replaceable charging case battery",
+      "description": "TWS057 wireless ANC earbuds feature 13mm drivers and a user-replaceable 300mAh charging case battery. See the battery compartment and request an OEM sample.",
+      "overview": "When the charging case battery wears out, you can replace it yourself and keep the case and earbuds. TWS057 pairs a 300mAh case battery with 13mm drivers and a 35mAh battery in each earbud.",
+      "galleryIntro": "Compare the battery compartment, cover and front display. Pictured parts are not automatically included.",
+      "specificationHeading": "TWS057 battery and audio specifications",
+      "specificationIntro": "The 300mAh battery in the charging case is user-replaceable. Each earbud has its own 35mAh battery.",
       "assetDescriptions": [
         {
           "alt": "Light-finish TWS057 case drawing with an internal compartment, separate cover and strap",
-          "caption": "Internal case illustration, not a battery-replacement guide. Confirm construction and service requirements with the selected sample."
+          "caption": "Light finish with the battery compartment and cover shown separately."
         },
         {
           "alt": "Dark-finish TWS057 case drawing with internal compartment and strap",
@@ -1228,8 +1235,8 @@
         {
           "id": "tws057-case-review",
           "label": "Case and sample checks",
-          "heading": "Separate the TWS057 case drawing from the earbud review",
-          "intro": "The case is the most detailed supplied visual reference for TWS057. It helps define design questions, but it is not enough to approve the complete ANC earbud product.",
+          "heading": "What should you check before ordering TWS057?",
+          "intro": "Ask for the compatible replacement battery part number, pricing and availability in your market. Confirm whether spare batteries are quoted separately.",
           "items": [
             {
               "label": "Complete earbud views",
@@ -1249,7 +1256,7 @@
       "faqs": [
         {
           "question": "Does TWS057 have a user-replaceable case battery?",
-          "answer": "The drawings show an internal battery compartment and a separate cover, but they do not establish user-replacement support. Request the current construction and service guidance for the selected version. Do not open or service a case based on this illustration."
+          "answer": "Yes. You can replace the 300mAh battery in the TWS057 charging case yourself. This feature applies to the case only. Follow the replacement instructions for your model. Do not open or service a case based on this illustration."
         },
         {
           "question": "What can I confirm from the TWS057 display drawing?",

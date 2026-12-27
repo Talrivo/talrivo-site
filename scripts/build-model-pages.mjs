@@ -63,6 +63,18 @@ function render(model) {
     const responsive = preview ? ` srcset="${preview.map(item => `../../${item.path} ${item.width}w`).join(', ')}" sizes="(max-width: 760px) calc(100vw - 32px), 560px"` : '';
     return `<figure><a href="../../${esc(asset)}" target="_blank" rel="noopener" aria-label="Open full-size ${esc(name)} image ${index + 1}"><img src="../../${esc(preview ? preview.at(-1).path : asset)}"${responsive} alt="${esc(detail?.alt || `Supplied ${name} product reference, view ${index + 1}`)}" width="${dimensions.width}" height="${dimensions.height}" loading="lazy" decoding="async"></a><figcaption>${esc(detail?.caption || `Supplied model view ${index + 1}.`)} <a href="../../${esc(asset)}" target="_blank" rel="noopener">View full-size image</a></figcaption></figure>`;
   }).join('\n')}</div>` : `<p><a href="../../${esc(model.assets[0])}" target="_blank" rel="noopener">View full-size ${esc(model.model)} product image</a>. Additional views can be requested with your sample question.</p>`;
+  const batteryImage = esc(model.caseBatteryImage || '');
+  const batteryFeature = batteryImage ? `    <section class="seo-section" id="case-battery">
+      <div class="section-heading"><div><p class="label">Charging case</p><h2>Replace the battery. Keep the case.</h2></div><p class="intro">The removable 300mAh battery fits inside the charging case. The 35mAh figure is for each earbud.</p></div>
+      <a href="../../${batteryImage}-1536.webp" target="_blank" rel="noopener"><img src="../../${batteryImage}-1536.webp" srcset="../../${batteryImage}-768.webp 768w, ../../${batteryImage}-1536.webp 1536w" sizes="(max-width: 1120px) 94vw, 1080px" width="1536" height="1024" style="display:block;width:100%;max-width:1080px;height:auto;margin:auto" alt="${esc(model.model)} charging case with the removable 300mAh battery and cover shown separately" loading="lazy" decoding="async"></a>
+    </section>\n` : '';
+  const caseScenes = model.caseScenes?.length ? `    <section class="seo-section" id="case-scenes">
+      <div class="section-heading"><div><p class="label">Lifestyle concepts</p><h2>The ${esc(model.model)} charging case in everyday use</h2></div><p class="intro">Compare the light and dark finishes. Confirm the display, color and wrist strap with your sample.</p></div>
+      <div class="model-gallery">${model.caseScenes.map(({ path, alt }) => {
+        const base = '../../' + esc(path);
+        return `<figure><a href="${base}-1200.webp" target="_blank" rel="noopener"><img src="${base}-1200.webp" srcset="${base}-600.webp 600w, ${base}-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 32px), 560px" width="1200" height="800" style="aspect-ratio:3/2" loading="lazy" decoding="async" alt="${esc(alt)}"></a></figure>`;
+      }).join('\n')}</div>
+    </section>\n` : '';
   const extraSections = (model.sections || []).map(section => `    <section class="seo-section" id="${esc(section.id)}"><div class="section-heading"><div><p class="label">${esc(section.label)}</p><h2>${esc(section.heading)}</h2></div><p class="intro">${esc(section.intro)}</p></div><div class="buyer-summary">${section.items.map(item => `<div><strong>${esc(item.label)}</strong><span>${esc(item.text)}</span></div>`).join('\n')}</div></section>\n`).join('');
   return `<!DOCTYPE html>
 <!-- Generated from content/model-page-reviews.json; edit the reviewed record before rebuilding. -->
@@ -104,13 +116,13 @@ function render(model) {
       <div><p class="label">${esc(model.eyebrow || (tws ? model.name : wired ? 'Wired model reference' : 'Wireless model reference'))}</p>
         <h1>${esc(model.heading || name)}</h1><p>${esc(model.overview)}</p>${model.orderNote ? `<p>${esc(model.orderNote)}</p>` : ''}
         ${model.indexable ? '' : '<p class="model-status">Specification confirmation is still needed for this version. Review the images and ask for the current details before sample or order approval.</p>'}
-        <nav aria-label="Model details"><a href="#product-images">Product images</a> / <a href="#specifications">Listed details</a>${(model.sections || []).map(section => ` / <a href="#${esc(section.id)}">${esc(section.label)}</a>`).join('')} / <a href="#sample-check">Sample questions</a></nav>
+        <nav aria-label="Model details">${batteryImage ? '<a href="#case-battery">See the battery</a> / ' : ''}<a href="#product-images">Product images</a> / <a href="#specifications">Listed details</a>${(model.sections || []).map(section => ` / <a href="#${esc(section.id)}">${esc(section.label)}</a>`).join('')} / <a href="#sample-check">Sample questions</a></nav>
         <div class="hero-actions seo-cta-actions">${model.indexable ? `<a class="button primary" href="${contact}&amp;inquiry=rfq#inquiry-form">Request a Bulk Quote</a>` : `<a class="button primary" href="${contact}&amp;inquiry=quick-question#inquiry-form">Ask About ${esc(model.model)}</a>`}<a class="button secondary" href="${contact}&amp;inquiry=sample#inquiry-form">${model.indexable ? 'Discuss a Sample' : 'Discuss This Version'}</a></div>
 ${siblingPage ? `        <p class="model-version-link">Need the other connection version? <a href="../../${siblingPage}">View ${esc(model.model)} ${sibling.category === 'wired' ? 'wired' : 'wireless'}</a>. Specifications and accessories differ.</p>` : ''}
       </div>
       <img src="../../${hero.path}" srcset="${image.variants.map(item => `../../${item.path} ${item.width}w`).join(', ')}" sizes="(max-width: 820px) calc(100vw - 32px), 560px" alt="${esc(name)} supplied product reference" width="${image.assets[0].width}" height="${image.assets[0].height}" fetchpriority="high" decoding="async">
     </section>
-    <section class="seo-section" id="product-images">
+${batteryFeature}${caseScenes}    <section class="seo-section" id="product-images">
       <div class="section-heading"><div><p class="label">Product images</p><h2>Take a closer look at ${esc(model.model)}</h2></div><p class="intro">${esc(model.galleryIntro || 'Use the supplied views to identify this model and prepare sample questions. Images are not test reports or an approved packing list.')}</p></div>
       ${imageMarkup}
     </section>
