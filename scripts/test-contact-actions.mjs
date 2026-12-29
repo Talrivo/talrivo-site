@@ -269,10 +269,18 @@ console.log('G946 worksheet signal remains a consented resource click, never a l
 // Cover published TWS/Bluetooth routes without sending input, query strings or lead events.
 const audioFolders = ['tws-earbuds', 'bluetooth-headphones'];
 const { readdirSync, existsSync } = await import('node:fs');
-const audioModelRoutes = audioFolders.flatMap(folder => readdirSync(folder, {withFileTypes:true})
+const allAudioRoutes = audioFolders.flatMap(folder => readdirSync(folder, {withFileTypes:true})
   .filter(entry => entry.isDirectory() && existsSync(`${folder}/${entry.name}/index.html`))
   .map(entry => `/${folder}/${entry.name}/`));
-assert.equal(audioModelRoutes.length, 30);
+const retiredAudioRoutes = ['ows-035','tws016','tws017','tws019','tws056','tws058'].map(slug => '/tws-earbuds/' + slug + '/');
+const audioModelRoutes = allAudioRoutes.filter(route => !retiredAudioRoutes.includes(route));
+assert.equal(audioModelRoutes.length, 24);
+for (const route of retiredAudioRoutes) {
+  assert.ok(allAudioRoutes.includes(route));
+  const run = scenario('granted', false, 'https://talrivo.com/tws-earbuds/');
+  run.click(route, '', false, true);
+  assert.equal(run.events().length, 0);
+}
 for (const route of audioModelRoutes) {
   const category = `/${route.split('/')[1]}/`;
   const run = scenario('granted', false, `https://talrivo.com${category}?private=buyer-note`);
@@ -319,4 +327,4 @@ assert.equal(audioExclusions.events().length,0,'Ignore unknown routes, external 
 const unknownAudioSource=scenario('granted',false,'https://talrivo.com/tws-earbuds/private-buyer/');
 unknownAudioSource.click('/contact/','',false,true);
 assert.equal(unknownAudioSource.events().length,0,'Do not collect an unknown source pathname');
-console.log('Audio click checks passed: all 30 model routes, 2 categories, 3 guides, correct cache tags, consent/withdrawal/storage limits and no private or lead payloads.');
+console.log('Audio click checks passed: 24 current and 6 retired model routes, 2 categories, 3 guides, correct cache tags, consent/withdrawal/storage limits and no private or lead payloads.');

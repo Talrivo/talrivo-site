@@ -911,58 +911,6 @@
       }
     ]
   },
-  "tws-tws056": {
-    "assets": [
-      {
-        "width": 804,
-        "height": 804
-      },
-      {
-        "width": 663,
-        "height": 663
-      },
-      {
-        "width": 604,
-        "height": 604
-      }
-    ],
-    "variants": [
-      {
-        "path": "assets/responsive/model-pages/tws-tws056-hero-402.webp",
-        "width": 402
-      },
-      {
-        "path": "assets/responsive/model-pages/tws-tws056-hero-804.webp",
-        "width": 804
-      }
-    ]
-  },
-  "tws-tws058": {
-    "assets": [
-      {
-        "width": 969,
-        "height": 1041
-      },
-      {
-        "width": 488,
-        "height": 571
-      },
-      {
-        "width": 492,
-        "height": 553
-      }
-    ],
-    "variants": [
-      {
-        "path": "assets/responsive/model-pages/tws-tws058-hero-480.webp",
-        "width": 480
-      },
-      {
-        "path": "assets/responsive/model-pages/tws-tws058-hero-960.webp",
-        "width": 960
-      }
-    ]
-  },
   "tws-tws059": {
     "assets": [
       {
@@ -1015,24 +963,6 @@
       }
     ]
   },
-  "tws-tws019": {
-    "assets": [
-      {
-        "width": 439,
-        "height": 490
-      }
-    ],
-    "variants": [
-      {
-        "path": "assets/responsive/model-pages/tws-tws019-hero-219.webp",
-        "width": 219
-      },
-      {
-        "path": "assets/responsive/model-pages/tws-tws019-hero-439.webp",
-        "width": 439
-      }
-    ]
-  },
   "tws-tws005": {
     "assets": [
       {
@@ -1074,24 +1004,6 @@
       {
         "path": "assets/responsive/model-pages/tws-tws002-hero-720.webp",
         "width": 720
-      }
-    ]
-  },
-  "tws-tws016": {
-    "assets": [
-      {
-        "width": 448,
-        "height": 373
-      }
-    ],
-    "variants": [
-      {
-        "path": "assets/responsive/model-pages/tws-tws016-hero-224.webp",
-        "width": 224
-      },
-      {
-        "path": "assets/responsive/model-pages/tws-tws016-hero-448.webp",
-        "width": 448
       }
     ]
   },
@@ -1196,50 +1108,6 @@
       {
         "path": "assets/responsive/model-pages/tws-tws070-hero-922.webp",
         "width": 922
-      }
-    ]
-  },
-  "tws-tws017": {
-    "assets": [
-      {
-        "width": 963,
-        "height": 778
-      }
-    ],
-    "variants": [
-      {
-        "path": "assets/responsive/model-pages/tws-tws017-hero-480.webp",
-        "width": 480
-      },
-      {
-        "path": "assets/responsive/model-pages/tws-tws017-hero-960.webp",
-        "width": 960
-      }
-    ]
-  },
-  "tws-ows-035": {
-    "assets": [
-      {
-        "width": 1112,
-        "height": 667
-      },
-      {
-        "width": 535,
-        "height": 311
-      },
-      {
-        "width": 524,
-        "height": 303
-      }
-    ],
-    "variants": [
-      {
-        "path": "assets/responsive/model-pages/tws-ows-035-hero-480.webp",
-        "width": 480
-      },
-      {
-        "path": "assets/responsive/model-pages/tws-ows-035-hero-960.webp",
-        "width": 960
       }
     ]
   },

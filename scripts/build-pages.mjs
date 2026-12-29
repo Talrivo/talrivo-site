@@ -31,7 +31,11 @@ for (const entry of readdirSync(root)) {
 
   const source = join(root, entry);
   const destination = join(output, basename(entry));
-  cpSync(source, destination, { recursive: true });
+  cpSync(source, destination, {
+    recursive: true,
+    // Retain original photography locally for archived models.
+    filter: path => !/^assets\/(?:catalog|responsive\/model-pages)\/tws-(?:ows-035|tws0(?:16|17|19|56|58))(?:-|\/|$)/i.test(relative(root, path)),
+  });
 }
 
 if (!existsSync(join(output, 'index.html'))) {

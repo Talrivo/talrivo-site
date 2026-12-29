@@ -1,0 +1,379 @@
+  {
+    "model": "TWS056",
+    "name": "ANC True Wireless Earbuds",
+    "category": "tws",
+    "label": "TWS Earbuds",
+    "summary": "TWS056 anc true wireless earbuds for TWS retail and private-label assortments, with anc noise-reduction direction, enc call-noise reduction.",
+    "specs": [
+      "Chipset: JL7103",
+      "Bluetooth: V6.0",
+      "Playback / talk time: About 20 Hours",
+      "Driver: Φ13mm"
+    ],
+    "images": [
+      "image-01.jpg",
+      "image-02.jpg",
+      "image-03.jpg"
+    ],
+    "folder": "tws-tws056",
+    "cardDetail": "13 mm drivers · 250 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws056-hero-402.webp",
+    "page": "tws-earbuds/tws056/",
+    "video": null,
+    "details": {
+      "highlights": [
+        "ANC noise-reduction direction",
+        "ENC call-noise reduction",
+        "Android / iOS / PC compatibility listed",
+        "OEM / ODM discussion available after sample confirmation"
+      ],
+      "technical": [
+        [
+          "Chipset",
+          "JL7103"
+        ],
+        [
+          "Bluetooth",
+          "V6.0"
+        ],
+        [
+          "Operation distance",
+          "About 10M"
+        ],
+        [
+          "Charging case battery",
+          "250mAh"
+        ],
+        [
+          "Earbud battery",
+          "33mAh"
+        ],
+        [
+          "Playback / talk time",
+          "About 20 Hours"
+        ],
+        [
+          "Driver diameter",
+          "Φ13mm"
+        ],
+        [
+          "Impedance",
+          "32Ω"
+        ]
+      ],
+      "fit": "Suitable for buyers expanding TWS retail and private-label assortments with compact audio products and model-level sample comparison.",
+      "oem": "Recommended for logo, color, retail packaging, accessory-set and market-specific specification confirmation."
+    }
+  },
+  {
+    "model": "TWS058",
+    "name": "ANC True Wireless Earbuds",
+    "category": "tws",
+    "label": "TWS Earbuds",
+    "summary": "TWS058 anc true wireless earbuds for TWS retail and private-label assortments, with anc noise-reduction direction.",
+    "specs": [
+      "Chipset: AB5696",
+      "Bluetooth: V6.0",
+      "Playback / talk time: About 20 Hours",
+      "Driver: Φ13mm"
+    ],
+    "images": [
+      "image-01.jpg",
+      "image-02.jpg",
+      "image-03.jpg"
+    ],
+    "folder": "tws-tws058",
+    "cardDetail": "13 mm drivers · 250 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws058-hero-480.webp",
+    "page": "tws-earbuds/tws058/",
+    "video": null,
+    "details": {
+      "highlights": [
+        "ANC noise-reduction direction",
+        "Android / iOS / PC compatibility listed",
+        "OEM / ODM discussion available after sample confirmation"
+      ],
+      "technical": [
+        [
+          "Chipset",
+          "AB5696"
+        ],
+        [
+          "Bluetooth",
+          "V6.0"
+        ],
+        [
+          "Operation distance",
+          "About 10M"
+        ],
+        [
+          "Charging case battery",
+          "250mAh"
+        ],
+        [
+          "Earbud battery",
+          "30mAh"
+        ],
+        [
+          "Playback / talk time",
+          "About 20 Hours"
+        ],
+        [
+          "Driver diameter",
+          "Φ13mm"
+        ],
+        [
+          "Impedance",
+          "32Ω"
+        ]
+      ],
+      "fit": "Suitable for buyers expanding TWS retail and private-label assortments with compact audio products and model-level sample comparison.",
+      "oem": "Recommended for logo, color, retail packaging, accessory-set and market-specific specification confirmation."
+    }
+  },
+  {
+    "model": "TWS019",
+    "name": "True Wireless Earbuds",
+    "category": "tws",
+    "label": "TWS Earbuds",
+    "summary": "TWS019 true wireless earbuds for TWS retail and private-label assortments, with bluetooth true wireless audio direction.",
+    "specs": [
+      "Chipset: AB5756",
+      "Bluetooth: V6.0",
+      "Playback / talk time: About 20 Hours",
+      "Driver: Φ13mm"
+    ],
+    "images": [
+      "image-01.jpg"
+    ],
+    "folder": "tws-tws019",
+    "cardDetail": "13 mm drivers · 200 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws019-hero-219.webp",
+    "page": "tws-earbuds/tws019/",
+    "video": null,
+    "details": {
+      "highlights": [
+        "Bluetooth true wireless audio direction",
+        "Android / iOS / PC compatibility listed",
+        "OEM / ODM discussion available after sample confirmation"
+      ],
+      "technical": [
+        [
+          "Chipset",
+          "AB5756"
+        ],
+        [
+          "Bluetooth",
+          "V6.0"
+        ],
+        [
+          "Operation distance",
+          "About 10M"
+        ],
+        [
+          "Charging case battery",
+          "200mAh"
+        ],
+        [
+          "Earbud battery",
+          "28mAh"
+        ],
+        [
+          "Playback / talk time",
+          "About 20 Hours"
+        ],
+        [
+          "Driver diameter",
+          "Φ13mm"
+        ]
+      ],
+      "fit": "Suitable for buyers expanding TWS retail and private-label assortments with compact audio products and model-level sample comparison.",
+      "oem": "Recommended for logo, color, retail packaging, accessory-set and market-specific specification confirmation."
+    }
+  },
+  {
+    "model": "TWS016",
+    "name": "True Wireless Earbuds",
+    "category": "tws",
+    "label": "TWS Earbuds",
+    "summary": "TWS016 true wireless earbuds for TWS retail and private-label assortments, with bluetooth true wireless audio direction.",
+    "specs": [
+      "Chipset: AB5756",
+      "Bluetooth: V6.0",
+      "Playback / talk time: About 20 Hours",
+      "Driver: Φ13mm"
+    ],
+    "images": [
+      "image-01.jpg"
+    ],
+    "folder": "tws-tws016",
+    "cardDetail": "13 mm drivers · 180 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws016-hero-224.webp",
+    "page": "tws-earbuds/tws016/",
+    "video": null,
+    "details": {
+      "highlights": [
+        "Bluetooth true wireless audio direction",
+        "Android / iOS / PC compatibility listed",
+        "OEM / ODM discussion available after sample confirmation"
+      ],
+      "technical": [
+        [
+          "Chipset",
+          "AB5756"
+        ],
+        [
+          "Bluetooth",
+          "V6.0"
+        ],
+        [
+          "Operation distance",
+          "About 10M"
+        ],
+        [
+          "Charging case battery",
+          "180mAh"
+        ],
+        [
+          "Earbud battery",
+          "30mAh"
+        ],
+        [
+          "Playback / talk time",
+          "About 20 Hours"
+        ],
+        [
+          "Driver diameter",
+          "Φ13mm"
+        ]
+      ],
+      "fit": "Suitable for buyers expanding TWS retail and private-label assortments with compact audio products and model-level sample comparison.",
+      "oem": "Recommended for logo, color, retail packaging, accessory-set and market-specific specification confirmation."
+    }
+  },
+  {
+    "model": "TWS017",
+    "name": "True Wireless Earbuds",
+    "category": "tws",
+    "label": "TWS Earbuds",
+    "summary": "TWS017 true wireless earbuds for TWS retail and private-label assortments, with lanyard / portable case design.",
+    "specs": [
+      "Chipset: AB5756",
+      "Bluetooth: V6.0",
+      "Playback / talk time: About 20 Hours",
+      "Driver: Φ13mm"
+    ],
+    "images": [
+      "image-01.jpg"
+    ],
+    "folder": "tws-tws017",
+    "cardDetail": "13 mm drivers · 200 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-tws017-hero-480.webp",
+    "page": "tws-earbuds/tws017/",
+    "video": null,
+    "details": {
+      "highlights": [
+        "Lanyard / portable case design",
+        "Android / iOS / PC compatibility listed",
+        "OEM / ODM discussion available after sample confirmation"
+      ],
+      "technical": [
+        [
+          "Chipset",
+          "AB5756"
+        ],
+        [
+          "Bluetooth",
+          "V6.0"
+        ],
+        [
+          "Operation distance",
+          "About 10M"
+        ],
+        [
+          "Charging case battery",
+          "200mAh"
+        ],
+        [
+          "Earbud battery",
+          "25mAh"
+        ],
+        [
+          "Playback / talk time",
+          "About 20 Hours"
+        ],
+        [
+          "Driver diameter",
+          "Φ13mm"
+        ],
+        [
+          "Impedance",
+          "32Ω"
+        ]
+      ],
+      "fit": "Suitable for buyers expanding TWS retail and private-label assortments with compact audio products and model-level sample comparison.",
+      "oem": "Recommended for logo, color, retail packaging, accessory-set and market-specific specification confirmation."
+    }
+  },
+  {
+    "model": "OWS035",
+    "name": "Open-Ear Wireless Earbuds",
+    "category": "tws",
+    "label": "Open-Ear Audio",
+    "summary": "OWS035 open-ear wireless earbuds for sports and open-ear audio assortments, with bluetooth true wireless audio direction.",
+    "specs": [
+      "Chipset: JL6983D4",
+      "Bluetooth: V6.0",
+      "Playback / talk time: About 10 Hours",
+      "Driver: Φ13mm"
+    ],
+    "images": [
+      "image-01.jpg",
+      "image-02.jpg",
+      "image-03.jpg"
+    ],
+    "folder": "tws-ows-035",
+    "cardDetail": "13 mm drivers · 500 mAh case",
+    "thumbnail": "assets/responsive/model-pages/tws-ows-035-hero-480.webp",
+    "page": "tws-earbuds/ows-035/",
+    "video": null,
+    "details": {
+      "highlights": [
+        "Bluetooth true wireless audio direction",
+        "Android / iOS / PC compatibility listed",
+        "OEM / ODM discussion available after sample confirmation"
+      ],
+      "technical": [
+        [
+          "Chipset",
+          "JL6983D4"
+        ],
+        [
+          "Bluetooth",
+          "V6.0"
+        ],
+        [
+          "Operation distance",
+          "About 10M"
+        ],
+        [
+          "Charging case battery",
+          "500mAh"
+        ],
+        [
+          "Earbud battery",
+          "40mAh"
+        ],
+        [
+          "Playback / talk time",
+          "About 10 Hours"
+        ],
+        [
+          "Driver diameter",
+          "Φ13mm"
+        ]
+      ],
+      "fit": "Suitable for buyers expanding sports and open-ear audio assortments with compact audio products and model-level sample comparison.",
+      "oem": "Recommended for logo, color, retail packaging, accessory-set and market-specific specification confirmation."
+    }
+  },

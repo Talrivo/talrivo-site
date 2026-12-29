@@ -10,10 +10,17 @@ const review = JSON.parse(readFileSync('content/model-page-reviews.json', 'utf8'
 const sizes = JSON.parse(readFileSync('content/model-page-image-sizes.json', 'utf8'));
 const products = catalogue.filter(p => (['wireless', 'wired'].includes(p.category) && /^G\d+/.test(p.model))
   || ['bluetooth', 'tws'].includes(p.category));
-assert.equal(products.length, 58);
-assert.equal(new Set(products.map(p => p.page)).size, 58);
-assert.equal(review.models.length, 45);
+assert.equal(products.length, 52);
+assert.equal(new Set(products.map(p => p.page)).size, 52);
+assert.equal(review.models.length, 39);
 const sitemap = readFileSync('sitemap.xml', 'utf8');
+for (const model of ['TWS016','TWS017','TWS019','TWS056','TWS058','OWS035']) {
+  const slug = model.toLowerCase().replace('ows', 'ows-');
+  assert.ok(!catalogue.some(p => p.model === model));
+  assert.ok(!sitemap.includes('/tws-earbuds/' + slug + '/'));
+  assert.match(readFileSync('tws-earbuds/' + slug + '/index.html', 'utf8'), /noindex/);
+}
+for (const model of ['TWS035','TWS057']) assert.ok(catalogue.some(p => p.model === model), model);
 const llms = readFileSync('llms.txt', 'utf8');
 const code = readFileSync('contact-form.js', 'utf8');
 const routes = vm.runInNewContext(`(${code.match(/const productSelections = (\{[\s\S]*?\n  \});/)[1]})`);

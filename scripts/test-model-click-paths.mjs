@@ -45,7 +45,7 @@ for (const model of review.models) {
     assert.ok(record?.includes(`<lastmod>${modified}</lastmod>`));
   }
 }
-assert.equal(tws, 25);
+assert.equal(tws, 19);
 const pendingSibling = readFileSync('gaming-headsets/g920-wireless/index.html', 'utf8');
 assert.doesNotMatch(pendingSibling, /class="model-version-link"/, 'Do not send G920 wireless buyers to the pending wired version');
 for (const [folder, title, heading] of [
@@ -59,7 +59,7 @@ for (const [folder, title, heading] of [
 }
 const css = readFileSync('gaming-headsets/model-pages.css', 'utf8');
 assert.match(css, /\.model-page \.seo-section\s*\{[^}]*padding-top: 3rem;[^}]*padding-bottom: 3rem;/);
-console.log('Model click-path checks passed: 43 model-specific sample links, 25 TWS resource paths, eligible version links and two product-led search entries.');
+console.log('Model click-path checks passed: 39 model-specific sample links, 19 TWS resource paths, eligible version links and two product-led search entries.');
 
 // A buyer who has picked a product should not need to select it again.
 const quotePages = review.models.filter(model => model.indexable)
