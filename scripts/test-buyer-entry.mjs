@@ -102,7 +102,7 @@ for (const [file, schemaType, title, heading] of copyPages) {
   assert.ok(main, `${file}: preserve ${schemaType} markup`);
   assert.equal(main.description, descriptions[0], `${file}: structured description matches search`);
   const expectedRevision = {
-    'gaming-headsets/g936-lightweight/index.html': '2026-12-26',
+    'gaming-headsets/g936-lightweight/index.html': '2026-12-30',
     'gaming-headsets/g938-wireless/index.html': '2026-12-26',
     'gaming-headsets/g941-tri-mode-anc/index.html': '2026-11-10',
     'wired-gaming-headsets/index.html': '2026-12-20',
