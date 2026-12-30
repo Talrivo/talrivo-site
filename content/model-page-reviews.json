@@ -2,6 +2,40 @@
   "date": "2026-10-27",
   "pageRevisionDate": "2026-10-28",
   "source": "Existing catalog.js records and script.js detailLibrary; no new engineering confirmation",
+  "manualModels": [
+    {
+      "model": "HA01",
+      "folder": "ha01-bluetooth",
+      "page": "bluetooth-headphones/ha01-bluetooth/",
+      "indexable": true,
+      "reviewedOn": "2026-12-30",
+      "evidence": "2026 headphone catalogue, p. 3. ANC playback conditions unspecified."
+    },
+    {
+      "model": "BT03",
+      "folder": "bt03-bluetooth",
+      "page": "bluetooth-headphones/bt03-bluetooth/",
+      "indexable": true,
+      "reviewedOn": "2026-12-30",
+      "evidence": "2026 headphone catalogue, p. 12. No measured weight."
+    },
+    {
+      "model": "KD001",
+      "folder": "kd001-bluetooth",
+      "page": "bluetooth-headphones/kd001-bluetooth/",
+      "indexable": true,
+      "reviewedOn": "2026-12-30",
+      "evidence": "2026 headphone catalogue, p. 13. Sensitivity is not a volume limit."
+    },
+    {
+      "model": "T07",
+      "folder": "tws-t07",
+      "page": "tws-earbuds/t07/",
+      "indexable": false,
+      "reviewedOn": "2026-12-30",
+      "evidence": "Six T07 product renders only. Awaiting battery, Bluetooth and charging specifications."
+    }
+  ],
   "models": [
     {
       "model": "G938",

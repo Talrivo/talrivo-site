@@ -201,7 +201,7 @@ assert.equal(new Set(hubDescriptions).size, 1);
 const hubSchemas = [...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json));
 const hubCollection = hubSchemas.find(schema => schema['@type'] === 'CollectionPage');
-assert.equal(hubCollection.dateModified, '2026-12-26');
+assert.equal(hubCollection.dateModified, '2026-12-30');
 assert.equal(hubCollection.description, hubDescriptions[0]);
 const topicIds = ['connection-guides', 'sound-comfort-guides', 'quote-guides', 'sample-guides', 'model-comparisons', 'earbud-guides'];
 const topicSections = [...index.matchAll(/<section class="seo-section guide-topic" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
@@ -211,18 +211,18 @@ assert.ok(index.indexOf('class="guide-topic-nav"') < index.indexOf('id="buyer-wo
 assert.deepEqual([...topicNav.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id), topicIds);
 const topicCards = topicSections.flatMap(([, , section]) => [...section.matchAll(/<article><h3><a class="text-action" href="([^"]+)">([^<]+)<\/a><\/h3>/g)]
   .map(([, href, name]) => ({ name, url: new URL(href, hubUrl).href })));
-assert.equal(topicCards.length, 22);
-assert.equal(new Set(topicCards.map(card => new URL(card.url).pathname)).size, 22, 'List each guide once in the topic groups');
+assert.equal(topicCards.length, 23);
+assert.equal(new Set(topicCards.map(card => new URL(card.url).pathname)).size, 23, 'List each guide once in the topic groups');
 const hubItems = hubCollection.mainEntity.itemListElement;
-assert.equal(hubItems.length, 35);
+assert.equal(hubItems.length, 36);
 const answerPaths = [...index.matchAll(/href="([^."][^"]+)\/">\s*<small>/g)].map(m => m[1]);
 assert.equal(answerPaths.length, 4);
-assert.deepEqual(hubItems.slice(31).map(item => item.url), answerPaths.map(path => hubUrl + path + '/'));
+assert.deepEqual(hubItems.slice(32).map(item => item.url), answerPaths.map(path => hubUrl + path + '/'));
 const answerLinks = [...index.matchAll(/href="\.\.\/([^"]+)#buyer-check"/g)];
 assert.equal(new Set(answerLinks.map(m => m[1])).size, 10);
 for (const [, path] of answerLinks) assert.ok(readFileSync(path + 'index.html', 'utf8').includes('id="buyer-check"'));
-assert.deepEqual(hubItems.map(item => item.position), Array.from({ length: 35 }, (_, i) => i + 1));
-assert.deepEqual(hubItems.slice(0, 22).map(({ name, url }) => ({ name, url })), topicCards);
+assert.deepEqual(hubItems.map(item => item.position), Array.from({ length: 36 }, (_, i) => i + 1));
+assert.deepEqual(hubItems.slice(0, 23).map(({ name, url }) => ({ name, url })), topicCards);
 assert.equal(new Set(hubItems.map(item => item.url)).size, hubItems.length);
 for (const target of [
   'wireless-gaming-headset-microphone-noise-test-checklist/#anc-enc',
@@ -232,7 +232,7 @@ for (const target of [
 ]) assert.ok(index.includes(`href="${target}"`));
 assert.ok(index.includes('class="button primary" href="compare-wired-wireless-gaming-headsets/"'));
 assert.ok(index.includes('href="../contact/?product=audio-products&amp;inquiry=rfq#inquiry-form"'));
-assert.ok(demandSitemap.includes(`<loc>${hubUrl}</loc>\n    <lastmod>2026-12-26</lastmod>`));
+assert.ok(demandSitemap.includes(`<loc>${hubUrl}</loc>\n    <lastmod>2026-12-30</lastmod>`));
 assert.ok(demandLlms.includes(`[Insights](${hubUrl}):`));
 assert.doesNotMatch(index, /For GEO|guaranteed to increase clicks|zero latency/i);
 const videoSection = index.match(/<section[^>]*id="product-videos"[\s\S]*?<\/section>/)[0];
@@ -240,8 +240,8 @@ assert.ok(index.includes('href="#product-videos">Watch Headset Videos</a>'));
 assert.equal((videoSection.match(/<article>/g) || []).length, 9);
 assert.ok(videoSection.includes('href="../videos/g938-phone-setup-controls/"'));
 assert.ok(videoSection.includes('completed pairing is not clearly visible'));
-assert.equal(hubItems[25].url, 'https://talrivo.com/videos/g938-phone-setup-controls/');
-console.log('Insights hub checks passed: six topic routes, 22 distinct guides, nine video resources, aligned collection data and a direct hands-on demo entry.');
+assert.equal(hubItems[26].url, 'https://talrivo.com/videos/g938-phone-setup-controls/');
+console.log('Insights hub checks passed: six topic routes, 23 distinct guides, nine video resources, aligned collection data and a direct hands-on demo entry.');
 
 const channelCases = [
   ['audio-products-for-distributors', 'Wholesale Gaming Headsets for Distributors | TALRIVO', 'assortment-checks'],
@@ -540,8 +540,8 @@ assert.ok(sample.includes('packing list before approval'));
 assert.doesNotMatch(sample, /No\. Packaging should be discussed after/);
 
 // A product film should lead to model evidence and configuration review, not imply a test.
-assert.equal(hubItems[22].url, 'https://talrivo.com/gaming-headsets/g946-rgb/#style-video');
-assert.equal(hubItems[22].name, 'G946 brand film and charging-dock configurations');
+assert.equal(hubItems[23].url, 'https://talrivo.com/gaming-headsets/g946-rgb/#style-video');
+assert.equal(hubItems[23].name, 'G946 brand film and charging-dock configurations');
 const g946VideoCard = [...videoSection.matchAll(/<article>[\s\S]*?<\/article>/g)][0][0];
 for (const target of ['../gaming-headsets/g946-rgb/#style-video',
   '../gaming-headsets/g946-rgb/#sample-configuration', 'https://youtu.be/sEeuIEnkcrQ']) {
@@ -569,3 +569,54 @@ for (const route of ['first-models', 'first-colors']) assert.ok(distributor.incl
 
 assert.ok(distributor.includes('id="stock-plan"'));
 assert.ok(distributor.includes('href="../insights/private-label-gaming-headset-rfq-checklist/#first-pack"'));
+
+// Check both the visible TWS order terms and the copies used in search results.
+const firstOrder = 'insights/first-tws-earbuds-order/';
+const openEar = 'insights/open-ear-tws-earbuds-private-label-buyers/';
+for (const route of ['tws-earbuds/', openEar, firstOrder, 'insights/compare-tws-earbuds-private-label-sampling/']) {
+  const page = readFileSync(route + 'index.html', 'utf8');
+  const url = 'https://talrivo.com/' + route;
+  const schemas = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(([, json]) => JSON.parse(json));
+  const main = schemas.find(item => ['CollectionPage', 'Article'].includes(item['@type']));
+  assert.ok(page.includes('<link rel="canonical" href="' + url + '">'));
+  assert.equal(main.mainEntityOfPage || main.url, url);
+  assert.equal(main.dateModified, route === firstOrder ? '2026-12-29' : '2026-12-30');
+  assert.ok(demandSitemap.includes('<loc>' + url + '</loc>\n    <lastmod>' + main.dateModified + '</lastmod>'));
+  const descriptions = [...page.matchAll(/<meta (?:name="description"|property="og:description"|name="twitter:description") content="([^"]+)"/g)];
+  assert.equal(descriptions.length, 3);
+  for (const [, text] of descriptions) assert.equal(text, main.description);
+  const visibleFaq = page.split('<section class="seo-section seo-faq">')[1].split('</section>')[0];
+  const questions = [...visibleFaq.matchAll(/<article><h3>([^<]+)<\/h3><p>([^<]+)<\/p><\/article>/g)];
+  assert.ok(questions.length >= 3);
+  assert.deepEqual(questions.map(([,q,a]) => [q,a]), schemas.find(item => item['@type'] === 'FAQPage')
+    .mainEntity.map(item => [item.name, item.acceptedAnswer.text]));
+  assert.doesNotMatch(page, /3,000|3 000|3000 sets/i);
+  const body = page.split('<body>')[1];
+  assert.ok(body.includes('The standard MOQ is 2,000 sets per model. A trial order of 1,000 sets can include your logo.'));
+  if (route !== firstOrder) assert.ok(body.includes(firstOrder.split('/')[1] + '/'));
+}
+assert.ok(hubItems.some(item => item.url === 'https://talrivo.com/' + firstOrder));
+for (const file of ['index.html', 'contact/index.html']) {
+  const form = readFileSync(file, 'utf8').split('<form class="rfq-form"')[1];
+  assert.ok(form.includes('TWS earbuds: 2,000 sets per model or a 1,000-set trial with your logo.'));
+  assert.ok(form.includes('Gaming headsets: 3,000 units per model (2,000 for G946).'));
+}
+console.log('TWS retail checks passed: standard MOQ, logo trial, FAQ, samples and first-order guide.');
+
+const inspectionGuide = readFileSync('insights/compare-tws-earbuds-private-label-sampling/index.html','utf8');
+for (const id of ['charging', 'runtime', 'anc-samples', 'batch-check']) assert.ok(inspectionGuide.includes('id="' + id + '"'));
+assert.ok(inspectionGuide.includes('assets/downloads/tws-charging-and-playback-check.pdf" download'));
+assert.ok(readFileSync('assets/downloads/tws-charging-and-playback-check.pdf').toString('latin1').startsWith('%PDF-'));
+for (const f of ['tws-earbuds/index.html','products/index.html']) {
+  const cards = [...readFileSync(f,'utf8').matchAll(/<article class="range-item" data-kind="tws"[^>]*>([\s\S]*?)<\/article>/g)];
+  const listed = cards.filter(([,html]) => html.includes('Listed playback / talk time'));
+  assert.equal(listed.length,17);
+  for (const [,card] of listed) {
+    const [front, more] = card.split('<details>');
+    assert.match(front, /Earbud battery<\/dt><dd>\d+mAh/);
+    assert.doesNotMatch(front, /playback \/ talk time/i);
+    assert.match(more, /Listed playback \/ talk time<\/dt><dd>About \d+ Hours/);
+    assert.ok(more.includes('/insights/compare-tws-earbuds-private-label-sampling/#runtime'));
+  }
+}

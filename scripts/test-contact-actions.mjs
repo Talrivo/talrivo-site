@@ -274,7 +274,7 @@ const allAudioRoutes = audioFolders.flatMap(folder => readdirSync(folder, {withF
   .map(entry => `/${folder}/${entry.name}/`));
 const retiredAudioRoutes = ['ows-035','tws016','tws017','tws019','tws056','tws058'].map(slug => '/tws-earbuds/' + slug + '/');
 const audioModelRoutes = allAudioRoutes.filter(route => !retiredAudioRoutes.includes(route));
-assert.equal(audioModelRoutes.length, 24);
+assert.equal(audioModelRoutes.length, 28);
 for (const route of retiredAudioRoutes) {
   assert.ok(allAudioRoutes.includes(route));
   const run = scenario('granted', false, 'https://talrivo.com/tws-earbuds/');
@@ -312,11 +312,23 @@ for (const route of audioModelRoutes) {
   const html = readFileSync(`${route.slice(1)}index.html`,'utf8');
   assert.match(html, /analytics\.js\?v=20261116audio/);
 }
-for (const guide of ['in-ear-vs-open-ear-tws-earbuds-private-label','compare-tws-earbuds-private-label-sampling','open-ear-tws-earbuds-private-label-buyers']) {
+for (const guide of ['in-ear-vs-open-ear-tws-earbuds-private-label','compare-tws-earbuds-private-label-sampling','open-ear-tws-earbuds-private-label-buyers','first-tws-earbuds-order']) {
   const run=scenario('granted',false,`https://talrivo.com/insights/${guide}/`);
   run.click('/tws-earbuds/earclip09s/','',false,true);
   assert.equal(run.events().length,1);
   assert.equal(run.events()[0][2].resource_type,'model_details');
+}
+for (const [guide, resource] of [
+  ['compare-tws-earbuds-private-label-sampling', 'tws_sample_tests'],
+  ['first-tws-earbuds-order', 'tws_first_order'],
+  ['open-ear-tws-earbuds-private-label-buyers', 'tws_open_ear_guide']
+]) {
+  const run = scenario('granted', false, 'https://talrivo.com/tws-earbuds/');
+  run.click('/insights/' + guide + '/?private=value#stock-calculator', '', false, true);
+  assert.equal(run.events().length, 1);
+  assert.equal(run.events()[0][2].resource_type, resource);
+  assert.equal(run.events()[0][2].destination_path, '/insights/' + guide + '/');
+  assert.ok(!JSON.stringify(run.events()).includes('private=value'));
 }
 const audioExclusions=scenario('granted',false,'https://talrivo.com/tws-earbuds/');
 for (const href of ['/tws-earbuds/private-buyer/','/bluetooth-headphones/private-buyer/','https://example.org/tws-earbuds/tws044f/','https://talrivo.com.example.org/tws-earbuds/tws044f/','#unrelated','/contact/extra/']) {
@@ -327,4 +339,18 @@ assert.equal(audioExclusions.events().length,0,'Ignore unknown routes, external 
 const unknownAudioSource=scenario('granted',false,'https://talrivo.com/tws-earbuds/private-buyer/');
 unknownAudioSource.click('/contact/','',false,true);
 assert.equal(unknownAudioSource.events().length,0,'Do not collect an unknown source pathname');
-console.log('Audio click checks passed: 24 current and 6 retired model routes, 2 categories, 3 guides, correct cache tags, consent/withdrawal/storage limits and no private or lead payloads.');
+console.log('Audio click checks passed: 28 current and 6 retired model routes, 2 categories, 4 guides, correct cache tags, consent/withdrawal/storage limits and no private or lead payloads.');
+
+for (const consent of [null, 'denied', 'granted']) {
+  const checker = scenario(consent, false, 'https://talrivo.com/insights/compare-tws-earbuds-private-label-sampling/');
+  checker.click('/assets/downloads/tws-charging-and-playback-check.pdf?message=buyer-test-secret#secret', '', false, true);
+  assert.equal(checker.events().length, consent === 'granted' ? 1 : 0);
+  if (consent !== 'granted') continue;
+  const event = checker.events()[0];
+  assert.equal(event[1], 'buyer_resource_click');
+  assert.equal(event[2].resource_type, 'tws_inspection_sheet_pdf');
+  assert.deepEqual(Object.keys(event[2]).sort(), ['destination_path','page_path','resource_type']);
+  assert.equal(event[2].page_path, '/insights/compare-tws-earbuds-private-label-sampling/');
+  assert.equal(event[2].destination_path, '/assets/downloads/tws-charging-and-playback-check.pdf');
+  assert.doesNotMatch(JSON.stringify(event), /secret|buyer-test|message=|generate_lead/);
+}

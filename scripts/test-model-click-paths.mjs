@@ -67,6 +67,10 @@ const quotePages = review.models.filter(model => model.indexable)
 quotePages.push(
   ['gaming-headsets/g936-lightweight/', 'g936'],
   ['gaming-headsets/g926-wireless/', 'g926'],
+  ['bluetooth-headphones/ha01-bluetooth/', 'ha01'],
+  ['bluetooth-headphones/bt03-bluetooth/', 'bt03'],
+  ['bluetooth-headphones/kd001-bluetooth/', 'kd001'],
+  ['tws-earbuds/t07/', 't07'],
   ['tws-earbuds/tws044f/', 'tws044f'],
   ['tws-earbuds/earclip09s/', 'earclip09s']
 );

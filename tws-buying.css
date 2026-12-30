@@ -1,0 +1,172 @@
+/* TWS catalogue, retail sample checks and first-order planning. */
+.tws-orders, .tws-guide {
+  --tws-ink: #101e36;
+  --tws-text: #38516a;
+  --tws-link: #006c72;
+  --tws-line: #d9e4ed;
+  color: var(--tws-ink);
+}
+.tws-guide {
+  max-width: 1216px;
+  padding: 0 clamp(18px, 4vw, 52px);
+  margin: 0 auto;
+}
+.tws-guide :is(h1,h2,h3), .tws-orders h1 {
+  color: var(--tws-ink);
+  text-wrap: balance;
+}
+.tws-guide h2, .tws-guide h3 { line-height: 1.22; margin: 0; }
+.tws-guide h2 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+.tws-guide h3 { font-size: 1.14rem; }
+.tws-guide p, .tws-orders p { color: var(--tws-text); line-height: 1.6; margin: .7rem 0 0; }
+.tws-guide a, .tws-orders a { color: var(--tws-link); text-decoration: underline; text-underline-offset: .22em; }
+.tws-guide a:hover, .tws-orders a:hover { color: var(--tws-ink); }
+.tws-actions, .tws-buyer-links { display: flex; align-items: center; gap: .8rem 1.38rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.tws-actions a, .tws-buyer-links a { font-size: .95rem; font-weight: 600; }
+.tws-guide .tws-button, .tws-orders .tws-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 650;
+  background: var(--tws-ink);
+  color: #78f1ff;
+  border-radius: 8px;
+  min-height: 46px;
+  padding: .7rem 1.1rem;
+  line-height: 1.35;
+  font-size: .96rem;
+}
+.tws-guide .tws-button:hover, .tws-orders .tws-button:hover { color: white; background: #075c69; }
+.tws-guide :focus-visible, .tws-orders :focus-visible { outline: 3px solid #078a96; outline-offset: 4px; }
+.tws-orders { margin-bottom: 1.45rem; }
+.seo-page .tws-orders h1 { max-width: none; margin: 0 0 .4rem; letter-spacing: -.025em; }
+.tws-orders p { margin: 0; }
+.tws-terms {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  background: #edf6f8;
+  padding: 1rem 1.3rem;
+  margin-top: 1.1rem;
+  border-radius: 12px;
+}
+.tws-terms span { color: var(--tws-text); font-size: .88rem; line-height: 1.4; }
+.tws-terms strong { display: block; font-size: clamp(1.18rem, 1.8vw, 1.55rem); letter-spacing: -.035em; line-height: 1.4; }
+.tws-buyer-links { margin-top: .85rem; }
+.tws-guide .tws-lead, .tws-bridge {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem,4vw,4rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .96fr);
+}
+.tws-guide .tws-lead { padding-block: clamp(2rem, 4.6vw, 4rem); }
+.tws-lead > img { width: 100%; display: block; height: auto; border-radius: 16px; }
+.tws-guide .tws-lead h1 { letter-spacing: -.034em; font-weight: 670; margin: .65rem 0 1rem; }
+.tws-lead > div > p:not(.tws-kicker) { font-size: 1.08rem; }
+.tws-guide .tws-kicker {
+  font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  margin: 0 0 .6rem; color: var(--tws-link);
+}
+.tws-guide .tws-chapter, .tws-guide .seo-section {
+  border-top: 1px solid var(--tws-line);
+  padding: clamp(1.7rem,4vw,3rem) 0;
+  scroll-margin-top: 115px;
+}
+.tws-chapter > p { max-width: 74ch; }
+.tws-guide .tws-bridge { grid-template-columns: 1fr auto; }
+.tws-checks, .tws-picks {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(1rem,2.4vw,2rem); margin-top: 1.55rem;
+}
+.tws-checks article { border-top: 3px solid #57c6cd; padding-top: 1.1rem; }
+.tws-checks p, .tws-picks p { font-size: 1rem; margin-top: .5rem; }
+.tws-picks img { display: block; width: 100%; aspect-ratio: 1.55; object-fit: contain; height: auto; margin-bottom: 1rem; }
+.tws-guide .seo-image-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.tws-guide .seo-image-grid img { width: 100%; height: auto; max-height: 300px; object-fit: contain; }
+.tws-specs { padding: 1rem 0; border-bottom: 1px solid var(--tws-line); }
+.tws-specs summary { cursor: pointer; color: var(--tws-link); font-weight: 600; }
+.tws-specs .spec-table { min-width: 0; }
+.tws-brief blockquote { color: var(--tws-text); line-height: 1.6; margin: 1.25rem 0; padding: 1.25rem; border-left: 4px solid #57c6cd; background: #f0f7fa; }
+.tws-guide .tws-byline { font-size: .85rem; padding-bottom: 1.75rem; }
+.tws-guide .tws-calc { background: #10243a; border-radius: 18px; padding: clamp(1.15rem, 2.6vw, 2.1rem); color: white; scroll-margin-top: 118px; }
+.tws-guide .tws-calc h2 { color: white; font-size: 1.45rem; }
+.tws-guide .tws-calc p { color: #d5e7ef; font-size: .92rem; margin-top: .4rem; }
+.tws-calc [hidden] { display: none; }
+.tws-inputs { display: grid; grid-template-columns: .86fr 1.25fr .78fr; gap: .75rem; align-items: end; margin-top: 1rem; }
+.tws-inputs label { display: flex; flex-direction: column; font-size: .87rem; line-height: 1.3; color: white; font-weight: 550; }
+.tws-inputs input {
+  width: 100%; min-width: 0; color: #10243a; background: #fff; font: inherit; font-size: 1.15rem;
+  padding: .7rem .6rem; border-radius: 7px; margin-top: .5rem; border: 1px solid #d7e5ec;
+}
+.tws-calc :focus-visible { outline-color: #72edfa; }
+.tws-calc dl { margin: 1.15rem 0 .9rem; font-variant-numeric: tabular-nums; }
+.tws-calc dl div { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; align-items: center; padding: .7rem 0; border-bottom: 1px solid #37506b; }
+.tws-calc dt { font-size: .96rem; color: #e4edf7; }
+.tws-calc dd { margin: 0; font-size: 1.07rem; font-weight: 650; overflow-wrap: anywhere; color: white; }
+.tws-calc #demand { color: #72edfa; font-size: 1.36rem; }
+.tws-guide .tws-calc .tws-calc-note { font-size: .8rem; }
+.tws-guide .tws-calc #stock-error { color: #ffdaae; margin-block: 1rem; }
+.tws-calc button { margin-top: .5rem; background: transparent; color: #8bf5fc; border: 0; padding: .55rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .22em; font-size: .9rem; }
+@media (max-width: 920px) {
+  .tws-terms { grid-template-columns: 1fr 1fr; align-items: end; }
+  .tws-terms .tws-button { grid-column: 1 / -1; }
+  .tws-guide .tws-lead, .tws-guide .tws-bridge { grid-template-columns: 1fr; }
+  .tws-bridge .tws-button { justify-self: start; }
+  .tws-lead > img { max-width: 490px; justify-self: center; }
+}
+@media (max-width: 740px) {
+  .tws-checks, .tws-picks, .tws-guide .seo-image-grid { grid-template-columns: 1fr; }
+  .tws-checks, .tws-picks { gap: 1.5rem; }
+  .seo-page .tws-orders h1, .tws-guide .tws-lead h1 { font-size: 1.85rem !important; }
+  .tws-terms { padding: .85rem; gap: .85rem .75rem; }
+  .tws-terms span { font-size: .8rem; display: block; }
+  .tws-buyer-links { gap: .55rem 1rem; }
+  .tws-buyer-links a { font-size: .88rem; }
+  .tws-lead > div > p:not(.tws-kicker) { font-size: 1rem; }
+  .tws-inputs { gap: .45rem; }
+  .tws-inputs label { font-size: .8rem; }
+  .tws-inputs input { padding: .65rem .3rem; font-size: 1rem; }
+  .tws-calc dt { font-size: .86rem; }
+  .tws-guide .tws-lead { gap: 1.35rem; }
+}
+@media (max-width: 740px) {
+  .site-header:has(+ .tws-guide) .navigation a { padding-inline: .7rem; }
+  .tws-orders .tws-buyer-links { justify-content: space-between; gap: .6rem; }
+  .tws-orders .tws-buyer-links a { font-size: .84rem; }
+  .tws-terms > div { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+  .tws-guide .tws-calc { padding: 1.15rem; }
+}
+
+/* Sample checks and the printable lot record */
+.tws-sample-review .tws-lead h1 {font-size:clamp(2.1rem,3.45vw,3rem);line-height:1.1}
+.tws-sample-review .tws-lead img {max-width:420px;justify-self:center}
+.tws-sample-review .tws-lead .sheet-link {font-size:.9rem;margin-top:1.25rem}
+.tws-outcomes {background:#eef5f6;border-radius:14px;margin-top:1.5rem;padding:1.3rem clamp(1rem,2.5vw,2rem)}
+.tws-outcomes h3 {padding:0 0 .75rem}
+.tws-outcomes details {border-top:1px solid #cfdee4}
+.tws-outcomes summary {padding:.85rem 0;font-weight:650;cursor:pointer;color:#085a65}
+.tws-outcomes details p {margin:0 0 1rem;max-width:79ch}
+.tws-runs,.tws-sheet {display:grid;gap:1.2rem;grid-template-columns:1fr 1fr;margin-top:1.4rem}
+.tws-runs article {padding:1.25rem;background:white;border:1px solid var(--tws-line);border-radius:14px}
+.tws-runs p,.tws-sheet p {margin-top:.4rem}
+.tws-sample-review #anc-samples {margin-top:1.8rem;scroll-margin-top:110px}
+.tws-sample-review .spec-table {min-width:0;width:100%;font-size:1rem}
+.tws-sample-review .sample-note {font-size:.93rem}
+.tws-sheet {grid-template-columns:1.6fr 1fr;align-items:center;background:#10243a;color:white;padding:clamp(1.1rem,3vw,2rem);border-radius:14px}
+.tws-sheet h3 {color:white}
+.tws-sheet p {color:#dfebf6}
+.tws-sheet div+div {display:grid;gap:.9rem;text-align:center}
+.tws-sheet a {color:#a2eeed}
+.tws-sheet a:hover {color:white}
+.tws-guide .tws-sheet .tws-button {background:#96e7df;color:#112c40}
+.tws-guide .tws-sheet .tws-button:hover {background:#bdf4ed}
+@media(max-width:760px){
+ .tws-runs,.tws-sheet {grid-template-columns:1fr}
+ .tws-sample-review .tws-lead img {max-height:225px;object-fit:contain}
+ .tws-sample-review .spec-table :is(th,td) {padding:.62rem .32rem;font-size:.84rem;overflow-wrap:anywhere}
+ .tws-sample-review .spec-table th:first-child {width:30%}
+ .tws-sample-review .tws-lead .tws-actions {gap:.75rem}
+}

@@ -296,6 +296,78 @@ window.talrivoCatalog = [
     "video": "https://www.youtube.com/embed/XMgEENG5Uhc"
   },
   {
+    "model": "HA01",
+    "name": "Hybrid ANC Headphones with Removable Battery",
+    "category": "bluetooth",
+    "label": "Bluetooth Audio",
+    "summary": "The 500 mAh battery sits behind a removable earcup cover. Compare the black battery view with the assembled blue and ivory versions.",
+    "specs": [
+      "Battery · 500 mAh",
+      "Connection · Bluetooth 6.0",
+      "Drivers · 40 mm",
+      "Talk / music · Approx. 40 h"
+    ],
+    "images": [
+      "ha01-black-removable-battery-960.webp",
+      "ha01-blue-797.webp",
+      "ha01-ivory-797.webp"
+    ],
+    "folder": "ha01-bluetooth",
+    "thumbnail": "assets/catalog/ha01-bluetooth/ha01-black-removable-battery-480.webp",
+    "cardTitle": "Hybrid ANC headphones with a removable battery",
+    "cardDetail": "Bluetooth 6.0 · 500 mAh",
+    "page": "bluetooth-headphones/ha01-bluetooth/",
+    "video": null
+  },
+  {
+    "model": "BT03",
+    "name": "Lightweight Bluetooth Headphones",
+    "category": "bluetooth",
+    "label": "Bluetooth Audio",
+    "summary": "A slim headband pairs with 40 mm drivers and colored ear cushions. Compare berry, caramel and mint finishes on the same silver frame.",
+    "specs": [
+      "Talk / music · Approx. 25 h",
+      "Connection · Bluetooth 6.0",
+      "Drivers · 40 mm",
+      "Battery · 300 mAh"
+    ],
+    "images": [
+      "bt03-berry-572.webp",
+      "bt03-caramel-486.webp",
+      "bt03-mint-333.webp"
+    ],
+    "folder": "bt03-bluetooth",
+    "thumbnail": "assets/catalog/bt03-bluetooth/bt03-berry-320.webp",
+    "cardTitle": "Lightweight headphones in three colors",
+    "cardDetail": "40 mm drivers · Approx. 25 h",
+    "page": "bluetooth-headphones/bt03-bluetooth/",
+    "video": null
+  },
+  {
+    "model": "KD001",
+    "name": "Kids’ Foldable Bluetooth Headphones",
+    "category": "bluetooth",
+    "label": "Bluetooth Audio",
+    "summary": "Use Bluetooth 5.4 for wireless listening or the AUX input for a wired connection. The headband folds for storage and the earcups swivel 90°.",
+    "specs": [
+      "Connection · Bluetooth 5.4 + AUX",
+      "Music time · 40 h listed",
+      "Drivers · 40 mm",
+      "Battery · 400 mAh"
+    ],
+    "images": [
+      "kd001-purple-green-960.webp",
+      "kd001-pink-teal-818.webp",
+      "kd001-lime-yellow-909.webp"
+    ],
+    "folder": "kd001-bluetooth",
+    "thumbnail": "assets/catalog/kd001-bluetooth/kd001-purple-green-480.webp",
+    "cardTitle": "Foldable kids’ headphones with Bluetooth and AUX",
+    "cardDetail": "Bluetooth 5.4 · 40 mm drivers",
+    "page": "bluetooth-headphones/kd001-bluetooth/",
+    "video": null
+  },
+  {
     "model": "B7",
     "name": "Bluetooth Over-Ear Headphone",
     "category": "bluetooth",
@@ -2327,6 +2399,34 @@ window.talrivoCatalog = [
       "fit": "Suitable for consumer electronics accessories, mobile phone retail bundles and Type-C audio replacement assortments.",
       "oem": "Available for logo, color, packaging and market-specific accessory-set discussion after model confirmation."
     }
+  },
+  {
+    "model": "T07",
+    "name": "Open-Ear Hook Earbuds",
+    "category": "tws",
+    "label": "TWS Earbuds",
+    "summary": "The curved hook wraps around the ear and leaves the ear canal open. Switch between black and ivory to see how each pair sits in its charging case.",
+    "specs": [
+      "Fit · Open-ear",
+      "Support · Curved ear hooks",
+      "Case · Rounded lid",
+      "Finishes shown · Black and ivory"
+    ],
+    "images": [
+      "t07-black-earhook-1280.webp",
+      "t07-ivory-earhook-1280.webp",
+      "t07-black-open-1280.webp",
+      "t07-ivory-open-1280.webp",
+      "t07-black-case-1280.webp",
+      "t07-ivory-case-1280.webp"
+    ],
+    "folder": "tws-t07",
+    "thumbnail": "assets/catalog/tws-t07/t07-black-earhook-640.webp",
+    "cardTitle": "Open-ear earbuds with curved ear hooks",
+    "cardDetail": "Black and ivory · Charging case",
+    "page": "tws-earbuds/t07/",
+    "video": null,
+    "pageStatus": "specification-pending"
   },
   {
     "model": "TWS042S",

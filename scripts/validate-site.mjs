@@ -162,6 +162,16 @@ function validateCatalogueRoutes() {
   }
   const review = JSON.parse(readFileSync(join(root, 'content/model-page-reviews.json'), 'utf8'));
   const pending = new Set(review.models.filter(model => !model.indexable).map(model => model.folder));
+  // Hand-maintained product pages have the same indexing rules as generated pages.
+  for (const model of review.manualModels) {
+    const item = context.window.talrivoCatalog.find(product => product.folder === model.folder);
+    if (!item || item.page !== model.page || item.model !== model.model || !model.evidence
+        || typeof model.indexable !== 'boolean' || (item.pageStatus === 'specification-pending') !== !model.indexable) {
+      errors.push('Catalogue review mismatch for ' + model.folder);
+      continue;
+    }
+    if (!model.indexable) pending.add(model.folder);
+  }
   const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
   for (const product of context.window.talrivoCatalog || []) {
     if (!product.page) continue;

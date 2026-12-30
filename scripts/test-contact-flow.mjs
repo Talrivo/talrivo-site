@@ -179,6 +179,10 @@ const productRoutes = {
   g941: 'G941 Tri-Mode ANC Gaming Headset',
   g946: 'G946 Tri-Mode RGB Gaming Headset',
   g947: 'G947 Tri-Mode Gaming Headset',
+  ha01: 'HA01 Hybrid ANC Headphones with Removable Battery',
+  bt03: 'BT03 Lightweight Bluetooth Headphones',
+  kd001: 'KD001 Kids’ Foldable Bluetooth Headphones',
+  t07: 'T07 Open-Ear Hook Earbuds',
   b7: 'B7 Bluetooth Over-Ear Headphone',
   b9: 'B9 Bluetooth Over-Ear Headphone',
   b10: 'B10 Bluetooth Over-Ear Headphone',
@@ -648,4 +652,93 @@ for (const consent of [null, 'denied', 'granted']) {
   product.handlers.change();
   assert.equal(ref.value, '');
   assert.equal(run.events.length, 0);
+}
+
+// .form-helper forces display:block, even when the empty note is hidden.
+assert.match(contactHtml, /<p class="form-reassurance" id="contact-reference-note" aria-live="polite" hidden>/);
+for (const [guide, product, key, title] of [
+  ['first-tws-earbuds-order', 'tws-earbuds', 'tws-trial', '1,000-set TWS trial'],
+  ['first-tws-earbuds-order', 'tws-earbuds', 'tws-compare', 'Compare a 1,000-set trial and a 2,000-set standard order for one TWS model'],
+  ['open-ear-tws-earbuds-private-label-buyers', 'earclip09s', 'earclip09s-trial', '1,000-set Earclip09S trial']
+]) {
+  const source = 'https://talrivo.com/insights/' + guide + '/';
+  const href = '/contact/?product=' + product + '&inquiry=rfq&reference=' + key + '#inquiry-form';
+  assert.ok(readFileSync('insights/' + guide + '/index.html', 'utf8').includes(href.replaceAll('&', '&amp;')));
+  const url = 'https://talrivo.com' + href;
+  for (const consent of [null, 'denied', 'granted']) {
+    const {nodes, events, storage} = runContact(url, null, consent);
+    const ref = nodes.get('#contact-product-reference');
+    const note = nodes.get('#contact-reference-note');
+    const message = nodes.get('textarea[name="message"]');
+    const change = (selector, value) => {
+      const field = nodes.get(selector);
+      field.value = value;
+      field.handlers.change();
+    };
+    assert.equal(ref.value, title + ': ' + source);
+    assert.ok(note.textContent.includes(title) && note.textContent.includes('logo is optional'));
+    assert.equal(nodes.get('select[name="quantity"]').value, '', 'Quote context cannot set a purchase quantity');
+    assert.equal(message.value, '');
+    message.value = 'Please confirm the delivery time.';
+    change('select[name="quantity"]', '2,000–2,999 units');
+    assert.equal(Boolean(ref.value), key === 'tws-compare');
+    change('select[name="quantity"]', '3,000–4,999 units');
+    assert.equal(ref.value, '');
+    assert.equal(note.hidden, true);
+    change('select[name="quantity"]', '1,000–1,999 units');
+    assert.ok(ref.value.startsWith(title));
+    change('#contact-inquiry-type', 'Sample request');
+    assert.equal(ref.value, '');
+    assert.equal(note.hidden, true);
+    change('#contact-inquiry-type', 'Quotation request');
+    assert.ok(ref.value.startsWith(title));
+    change('select[name="product"]', productRoutes.g946);
+    assert.equal(ref.value, '');
+    assert.equal(note.textContent, '');
+    assert.equal(message.value, 'Please confirm the delivery time.');
+    assert.equal(events.length, 0);
+    assert.equal(storage.value('talrivoInquirySource'), undefined);
+  }
+  for (const mismatch of [url.replace(product, 'g946'), url.replace('inquiry=rfq', 'inquiry=sample')]) {
+    assert.equal(runContact(mismatch).nodes.get('#contact-product-reference').value, '');
+  }
+}
+console.log('TWS trial and quote comparison passed: source, product, quantity, edits, consent and no lead on opening.');
+
+// Inspection requests must follow the original model and inquiry type.
+for (const [key, intent, ref, section] of [
+  ['tws-tws042s', 'sample', 'tws-playback', 'runtime'],
+  ['tws-tws057', 'sample', 'tws-playback', 'runtime'],
+  ['tws-earbuds', 'rfq', 'tws-batch', 'batch-check']
+]) {
+  const path = 'insights/compare-tws-earbuds-private-label-sampling/';
+  const href = '/contact/?product=' + key + '&inquiry=' + intent + '&reference=' + ref + '#inquiry-form';
+  assert.ok(readFileSync(path + 'index.html', 'utf8').includes(href.replaceAll('&', '&amp;')));
+  for (const consent of [null, 'denied', 'granted']) {
+    const {nodes} = runContact('https://talrivo.com' + href, null, consent);
+    const product = nodes.get('select[name="product"]');
+    const inquiry = nodes.get('#contact-inquiry-type');
+    const reference = nodes.get('#contact-product-reference');
+    const message = nodes.get('textarea[name="message"]');
+    const label = inquiry.value;
+    assert.equal(product.value, productRoutes[key]);
+    assert.equal(label, intent === 'rfq' ? 'Quotation request' : 'Sample request');
+    assert.ok(reference.value.endsWith(path + '#' + section));
+    assert.equal(nodes.get('select[name="quantity"]').value, '');
+    assert.equal(message.value, '');
+    message.value = 'My own question';
+    product.value = productRoutes.g936;
+    product.handlers.change();
+    assert.equal(reference.value, '');
+    product.value = productRoutes[key];
+    product.handlers.change();
+    assert.ok(reference.value.endsWith(path + '#' + section));
+    inquiry.value = 'Quick product question';
+    inquiry.handlers.change();
+    assert.equal(reference.value, '');
+    assert.equal(nodes.get('#contact-reference-note').hidden, true);
+    assert.equal(message.value, 'My own question');
+    const wrong = runContact('https://talrivo.com' + href.replace('product=' + key, 'product=g936'), null, consent);
+    assert.equal(wrong.nodes.get('#contact-product-reference').value, '');
+  }
 }

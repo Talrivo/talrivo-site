@@ -24,6 +24,33 @@ if (contactForm) {
   const productReference = document.querySelector("#contact-product-reference");
   const referenceNote = document.querySelector("#contact-reference-note");
   const inquiryReferences = {
+    "tws-playback": {
+      type: "tws-check", products: ["tws-tws042s", "tws-tws057"], intent: "sample",
+      title: "Single-charge playback and charging checks",
+      prompt: "Please confirm sample cost, separate left and right charging checks and playback time with ANC on and off.",
+      url: "https://talrivo.com/insights/compare-tws-earbuds-private-label-sampling/#runtime"
+    },
+    "tws-batch": {
+      type: "tws-check", products: ["tws-earbuds"], intent: "rfq",
+      title: "Pre-shipment TWS charging inspection",
+      prompt: "Please quote the order and list inspection costs, carton sampling, left and right readings and retest terms separately.",
+      url: "https://talrivo.com/insights/compare-tws-earbuds-private-label-sampling/#batch-check"
+    },
+    "tws-trial": {
+      type: "tws-quote", product: "tws-earbuds",
+      title: "1,000-set TWS trial",
+      url: "https://talrivo.com/insights/first-tws-earbuds-order/"
+    },
+    "earclip09s-trial": {
+      type: "tws-quote", product: "earclip09s",
+      title: "1,000-set Earclip09S trial",
+      url: "https://talrivo.com/insights/open-ear-tws-earbuds-private-label-buyers/"
+    },
+    "tws-compare": {
+      type: "tws-quote", product: "tws-earbuds",
+      title: "Compare a 1,000-set trial and a 2,000-set standard order for one TWS model",
+      url: "https://talrivo.com/insights/first-tws-earbuds-order/"
+    },
     "first-models": {title: "First order: 3 models in one shared color, 1,000 units each", type: "guide", url: "https://talrivo.com/audio-products-for-distributors/#assortment-checks", prompt: "List three models, one shared color and your destination."},
     "first-colors": {title: "First order: 1 model in three colors, 1,000 units per color", type: "guide", url: "https://talrivo.com/audio-products-for-distributors/#assortment-checks", prompt: "List one model, three colors and your destination."},
     "model-shortlist": {
@@ -205,6 +232,10 @@ if (contactForm) {
     g936: "G936 Lightweight Gaming Headset",
     g926: "G926 Wireless Gaming Headset",
     g947: "G947 Tri-Mode Gaming Headset",
+    ha01: "HA01 Hybrid ANC Headphones with Removable Battery",
+    bt03: "BT03 Lightweight Bluetooth Headphones",
+    kd001: "KD001 Kids’ Foldable Bluetooth Headphones",
+    t07: "T07 Open-Ear Hook Earbuds",
     b7: "B7 Bluetooth Over-Ear Headphone",
     b9: "B9 Bluetooth Over-Ear Headphone",
     b10: "B10 Bluetooth Over-Ear Headphone",
@@ -279,12 +310,26 @@ if (contactForm) {
   const selectedInquiry = Object.hasOwn(inquirySelections, inquiryKey) ? inquirySelections[inquiryKey] : null;
   // Configuration is a current product choice; a guide/video remains source context.
   const isSplitOrder = ["first-models", "first-colors"].includes(referenceKey);
-  const getActiveReference = () => isSplitOrder
-    ? (productInterest.value === productSelections["gaming-headsets"] && inquiryType.value === inquirySelections.rfq ? selectedReference : null)
-    : selectedReference?.type === "configuration"
-    && (productInterest.value !== productSelections.g946
-      || (referenceKey === "g946-compare-packages" && inquiryType.value !== inquirySelections.rfq))
-    ? null : selectedReference;
+  const quantity = contactForm.querySelector('select[name="quantity"]');
+  const getActiveReference = () => {
+    const isQuote = inquiryType.value === inquirySelections.rfq;
+    if (selectedReference?.type === "tws-check") {
+      const matches = selectedReference.products.includes(productKey) && inquiryKey === selectedReference.intent
+        && productInterest.value === productSelections[productKey] && inquiryType.value === inquirySelections[inquiryKey];
+      return matches ? selectedReference : null;
+    }
+    if (selectedReference?.type === "tws-quote") {
+      // Only a deliberate quote link carries a trial size. Never use sales forecasts.
+      const product = selectedReference.product;
+      if (productKey !== product || inquiryKey !== "rfq" || !isQuote || productInterest.value !== productSelections[product]) return null;
+      if (quantity.value && quantity.value !== "1,000–1,999 units"
+        && !(referenceKey === "tws-compare" && quantity.value === "2,000–2,999 units")) return null;
+    }
+    if (isSplitOrder && (productInterest.value !== productSelections["gaming-headsets"] || !isQuote)) return null;
+    if (selectedReference?.type === "configuration" && (productInterest.value !== productSelections.g946
+      || (referenceKey === "g946-compare-packages" && !isQuote))) return null;
+    return selectedReference;
+  };
   const requirements = contactForm.querySelector('textarea[name="message"]');
   const help = document.querySelector("#model-reference-help");
   const defaultHelp = help.textContent;
@@ -292,6 +337,17 @@ if (contactForm) {
   const updateBuyerPrompt = () => {
     const product = productInterest.value;
     const quote = [inquirySelections.rfq, inquirySelections.oem].includes(inquiryType.value);
+    const modelPrompts = {
+      [productSelections.ha01]: "Please quote HA01 and confirm spare battery options and playback time with ANC on.",
+      [productSelections.bt03]: "Please quote BT03 and confirm headphone weight and available cushion colors.",
+      [productSelections.kd001]: "Please quote KD001 and share the Bluetooth and AUX output test conditions.",
+      [productSelections.t07]: "Please quote T07 and confirm the Bluetooth version, single-charge playtime and case capacity."
+    };
+    if (quote && modelPrompts[product]) {
+      help.textContent = "Add your order quantity, destination and packaging needs. The example below is optional.";
+      requirements.placeholder = modelPrompts[product];
+      return;
+    }
     if (quote && product === "Wireless Gaming Headset Series") {
       help.textContent = "No model number needed. Include your quantity, destination and target devices. Tell us if you need a logo or custom packaging.";
       requirements.placeholder = "Example: 3,000 sets for Germany, PC and PS5, with our logo. Please list unit price, receiver, packaging cost and lead time.";
@@ -309,6 +365,16 @@ if (contactForm) {
   const refreshReference = () => {
     updateBuyerPrompt();
     const reference = getActiveReference();
+    if (reference?.type === "tws-check") {
+      help.textContent = "Add your destination and quantity. Include any test conditions or open questions.";
+      requirements.placeholder = reference.prompt;
+    }
+    if (reference?.type === "tws-quote") {
+      help.textContent = "Tell us your destination, preferred model or features, and whether you want your logo. Packaging can be quoted separately.";
+      requirements.placeholder = referenceKey === "tws-compare"
+        ? "Please compare both quantities for the same model and color. List price per set, logo cost and lead time for each."
+        : "Please quote 1,000 sets with our logo. What are the sample cost and production time?";
+    }
     if (isSplitOrder && reference) {
       help.textContent = reference.prompt;
       requirements.placeholder = referenceKey === "first-models"
@@ -321,13 +387,20 @@ if (contactForm) {
       ? " G946 package to confirm: Headset Only or the same headset with a wireless charging dock." : "";
     const shortlistNote = models.length
       ? `Requested wireless models: ${modelCodes}.${packageNote} Confirm the exact sample versions and included accessories.` : "";
-    const note = reference && referenceKey !== "model-shortlist"
-      ? reference.type === "configuration"
-        ? `Configuration: ${reference.title}. ${reference.prompt}`
-        : reference.type === "guide"
-          ? `Guide reference: ${reference.title}. ${reference.prompt || "Please include your headset version, target device and USB or 3.5mm connection question."}`
-          : `Video reference: ${reference.title}. Please include the timestamp of the headset you are interested in.`
-      : "";
+    let note = "";
+    if (reference && referenceKey !== "model-shortlist") {
+      if (reference.type === "tws-check") {
+        note = "Requested review · " + reference.title + ".";
+      } else if (reference.type === "tws-quote") {
+        note = "Quote request · " + reference.title + ". Your logo is optional.";
+      } else if (reference.type === "configuration") {
+        note = `Configuration: ${reference.title}. ${reference.prompt}`;
+      } else if (reference.type === "guide") {
+        note = `Guide reference: ${reference.title}. ${reference.prompt || "Please include your headset version, target device and USB or 3.5mm connection question."}`;
+      } else {
+        note = `Video reference: ${reference.title}. Please include the timestamp of the headset you are interested in.`;
+      }
+    }
     referenceNote.textContent = [note, shortlistNote, unconfirmedProduct
       ? `Product reference from your link: ${unconfirmedProduct}. The model and availability have not been confirmed; please describe what you need below.` : ""]
       .filter(Boolean).join(" ");
@@ -404,6 +477,7 @@ if (contactForm) {
   populateAttribution();
   productInterest.addEventListener("change", refreshReference);
   inquiryType.addEventListener("change", refreshReference);
+  if (selectedReference?.type === "tws-quote") quantity.addEventListener("change", refreshReference);
 
   if (params.get("sent") === "1") {
     status.textContent = "If you just submitted an inquiry, please check your email for confirmation. This page cannot verify delivery from the URL alone.";

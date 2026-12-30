@@ -428,7 +428,7 @@ assert.ok(category.includes('../insights/gaming-headset-import-documents-checkli
 
 for (const file of ['index.html', 'private-label-audio-products/index.html']) {
   const source = readFileSync(file, 'utf8');
-  const policy = 'The standard MOQ is 2,000 units for G946 and 3,000 units per model for all other products. Custom packaging starts at 3,000 units per model, including G946. Ask about a 1,000-unit trial with your logo.';
+  const policy = 'The standard MOQ is 2,000 sets per TWS earbud model, 2,000 units for G946 and 3,000 units per model for other products. Ask about a 1,000-unit trial with your logo. Custom packaging starts at 3,000 units per gaming headset model, including G946.';
   const faq = [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap(([, raw]) => { const data = JSON.parse(raw); return data['@graph'] ?? [data]; })
     .find(item => item['@type'] === 'FAQPage');

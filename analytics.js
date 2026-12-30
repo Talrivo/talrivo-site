@@ -274,10 +274,15 @@
       "/insights/private-label-gaming-headset-rfq-checklist/",
       "/insights/in-ear-vs-open-ear-tws-earbuds-private-label/",
       "/insights/compare-tws-earbuds-private-label-sampling/",
-      "/insights/open-ear-tws-earbuds-private-label-buyers/"
+      "/insights/open-ear-tws-earbuds-private-label-buyers/",
+      "/insights/first-tws-earbuds-order/"
     ];
     // Explicit published routes keep unknown URLs and buyer text outside resource tracking.
     const audioModelPages = [
+      "/bluetooth-headphones/ha01-bluetooth/",
+      "/bluetooth-headphones/bt03-bluetooth/",
+      "/bluetooth-headphones/kd001-bluetooth/",
+      "/tws-earbuds/t07/",
       "/bluetooth-headphones/b10-bluetooth/",
       "/bluetooth-headphones/b7-bluetooth/",
       "/bluetooth-headphones/b9-bluetooth/",
@@ -340,6 +345,10 @@
       "/assets/certificates/sit240719190301-red.pdf": "red_document",
       "/assets/certificates/sit240719190302r-rohs.pdf": "rohs_document",
       "/product-comparison/": "model_comparison",
+      "/insights/compare-tws-earbuds-private-label-sampling/": "tws_sample_tests",
+      "/assets/downloads/tws-charging-and-playback-check.pdf": "tws_inspection_sheet_pdf",
+      "/insights/first-tws-earbuds-order/": "tws_first_order",
+      "/insights/open-ear-tws-earbuds-private-label-buyers/": "tws_open_ear_guide",
       [sampleReviewPath]: "sample_review_guide",
       "/sample-request/": "sample_guide",
       "/contact/": "inquiry_form"

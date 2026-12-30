@@ -10,8 +10,8 @@ const review = JSON.parse(readFileSync('content/model-page-reviews.json', 'utf8'
 const sizes = JSON.parse(readFileSync('content/model-page-image-sizes.json', 'utf8'));
 const products = catalogue.filter(p => (['wireless', 'wired'].includes(p.category) && /^G\d+/.test(p.model))
   || ['bluetooth', 'tws'].includes(p.category));
-assert.equal(products.length, 52);
-assert.equal(new Set(products.map(p => p.page)).size, 52);
+assert.equal(products.length, 56);
+assert.equal(new Set(products.map(p => p.page)).size, 56);
 assert.equal(review.models.length, 39);
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 for (const model of ['TWS016','TWS017','TWS019','TWS056','TWS058','OWS035']) {
@@ -32,6 +32,30 @@ for (const product of products) {
   const html = readFileSync(`${product.page}index.html`, 'utf8');
   assert.ok(html.includes(`href="https://talrivo.com/${product.page}"`));
 }
+for (const [model, numViews] of [['HA01', 3], ['BT03', 3], ['KD001', 3], ['T07', 6]]) {
+  const product = products.find(p => p.model === model);
+  const html = readFileSync(product.page + 'index.html', 'utf8');
+  const indexed = model !== 'T07';
+  assert.equal(product.images.length, numViews);
+  assert.equal(new Set(product.images).size, numViews);
+  assert.equal((html.match(/<a href="\.\.\/\.\.\/assets\/catalog\//g) || []).length, numViews);
+  for (const img of product.images) {
+    const path = 'assets/catalog/' + product.folder + '/' + img;
+    assert.ok(html.includes('../../' + path) && statSync(path).size < 160000, path);
+  }
+  assert.ok(statSync(product.thumbnail).size < 65000);
+  assert.ok(contact.includes('<option>' + esc(routes[model.toLowerCase()]) + '</option>'));
+  assert.equal(routes[model.toLowerCase()], model + ' ' + product.name);
+  assert.equal(html.includes('content="noindex, follow"'), !indexed);
+  assert.equal(sitemap.includes('<loc>https://talrivo.com/' + product.page + '</loc>'), indexed);
+  assert.equal(llms.includes('https://talrivo.com/' + product.page), indexed);
+  for (const path of ['products/', product.page.split('/')[0] + '/', 'site-map/']) {
+    assert.ok(readFileSync(path + 'index.html', 'utf8').includes('href="../' + product.page + '"'));
+  }
+  if (model === 'T07') assert.doesNotMatch(html, /SANSUI|\d+\s?mAh|Bluetooth \d|IPX\d|\d+\s?hours/i);
+  if (model === 'KD001') assert.match(html, /do not establish a maximum listening level/);
+}
+
 const titles = new Set();
 let pending = 0;
 for (const model of review.models) {
@@ -149,7 +173,7 @@ assert.match(twsHtmlByModel.get('TWS057'), /Do not open or service a case based 
 assert.match(twsHtmlByModel.get('TWS029'), /this reviewed record does not identify TWS029 as an ANC model/);
 assert.match(twsHtmlByModel.get('TWS029'), /do not establish wearing retention/);
 const twsCategory = readFileSync('tws-earbuds/index.html', 'utf8');
-assert.ok(twsCategory.includes('<title>TWS Earbuds Manufacturer for Private Labels | TALRIVO</title>'));
+assert.ok(twsCategory.includes('<title>TWS Earbuds Manufacturer | 1,000-Set Logo Trial | TALRIVO</title>'));
 const listedOptions = twsCategory.match(/<div class="seo-grid" id="listed-configurations">([\s\S]*?)<\/div>/)[1];
 const optionLinks = [...listedOptions.matchAll(/<h3><a class="text-action" href="([^"]+)">([^<]+)<\/a><\/h3>/g)]
   .map(([, path, name]) => ({ name, url: `https://talrivo.com/tws-earbuds/${path}` }));
@@ -248,4 +272,4 @@ for (const [file, category] of [
   }
 }
 execFileSync(process.execPath, ['scripts/build-model-pages.mjs', 'all', '--check'], { stdio: 'inherit' });
-console.log('Model page checks passed: 26 G-Series versions, 3 Bluetooth and 27 TWS/open-ear pages; distinct routes, matching inquiry options and six gated references.');
+console.log('Model page checks passed: 28 G-Series versions, 6 Bluetooth and 22 TWS/open-ear pages; distinct routes, matching inquiry options and seven gated references.');
