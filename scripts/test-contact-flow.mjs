@@ -379,7 +379,8 @@ console.log(`Contact flow checks passed: ${Object.keys(productRoutes).length} pr
 for (const [reference, title, inquiry, expected] of [
   ['sample-evaluation-guide', 'Gaming headset sample evaluation checklist', 'sample', 'Sample request'],
   ['receiver-setup-guide', 'USB-A and USB-C gaming headset receiver guide', 'quick-question', 'Quick product question'],
-  ['connection-comparison-guide', '2.4GHz versus Bluetooth gaming headset comparison', 'compare', 'Model comparison']
+  ['connection-comparison-guide', '2.4GHz versus Bluetooth gaming headset comparison', 'compare', 'Model comparison'],
+  ['connection-comparison-guide', '2.4GHz versus Bluetooth gaming headset comparison', 'rfq', 'Quotation request']
 ]) {
   for (const consent of [null, 'denied', 'granted']) {
     const guide = runContact(`https://talrivo.com/contact/?product=wireless-gaming-headsets&inquiry=${inquiry}&reference=${reference}`, null, consent);
