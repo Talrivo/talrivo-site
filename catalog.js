@@ -356,12 +356,12 @@ window.talrivoCatalog = [
       "Battery · 400 mAh"
     ],
     "images": [
-      "kd001-purple-green-960.webp",
+      "kd001-lime-yellow-909.webp",
       "kd001-pink-teal-818.webp",
-      "kd001-lime-yellow-909.webp"
+      "kd001-purple-green-960.webp"
     ],
     "folder": "kd001-bluetooth",
-    "thumbnail": "assets/catalog/kd001-bluetooth/kd001-purple-green-480.webp",
+    "thumbnail": "assets/catalog/kd001-bluetooth/kd001-lime-yellow-909.webp",
     "cardTitle": "Foldable kids’ headphones with Bluetooth and AUX",
     "cardDetail": "Bluetooth 5.4 · 40 mm drivers",
     "page": "bluetooth-headphones/kd001-bluetooth/",
