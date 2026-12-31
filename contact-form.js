@@ -365,6 +365,15 @@ if (contactForm) {
   const refreshReference = () => {
     updateBuyerPrompt();
     const reference = getActiveReference();
+    if (reference?.type === "configuration" && productInterest.value === productSelections.g946
+        && [inquirySelections.rfq, inquirySelections.oem].includes(inquiryType.value)) {
+      help.textContent = "Include the quantity, packaging and destination. For U.S. delivery, add a ZIP code for a freight estimate.";
+      requirements.placeholder = referenceKey === "g946-compare-packages"
+        ? "Please quote the same quantity with and without the dock. List the unit price, included accessories and freight for each. Are import duties included?"
+        : referenceKey === "g946-headset-only"
+          ? "Please quote G946 without the dock. List the receiver and cables included, unit price, freight and lead time."
+          : "Please quote G946 with the charging dock. Is a power adapter included? List the unit price, freight and lead time.";
+    }
     if (reference?.type === "tws-check") {
       help.textContent = "Add your destination and quantity. Include any test conditions or open questions.";
       requirements.placeholder = reference.prompt;

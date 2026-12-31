@@ -636,6 +636,14 @@ assert.equal(question.value, 'Keep my brief');
 
 // A G946 price comparison is a single RFQ, not a request for two samples.
 for (const consent of [null, 'denied', 'granted']) {
+  for (const [key, expected] of [
+    ['g946-headset-only', /G946 without the dock/],
+    ['g946-wireless-charging-dock', /G946 with the charging dock/]
+  ]) {
+    const quote = runContact(`https://talrivo.com/contact/?product=g946&inquiry=rfq&reference=${key}`, null, consent);
+    assert.match(quote.nodes.get('textarea[name="message"]').placeholder, expected);
+    assert.equal(quote.events.length, 0);
+  }
   const run = runContact('https://talrivo.com/contact/?product=g946&inquiry=rfq&reference=g946-compare-packages', null, consent);
   const ref = run.nodes.get('#contact-product-reference');
   const type = run.nodes.get('#contact-inquiry-type');
@@ -643,15 +651,23 @@ for (const consent of [null, 'denied', 'granted']) {
   assert.equal(type.value, 'Quotation request');
   assert.match(ref.value, /G946 price comparison with and without the dock/);
   assert.match(run.nodes.get('#contact-reference-note').textContent, /same quantity/);
+  const message = run.nodes.get('textarea[name="message"]');
+  assert.match(message.placeholder, /same quantity with and without the dock/);
+  assert.match(run.nodes.get('#model-reference-help').textContent, /ZIP code/);
   type.value = 'Sample request';
   type.handlers.change();
   assert.equal(ref.value, '');
+  const sample = runContact('https://talrivo.com/contact/?product=g946&inquiry=sample', null, consent);
+  assert.equal(message.placeholder, sample.nodes.get('textarea[name="message"]').placeholder);
+  assert.equal(run.nodes.get('#model-reference-help').textContent, sample.nodes.get('#model-reference-help').textContent);
   type.value = 'Quotation request';
   type.handlers.change();
   assert.match(ref.value, /G946 price comparison/);
   product.value = 'G938 Wireless Gaming Headset';
   product.handlers.change();
   assert.equal(ref.value, '');
+  assert.doesNotMatch(message.placeholder, /with and without the dock/);
+  assert.doesNotMatch(run.nodes.get('#model-reference-help').textContent, /ZIP code/);
   assert.equal(run.events.length, 0);
 }
 
