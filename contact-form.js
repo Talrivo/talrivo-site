@@ -325,7 +325,7 @@ if (contactForm) {
       if (quantity.value && quantity.value !== "1,000–1,999 units"
         && !(referenceKey === "tws-compare" && quantity.value === "2,000–2,999 units")) return null;
     }
-    if (isSplitOrder && (productInterest.value !== productSelections["gaming-headsets"] || !isQuote)) return null;
+    if (isSplitOrder && ((quantity.value && quantity.value !== "3,000–4,999 units") || productInterest.value !== productSelections["gaming-headsets"] || !isQuote)) return null;
     if (selectedReference?.type === "configuration" && (productInterest.value !== productSelections.g946
       || (referenceKey === "g946-compare-packages" && !isQuote))) return null;
     return selectedReference;
@@ -477,7 +477,7 @@ if (contactForm) {
   populateAttribution();
   productInterest.addEventListener("change", refreshReference);
   inquiryType.addEventListener("change", refreshReference);
-  if (selectedReference?.type === "tws-quote") quantity.addEventListener("change", refreshReference);
+  if (isSplitOrder || selectedReference?.type === "tws-quote") quantity.addEventListener("change", refreshReference);
 
   if (params.get("sent") === "1") {
     status.textContent = "If you just submitted an inquiry, please check your email for confirmation. This page cannot verify delivery from the URL alone.";
