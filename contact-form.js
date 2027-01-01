@@ -24,6 +24,18 @@ if (contactForm) {
   const productReference = document.querySelector("#contact-product-reference");
   const referenceNote = document.querySelector("#contact-reference-note");
   const inquiryReferences = {
+    "ha01-spare": {
+      type: "battery-quote", products: ["ha01"], intent: "rfq",
+      title: "HA01 earcup battery and spare parts",
+      prompt: "Please quote HA01 and its 500 mAh earcup battery separately. Who can replace it and what tools are needed?",
+      url: "https://talrivo.com/insights/headphones-earbuds-battery-replacement/#ha01"
+    },
+    "tws057-spare": {
+      type: "battery-quote", products: ["tws-tws057"], intent: "rfq",
+      title: "TWS057 charging case battery and spare parts",
+      prompt: "Please quote TWS057 and its 300 mAh case battery separately. Can you share the user replacement instructions?",
+      url: "https://talrivo.com/insights/headphones-earbuds-battery-replacement/#tws057"
+    },
     "tws-playback": {
       type: "tws-check", products: ["tws-tws042s", "tws-tws057"], intent: "sample",
       title: "Single-charge playback and charging checks",
@@ -313,7 +325,7 @@ if (contactForm) {
   const quantity = contactForm.querySelector('select[name="quantity"]');
   const getActiveReference = () => {
     const isQuote = inquiryType.value === inquirySelections.rfq;
-    if (selectedReference?.type === "tws-check") {
+    if (selectedReference?.type === "tws-check" || selectedReference?.type === "battery-quote") {
       const matches = selectedReference.products.includes(productKey) && inquiryKey === selectedReference.intent
         && productInterest.value === productSelections[productKey] && inquiryType.value === inquirySelections[inquiryKey];
       return matches ? selectedReference : null;
@@ -374,6 +386,10 @@ if (contactForm) {
           ? "Please quote G946 without the dock. List the receiver and cables included, unit price, freight and lead time."
           : "Please quote G946 with the charging dock. Is a power adapter included? List the unit price, freight and lead time.";
     }
+    if (reference?.type === "battery-quote") {
+      help.textContent = "Add your destination, product quantity and how many spare batteries you need, if known.";
+      requirements.placeholder = reference.prompt;
+    }
     if (reference?.type === "tws-check") {
       help.textContent = "Add your destination and quantity. Include any test conditions or open questions.";
       requirements.placeholder = reference.prompt;
@@ -398,7 +414,9 @@ if (contactForm) {
       ? `Requested wireless models: ${modelCodes}.${packageNote} Confirm the exact sample versions and included accessories.` : "";
     let note = "";
     if (reference && referenceKey !== "model-shortlist") {
-      if (reference.type === "tws-check") {
+      if (reference.type === "battery-quote") {
+        note = "Quote request · " + reference.title + ". Include separate prices, compatible part number, spare MOQ, lead time and supply period.";
+      } else if (reference.type === "tws-check") {
         note = "Requested review · " + reference.title + ".";
       } else if (reference.type === "tws-quote") {
         note = "Quote request · " + reference.title + ". Your logo is optional.";
@@ -417,6 +435,7 @@ if (contactForm) {
     referenceNote.hidden = !referenceNote.textContent;
     productReference.value = [
       catalogueModel && productInterest.value === productSelections["wired-gaming-headsets"] ? `Selected catalogue product: ${catalogueModel}` : "",
+      reference?.type === "battery-quote" ? note : "",
       reference ? `${reference.title}: ${reference.url}` : "",
       models.length ? `Requested wireless models: ${modelCodes}.${packageNote}` : "",
       unconfirmedProduct ? `Unconfirmed product reference from link: ${unconfirmedProduct}` : ""
