@@ -300,9 +300,9 @@ window.talrivoCatalog = [
     "name": "Hybrid ANC Headphones with Removable Battery",
     "category": "bluetooth",
     "label": "Bluetooth Audio",
-    "summary": "The 500 mAh battery sits behind a removable earcup cover. Compare the black battery view with the assembled blue and ivory versions.",
+    "summary": "The battery sits behind the earcup cover. When it wears out, the battery can be replaced separately.",
     "specs": [
-      "Battery · 500 mAh",
+      "Battery · Removable",
       "Connection · Bluetooth 6.0",
       "Drivers · 40 mm",
       "Talk / music · Approx. 40 h"
@@ -315,9 +315,9 @@ window.talrivoCatalog = [
     "folder": "ha01-bluetooth",
     "thumbnail": "assets/catalog/ha01-bluetooth/ha01-black-removable-battery-480.webp",
     "cardTitle": "Hybrid ANC headphones with a removable battery",
-    "cardDetail": "Bluetooth 6.0 · 500 mAh",
+    "cardDetail": "Bluetooth 6.0 · 40 mm drivers",
     "page": "bluetooth-headphones/ha01-bluetooth/",
-    "video": null
+    "video": "assets/catalog/ha01-bluetooth/ha01-removable-battery.mp4"
   },
   {
     "model": "BT03",
