@@ -201,7 +201,7 @@ assert.equal(new Set(hubDescriptions).size, 1);
 const hubSchemas = [...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json));
 const hubCollection = hubSchemas.find(schema => schema['@type'] === 'CollectionPage');
-assert.equal(hubCollection.dateModified, '2026-12-30');
+assert.equal(hubCollection.dateModified, '2027-01-01');
 assert.equal(hubCollection.description, hubDescriptions[0]);
 const topicIds = ['connection-guides', 'sound-comfort-guides', 'quote-guides', 'sample-guides', 'model-comparisons', 'earbud-guides'];
 const topicSections = [...index.matchAll(/<section class="seo-section guide-topic" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
@@ -211,18 +211,23 @@ assert.ok(index.indexOf('class="guide-topic-nav"') < index.indexOf('id="buyer-wo
 assert.deepEqual([...topicNav.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id), topicIds);
 const topicCards = topicSections.flatMap(([, , section]) => [...section.matchAll(/<article><h3><a class="text-action" href="([^"]+)">([^<]+)<\/a><\/h3>/g)]
   .map(([, href, name]) => ({ name, url: new URL(href, hubUrl).href })));
-assert.equal(topicCards.length, 23);
-assert.equal(new Set(topicCards.map(card => new URL(card.url).pathname)).size, 23, 'List each guide once in the topic groups');
+assert.equal(topicCards.length, 24);
+assert.equal(new Set(topicCards.map(card => new URL(card.url).pathname)).size, 24, 'List each guide once in the topic groups');
 const hubItems = hubCollection.mainEntity.itemListElement;
-assert.equal(hubItems.length, 36);
+assert.equal(hubItems.length, 37);
+assert.equal(hubItems[19].url, hubUrl + 'headphones-earbuds-battery-replacement/');
+const batteryGuide = readFileSync('insights/headphones-earbuds-battery-replacement/index.html', 'utf8');
+for (const fact of ['500 mAh · Earcup battery', '300 mAh · Case battery', 'each earbud has a separate 35 mAh cell', 'user-replaceable charging case battery', 'id="sample"', 'id="compare-costs"']) {
+  assert.ok(batteryGuide.toLowerCase().includes(fact.toLowerCase()), fact);
+}
 const answerPaths = [...index.matchAll(/href="([^."][^"]+)\/">\s*<small>/g)].map(m => m[1]);
 assert.equal(answerPaths.length, 4);
-assert.deepEqual(hubItems.slice(32).map(item => item.url), answerPaths.map(path => hubUrl + path + '/'));
+assert.deepEqual(hubItems.slice(33).map(item => item.url), answerPaths.map(path => hubUrl + path + '/'));
 const answerLinks = [...index.matchAll(/href="\.\.\/([^"]+)#buyer-check"/g)];
 assert.equal(new Set(answerLinks.map(m => m[1])).size, 10);
 for (const [, path] of answerLinks) assert.ok(readFileSync(path + 'index.html', 'utf8').includes('id="buyer-check"'));
-assert.deepEqual(hubItems.map(item => item.position), Array.from({ length: 36 }, (_, i) => i + 1));
-assert.deepEqual(hubItems.slice(0, 23).map(({ name, url }) => ({ name, url })), topicCards);
+assert.deepEqual(hubItems.map(item => item.position), Array.from({ length: 37 }, (_, i) => i + 1));
+assert.deepEqual(hubItems.slice(0, 24).map(({ name, url }) => ({ name, url })), topicCards);
 assert.equal(new Set(hubItems.map(item => item.url)).size, hubItems.length);
 for (const target of [
   'wireless-gaming-headset-microphone-noise-test-checklist/#anc-enc',
@@ -232,7 +237,7 @@ for (const target of [
 ]) assert.ok(index.includes(`href="${target}"`));
 assert.ok(index.includes('class="button primary" href="compare-wired-wireless-gaming-headsets/"'));
 assert.ok(index.includes('href="../contact/?product=audio-products&amp;inquiry=rfq#inquiry-form"'));
-assert.ok(demandSitemap.includes(`<loc>${hubUrl}</loc>\n    <lastmod>2026-12-30</lastmod>`));
+assert.ok(demandSitemap.includes(`<loc>${hubUrl}</loc>\n    <lastmod>2027-01-01</lastmod>`));
 assert.ok(demandLlms.includes(`[Insights](${hubUrl}):`));
 assert.doesNotMatch(index, /For GEO|guaranteed to increase clicks|zero latency/i);
 const videoSection = index.match(/<section[^>]*id="product-videos"[\s\S]*?<\/section>/)[0];
@@ -240,8 +245,8 @@ assert.ok(index.includes('href="#product-videos">Watch Headset Videos</a>'));
 assert.equal((videoSection.match(/<article>/g) || []).length, 9);
 assert.ok(videoSection.includes('href="../videos/g938-phone-setup-controls/"'));
 assert.ok(videoSection.includes('completed pairing is not clearly visible'));
-assert.equal(hubItems[26].url, 'https://talrivo.com/videos/g938-phone-setup-controls/');
-console.log('Insights hub checks passed: six topic routes, 23 distinct guides, nine video resources, aligned collection data and a direct hands-on demo entry.');
+assert.equal(hubItems[27].url, 'https://talrivo.com/videos/g938-phone-setup-controls/');
+console.log('Insights hub checks passed: six topic routes, 24 distinct guides, nine video resources, aligned collection data and a direct hands-on demo entry.');
 
 const channelCases = [
   ['audio-products-for-distributors', 'Wholesale Gaming Headsets for Distributors | TALRIVO', 'assortment-checks'],
@@ -540,8 +545,8 @@ assert.ok(sample.includes('packing list before approval'));
 assert.doesNotMatch(sample, /No\. Packaging should be discussed after/);
 
 // A product film should lead to model evidence and configuration review, not imply a test.
-assert.equal(hubItems[23].url, 'https://talrivo.com/gaming-headsets/g946-rgb/#style-video');
-assert.equal(hubItems[23].name, 'G946 brand film and charging-dock configurations');
+assert.equal(hubItems[24].url, 'https://talrivo.com/gaming-headsets/g946-rgb/#style-video');
+assert.equal(hubItems[24].name, 'G946 brand film and charging-dock configurations');
 const g946VideoCard = [...videoSection.matchAll(/<article>[\s\S]*?<\/article>/g)][0][0];
 for (const target of ['../gaming-headsets/g946-rgb/#style-video',
   '../gaming-headsets/g946-rgb/#sample-configuration', 'https://youtu.be/sEeuIEnkcrQ']) {

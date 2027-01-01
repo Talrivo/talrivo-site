@@ -724,11 +724,13 @@ console.log('TWS trial and quote comparison passed: source, product, quantity, e
 
 // Inspection requests must follow the original model and inquiry type.
 for (const [key, intent, ref, section] of [
+  ['ha01', 'rfq', 'ha01-spare', 'ha01'],
+  ['tws-tws057', 'rfq', 'tws057-spare', 'tws057'],
   ['tws-tws042s', 'sample', 'tws-playback', 'runtime'],
   ['tws-tws057', 'sample', 'tws-playback', 'runtime'],
   ['tws-earbuds', 'rfq', 'tws-batch', 'batch-check']
 ]) {
-  const path = 'insights/compare-tws-earbuds-private-label-sampling/';
+  const path = ref.endsWith('-spare') ? 'insights/headphones-earbuds-battery-replacement/' : 'insights/compare-tws-earbuds-private-label-sampling/';
   const href = '/contact/?product=' + key + '&inquiry=' + intent + '&reference=' + ref + '#inquiry-form';
   assert.ok(readFileSync(path + 'index.html', 'utf8').includes(href.replaceAll('&', '&amp;')));
   for (const consent of [null, 'denied', 'granted']) {
@@ -741,6 +743,12 @@ for (const [key, intent, ref, section] of [
     assert.equal(product.value, productRoutes[key]);
     assert.equal(label, intent === 'rfq' ? 'Quotation request' : 'Sample request');
     assert.ok(reference.value.endsWith(path + '#' + section));
+    if (ref.endsWith('-spare')) {
+      const note = nodes.get('#contact-reference-note').textContent;
+      assert.match(note, /separate prices, compatible part number, spare MOQ, lead time and supply period/);
+      assert.ok(reference.value.startsWith(note));
+      assert.match(message.placeholder, key === 'ha01' ? /500 mAh earcup battery/ : /300 mAh case battery/);
+    }
     assert.equal(nodes.get('select[name="quantity"]').value, '');
     assert.equal(message.value, '');
     message.value = 'My own question';
@@ -750,6 +758,12 @@ for (const [key, intent, ref, section] of [
     product.value = productRoutes[key];
     product.handlers.change();
     assert.ok(reference.value.endsWith(path + '#' + section));
+    if (ref.endsWith('-spare')) {
+      const note = nodes.get('#contact-reference-note').textContent;
+      assert.match(note, /separate prices, compatible part number, spare MOQ, lead time and supply period/);
+      assert.ok(reference.value.startsWith(note));
+      assert.match(message.placeholder, key === 'ha01' ? /500 mAh earcup battery/ : /300 mAh case battery/);
+    }
     inquiry.value = 'Quick product question';
     inquiry.handlers.change();
     assert.equal(reference.value, '');

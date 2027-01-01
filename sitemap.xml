@@ -190,7 +190,7 @@
   </url>
   <url>
     <loc>https://talrivo.com/insights/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -601,5 +601,11 @@
   <url>
     <loc>https://talrivo.com/bluetooth-headphones/kd001-bluetooth/</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://talrivo.com/insights/headphones-earbuds-battery-replacement/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

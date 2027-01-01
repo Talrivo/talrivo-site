@@ -65,7 +65,7 @@ function render(model) {
   }).join('\n')}</div>` : `<p><a href="../../${esc(model.assets[0])}" target="_blank" rel="noopener">View full-size ${esc(model.model)} product image</a>. Additional views can be requested with your sample question.</p>`;
   const batteryImage = esc(model.caseBatteryImage || '');
   const batteryFeature = batteryImage ? `    <section class="seo-section" id="case-battery">
-      <div class="section-heading"><div><p class="label">Charging case</p><h2>Replace the battery. Keep the case.</h2></div><p class="intro">The removable 300mAh battery fits inside the charging case. The 35mAh figure is for each earbud.</p></div>
+      <div class="section-heading"><div><p class="label">Charging case</p><h2>Replace the battery. Keep the case.</h2></div><p class="intro">The removable 300mAh battery fits inside the charging case. The 35mAh figure is for each earbud. <a href="../../insights/headphones-earbuds-battery-replacement/#tws057">Check case battery supply and pricing</a>.</p></div>
       <a href="../../${batteryImage}-1536.webp" target="_blank" rel="noopener"><img src="../../${batteryImage}-1536.webp" srcset="../../${batteryImage}-768.webp 768w, ../../${batteryImage}-1536.webp 1536w" sizes="(max-width: 1120px) 94vw, 1080px" width="1536" height="1024" style="display:block;width:100%;max-width:1080px;height:auto;margin:auto" alt="${esc(model.model)} charging case with the removable 300mAh battery and cover shown separately" loading="lazy" decoding="async"></a>
     </section>\n` : '';
   const caseScenes = model.caseScenes?.length ? `    <section class="seo-section" id="case-scenes">
