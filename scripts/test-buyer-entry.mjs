@@ -12,7 +12,7 @@ assert.match(privateLabel, /class="seo-page private-label-page"/);
 assert.match(privateLabel, /href="entry.css\?v=20261026a"/);
 assert.match(privateLabel, /We make gaming headsets in Huizhou, China/);
 assert.match(privateLabel, /Changes to audio behavior, firmware, structure or electronics need a separate feasibility review/);
-assert.match(privateLabel, /Custom packaging starts at 3,000 units/);
+assert.match(privateLabel, /Confirm custom packaging quantities and costs separately/);
 assert.match(privateLabel, /1,000-unit trial with your logo/);
 for (const path of ['wired-gaming-headsets', 'private-label-audio-products']) {
   assert.ok(readFileSync('index.html', 'utf8').includes('href="' + path + '/"'));
@@ -139,7 +139,7 @@ assert.match(oem, /id="customization-brief" aria-labelledby="customization-brief
 assert.match(oem, /href="\.\.\/assets\/downloads\/gaming-headset-customization-brief\.txt" download/);
 assert.match(oem, /not an approved specification or quotation/);
 assert.match(oem, /not a completed custom order/);
-assert.match(oem, /There is no single MOQ or lead time/);
+assert.match(oem, /Orders start at 1,000 units per model/);
 assert.match(oem, /Finished artwork is not needed for a first question/);
 const oemSchemas = [...oem.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json));
@@ -428,7 +428,7 @@ assert.ok(category.includes('../insights/gaming-headset-import-documents-checkli
 
 for (const file of ['index.html', 'private-label-audio-products/index.html']) {
   const source = readFileSync(file, 'utf8');
-  const policy = 'The standard MOQ is 2,000 sets per TWS earbud model, 2,000 units for G946 and 3,000 units per model for other products. Ask about a 1,000-unit trial with your logo. Custom packaging starts at 3,000 units per gaming headset model, including G946.';
+  const policy = 'The minimum order is 1,000 units per model. For TWS earbuds, that means 1,000 sets. You can place a 1,000-unit trial with your logo. Confirm custom packaging quantities and costs separately.';
   const faq = [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap(([, raw]) => { const data = JSON.parse(raw); return data['@graph'] ?? [data]; })
     .find(item => item['@type'] === 'FAQPage');
@@ -437,3 +437,13 @@ for (const file of ['index.html', 'private-label-audio-products/index.html']) {
 }
 
 assert.ok(wireless.includes("inquiry=sample&amp;reference=mic-comparison-guide#inquiry-form"));
+
+// A split order is optional. The single-model quote must come first.
+const singleTrial = category.indexOf('reference=single-trial#inquiry-form');
+assert.ok(singleTrial > 0 && singleTrial < category.indexOf('reference=first-models#inquiry-form'));
+assert.ok(category.includes('Minimum order: 1,000 headsets per model.'));
+for (const path of ['gaming-headsets/g946-rgb/', 'gaming-headsets/', 'wireless-gaming-headsets/', 'wired-gaming-headsets/', 'bluetooth-headphones/', 'tws-earbuds/', 'private-label-audio-products/', 'contact/', '']) {
+  const page = readFileSync(path + 'index.html', 'utf8');
+  assert.match(page, /1,000 (units|sets|headsets)/, path);
+  assert.doesNotMatch(page, /(?:MOQ|minimum of|orders start at|custom packaging from)[^.<]{0,18}[23],000|g946-oem\.webp/i, path);
+}

@@ -674,13 +674,15 @@ for (const consent of [null, 'denied', 'granted']) {
 // .form-helper forces display:block, even when the empty note is hidden.
 assert.match(contactHtml, /<p class="form-reassurance" id="contact-reference-note" aria-live="polite" hidden>/);
 for (const [guide, product, key, title] of [
+  ['gaming-headsets', 'gaming-headsets', 'single-trial', '1,000 gaming headsets, one model'],
   ['first-tws-earbuds-order', 'tws-earbuds', 'tws-trial', '1,000-set TWS trial'],
-  ['first-tws-earbuds-order', 'tws-earbuds', 'tws-compare', 'Compare a 1,000-set trial and a 2,000-set standard order for one TWS model'],
+  ['first-tws-earbuds-order', 'tws-earbuds', 'tws-compare', 'Compare a 1,000-set trial and a larger 2,000-set order for one TWS model'],
   ['open-ear-tws-earbuds-private-label-buyers', 'earclip09s', 'earclip09s-trial', '1,000-set Earclip09S trial']
 ]) {
-  const source = 'https://talrivo.com/insights/' + guide + '/';
+  const folder = key === 'single-trial' ? guide : 'insights/' + guide;
+  const source = 'https://talrivo.com/' + folder + '/';
   const href = '/contact/?product=' + product + '&inquiry=rfq&reference=' + key + '#inquiry-form';
-  assert.ok(readFileSync('insights/' + guide + '/index.html', 'utf8').includes(href.replaceAll('&', '&amp;')));
+  assert.ok(readFileSync(folder + '/index.html', 'utf8').includes(href.replaceAll('&', '&amp;')));
   const url = 'https://talrivo.com' + href;
   for (const consent of [null, 'denied', 'granted']) {
     const {nodes, events, storage} = runContact(url, null, consent);

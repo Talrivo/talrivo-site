@@ -170,7 +170,7 @@ for (const [slug, title, anchor, faqCount] of buyerDemandCases) {
   assert.doesNotMatch(html, /guaranteed to increase clicks|guaranteed compatibility|free samples?|MOQ[: ]+\d|lead time[: ]+\d/i);
 }
 const quoteGuide = demandPages.get('private-label-gaming-headset-rfq-checklist');
-assert.match(quoteGuide, /there is no single MOQ for the whole range/);
+assert.match(quoteGuide, /the product minimum is 1,000 units per model/);
 assert.match(quoteGuide, /included, optional and separately charged items/);
 assert.match(quoteGuide, /href="\.\.\/\.\.\/rfq-guide\/"/);
 assert.match(quoteGuide, /inquiry=rfq#inquiry-form/);
@@ -598,14 +598,14 @@ for (const route of ['tws-earbuds/', openEar, firstOrder, 'insights/compare-tws-
     .mainEntity.map(item => [item.name, item.acceptedAnswer.text]));
   assert.doesNotMatch(page, /3,000|3 000|3000 sets/i);
   const body = page.split('<body>')[1];
-  assert.ok(body.includes('The standard MOQ is 2,000 sets per model. A trial order of 1,000 sets can include your logo.'));
+  assert.ok(body.includes('The minimum order is 1,000 sets per model. Your trial order can include your logo.'));
   if (route !== firstOrder) assert.ok(body.includes(firstOrder.split('/')[1] + '/'));
 }
 assert.ok(hubItems.some(item => item.url === 'https://talrivo.com/' + firstOrder));
 for (const file of ['index.html', 'contact/index.html']) {
   const form = readFileSync(file, 'utf8').split('<form class="rfq-form"')[1];
-  assert.ok(form.includes('TWS earbuds: 2,000 sets per model or a 1,000-set trial with your logo.'));
-  assert.ok(form.includes('Gaming headsets: 3,000 units per model (2,000 for G946).'));
+  assert.ok(form.includes('TWS earbuds: 1,000 sets per model.'));
+  assert.ok(form.includes('Gaming headsets: 1,000 units per model.'));
 }
 console.log('TWS retail checks passed: standard MOQ, logo trial, FAQ, samples and first-order guide.');
 

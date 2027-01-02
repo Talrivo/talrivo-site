@@ -60,9 +60,10 @@ if (contactForm) {
     },
     "tws-compare": {
       type: "tws-quote", product: "tws-earbuds",
-      title: "Compare a 1,000-set trial and a 2,000-set standard order for one TWS model",
+      title: "Compare a 1,000-set trial and a larger 2,000-set order for one TWS model",
       url: "https://talrivo.com/insights/first-tws-earbuds-order/"
     },
+    "single-trial": {type: "model-trial", product: "gaming-headsets", title: "1,000 gaming headsets, one model", url: "https://talrivo.com/gaming-headsets/"},
     "first-models": {title: "First order: 3 models in one shared color, 1,000 units each", type: "guide", url: "https://talrivo.com/audio-products-for-distributors/#assortment-checks", prompt: "List three models, one shared color and your destination."},
     "first-colors": {title: "First order: 1 model in three colors, 1,000 units per color", type: "guide", url: "https://talrivo.com/audio-products-for-distributors/#assortment-checks", prompt: "List one model, three colors and your destination."},
     "model-shortlist": {
@@ -330,7 +331,7 @@ if (contactForm) {
         && productInterest.value === productSelections[productKey] && inquiryType.value === inquirySelections[inquiryKey];
       return matches ? selectedReference : null;
     }
-    if (selectedReference?.type === "tws-quote") {
+    if (["tws-quote", "model-trial"].includes(selectedReference?.type)) {
       // Only a deliberate quote link carries a trial size. Never use sales forecasts.
       const product = selectedReference.product;
       if (productKey !== product || inquiryKey !== "rfq" || !isQuote || productInterest.value !== productSelections[product]) return null;
@@ -362,7 +363,7 @@ if (contactForm) {
     }
     if (quote && product === "Wireless Gaming Headset Series") {
       help.textContent = "No model number needed. Include your quantity, destination and target devices. Tell us if you need a logo or custom packaging.";
-      requirements.placeholder = "Example: 3,000 sets for Germany, PC and PS5, with our logo. Please list unit price, receiver, packaging cost and lead time.";
+      requirements.placeholder = "Example: 1,000 sets for Germany, PC and PS5, with our logo. Please list unit price, receiver, packaging cost and lead time.";
       return;
     }
     const example = /Earbuds/.test(product) ? "We need earbuds with our logo on the case and a custom box."
@@ -394,6 +395,10 @@ if (contactForm) {
       help.textContent = "Add your destination and quantity. Include any test conditions or open questions.";
       requirements.placeholder = reference.prompt;
     }
+    if (reference?.type === "model-trial") {
+      help.textContent = "Tell us your target devices, destination and preferred model or features.";
+      requirements.placeholder = "Please quote 1,000 gaming headsets of one model. List logo, packaging, sample cost and lead time separately.";
+    }
     if (reference?.type === "tws-quote") {
       help.textContent = "Tell us your destination, preferred model or features, and whether you want your logo. Packaging can be quoted separately.";
       requirements.placeholder = referenceKey === "tws-compare"
@@ -418,7 +423,7 @@ if (contactForm) {
         note = "Quote request · " + reference.title + ". Include separate prices, compatible part number, spare MOQ, lead time and supply period.";
       } else if (reference.type === "tws-check") {
         note = "Requested review · " + reference.title + ".";
-      } else if (reference.type === "tws-quote") {
+      } else if (["tws-quote", "model-trial"].includes(reference.type)) {
         note = "Quote request · " + reference.title + ". Your logo is optional.";
       } else if (reference.type === "configuration") {
         note = `Configuration: ${reference.title}. ${reference.prompt}`;
@@ -505,7 +510,7 @@ if (contactForm) {
   populateAttribution();
   productInterest.addEventListener("change", refreshReference);
   inquiryType.addEventListener("change", refreshReference);
-  if (isSplitOrder || selectedReference?.type === "tws-quote") quantity.addEventListener("change", refreshReference);
+  if (isSplitOrder || ["tws-quote", "model-trial"].includes(selectedReference?.type)) quantity.addEventListener("change", refreshReference);
 
   if (params.get("sent") === "1") {
     status.textContent = "If you just submitted an inquiry, please check your email for confirmation. This page cannot verify delivery from the URL alone.";
